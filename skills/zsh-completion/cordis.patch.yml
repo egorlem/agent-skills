@@ -1,0 +1,12 @@
+# DeepSeek Harness bundle layer. The installed package is itself the skill
+# directory, so the shipped filesystem provider is pointed at the scope
+# directory pnpm creates in the profile: node_modules/@egorlem/zsh-completion.
+- insert:
+    - id: skill-zsh-completion
+      name: '@deepseek-ai/dsh-skill-filesystem'
+      config:
+        providerName: zsh-completion
+        includeDefaultRoots: false
+        watch: false
+        customSkillDirs:
+          - !!js "(ctx.get('profileContext')?.dir ?? process.env.DSH_PROFILE_DIR) + '/node_modules/@egorlem'"
