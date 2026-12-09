@@ -11,10 +11,28 @@ They live here as they are, no build step, no rituals.
 
 ## Installation
 
-There's no single instruction for all of them. Each skill has its own
-requirements and its own way of being distributed: one is installed by cloning
-into `fpath`, another by copying the directory. Install per the README inside
-the skill: `skills/<name>/README.md`.
+Each skill has its own requirements and its own way of being distributed:
+one is installed by cloning into `fpath`, another by copying the directory.
+Install per the README inside the skill: `skills/<name>/README.md`.
+
+### With the GitHub CLI
+
+Any skill in this repository can also be installed straight from GitHub with
+[`gh skill`](https://cli.github.com/manual/gh_skill) (GitHub CLI 2.90 or newer).
+It reads the `skills/*/SKILL.md` layout this repository uses, copies the skill
+into the agent's own directory, and records the GitHub source so updates stay
+one command:
+
+```sh
+gh skill install egorlem/agent-skills zsh-completion --agent cursor --scope user
+gh skill list      # what is installed, and from which repository
+gh skill update    # refresh from GitHub
+```
+
+Supported `--agent` values include `cursor`, `pi`, `claude-code`, `codex`,
+`gemini-cli`, `opencode`, and others; `--scope user` installs for the whole
+account, `--scope project` into the current repository. `gh skill` is in public
+preview, so its command surface may still change.
 
 ## Cursor
 
@@ -27,25 +45,18 @@ a build step.
 
 ### Install
 
-With GitHub CLI 2.90 or newer, install the skill straight from this repository:
-
-```sh
-gh skill install egorlem/agent-skills zsh-completion --agent cursor --scope user
-```
-
-`gh` copies the skill into `~/.cursor/skills/` and records its GitHub source, so
-`gh skill update` can refresh it later.
-
-Or copy the plugin directory into Cursor's local plugin folder by hand:
+Install with `gh skill install … --agent cursor` (see
+[Installation](#installation)), or copy the plugin directory into Cursor's local
+plugin folder by hand:
 
 ```sh
 git clone https://github.com/egorlem/agent-skills.git /tmp/agent-skills
 cp -R /tmp/agent-skills/skills/zsh-completion ~/.cursor/plugins/local/
 ```
 
-Either way, restart Cursor or run **Developer: Reload Window**, then find the
-skill under **Customize → Skills**. On Enterprise, **Allow local plugin imports**
-must be on for the plugin folder to be read.
+Restart Cursor or run **Developer: Reload Window**, then find the skill under
+**Customize → Skills**. On Enterprise, **Allow local plugin imports** must be on
+for the plugin folder to be read.
 
 ### Adding a skill
 
