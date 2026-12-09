@@ -5,6 +5,34 @@ Repository-level tooling, not part of any skill.
 | Path | Role |
 | --- | --- |
 | `publish.zsh` | build an npm package from a skill and publish it |
+| `verify-plugin.zsh` | check the Cursor marketplace manifest and every listed plugin |
+
+## Plugin layout
+
+Each skill under `skills/` is also a Cursor plugin: it carries
+`.cursor-plugin/plugin.json` next to `SKILL.md`, and the repository root lists
+it in `.cursor-plugin/marketplace.json`. Run the check after touching either:
+
+```sh
+./scripts/verify-plugin.zsh
+```
+
+It validates the marketplace manifest, rejects absolute and `..` sources,
+matches every entry against its plugin manifest and `SKILL.md` frontmatter,
+keeps the plugin version in sync with the skill's `package.json`, and reports a
+skill directory that has no marketplace entry.
+
+## Distribution to Cursor
+
+Cursor plugins ship from Git repositories, so there is no build or publish step
+here: push the branch, then either import the repository as a team marketplace
+under **Dashboard → Plugins & MCPs → Team marketplaces** (Teams and Enterprise)
+or submit it for review at
+[cursor.com/marketplace/publish](https://cursor.com/marketplace/publish).
+
+GitHub CLI 2.90 or newer also installs skills straight from the repository
+(`gh skill install egorlem/agent-skills <skill> --agent cursor`), and
+`gh skill publish --dry-run` validates the skill trees before you push.
 
 ## Publishing
 

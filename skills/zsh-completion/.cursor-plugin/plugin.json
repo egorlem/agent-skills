@@ -1,0 +1,21 @@
+{
+  "name": "zsh-completion",
+  "version": "1.3.0",
+  "description": "Generate, update, and audit native zsh completion files (`_command`) for CLI tools. Use when creating, fixing, or reviewing a completion, or when a tool has none yet.",
+  "author": {
+    "name": "Egor Lem"
+  },
+  "homepage": "https://github.com/egorlem/agent-skills/tree/master/skills/zsh-completion",
+  "repository": "https://github.com/egorlem/agent-skills",
+  "license": "WTFPL",
+  "keywords": [
+    "agent-skills",
+    "agent-skill",
+    "cursor",
+    "cursor-plugin",
+    "zsh",
+    "zsh-completion",
+    "completions",
+    "compdef"
+  ]
+}

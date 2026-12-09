@@ -40,6 +40,32 @@ pi install npm:@egorlem/zsh-completion
 The package ships a `pi` manifest (`skills: ["./SKILL.md"]`), so Pi registers
 the skill on install.
 
+### Cursor
+
+With GitHub CLI 2.90 or newer, install the skill straight from the repository:
+
+```sh
+gh skill install egorlem/agent-skills zsh-completion --agent cursor --scope user
+```
+
+`gh` copies the skill into `~/.cursor/skills/zsh-completion` and records its
+GitHub source, so `gh skill update` can refresh it later.
+
+Without a recent `gh`, copy the directory into Cursor's local plugin folder:
+
+```sh
+git clone https://github.com/egorlem/agent-skills.git /tmp/agent-skills
+cp -R /tmp/agent-skills/skills/zsh-completion ~/.cursor/plugins/local/
+```
+
+Restart Cursor or run **Developer: Reload Window**, then find the skill under
+**Customize → Skills**. On Enterprise, **Allow local plugin imports** must be on
+for `~/.cursor/plugins/local` to be read.
+
+`.cursor-plugin/plugin.json` sits next to `SKILL.md`: a root `SKILL.md` is
+Cursor's single-skill plugin, so this directory is the plugin as is — nothing to
+generate or nest.
+
 ### Other agents
 
 Install the package with npm:
@@ -57,6 +83,7 @@ next to it.
 | --- | --- |
 | `SKILL.md` | agent contract: rules, decisions, workflow, verification |
 | `cordis.patch.yml` | DeepSeek Harness bundle patch: registers the installed package with the filesystem skill provider |
+| `.cursor-plugin/plugin.json` | Cursor plugin manifest; `SKILL.md` at the plugin root makes it a single-skill plugin |
 | `references/` | templates, help parsing, zsh patterns, anti-patterns |
 | `scripts/preflight.zsh` | collect facts before generating |
 | `scripts/collect/` | `fpath`, shadowing, safe help probing |

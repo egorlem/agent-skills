@@ -1,0 +1,16 @@
+{
+  "name": "agent-skills",
+  "owner": {
+    "name": "Egor Lem"
+  },
+  "metadata": {
+    "description": "Agent skills I use every day, packaged as Cursor plugins."
+  },
+  "plugins": [
+    {
+      "name": "zsh-completion",
+      "source": "skills/zsh-completion",
+      "description": "Generate, update, and audit native zsh completion files (`_command`) for CLI tools."
+    }
+  ]
+}

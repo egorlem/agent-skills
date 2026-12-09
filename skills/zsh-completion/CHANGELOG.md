@@ -2,6 +2,18 @@
 
 All notable changes to this package are documented here. Versions follow [Semantic Versioning](https://semver.org/).
 
+## [Unreleased]
+
+### Added
+
+- Cursor plugin manifest (`.cursor-plugin/plugin.json`) in the skill directory, so the skill installs as a single-skill plugin with no build step.
+- `.cursor-plugin/marketplace.json` at the repository root, listing every skill as its own plugin for Cursor multi-plugin repositories.
+- `scripts/verify-plugin.zsh` checks the marketplace manifest, each plugin's manifest, source path, `SKILL.md` frontmatter name, and version agreement with the skill package, and reports a skill directory missing from the marketplace.
+
+### Documentation
+
+- The root and skill READMEs document both Cursor routes — `gh skill install` with GitHub CLI 2.90 or newer, and copying the plugin directory into `~/.cursor/plugins/local` — plus the layout the marketplace manifest expects; maintainer distribution notes live in `scripts/README.md`.
+
 ## [1.3.0] - 2026-11-30
 
 ### Added
