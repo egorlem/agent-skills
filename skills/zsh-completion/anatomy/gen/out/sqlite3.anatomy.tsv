@@ -1,0 +1,52 @@
+path	kind	names	arity	meta	values	desc	section	source	attrs	state
+sqlite3	cmd	sqlite3	-	-	-	-	-	merged.sqlite3.txt:7	-	done
+sqlite3	opt	-A	req	ARGS	-	run ".archive ARGS" and exit	OPTIONS include:	merged.sqlite3.txt:14	-	-
+sqlite3	opt	-alg	req	ALGORITHM	-	Use ALGORITHM as the encryption algorithm	OPTIONS include:	merged.sqlite3.txt:15	-	-
+sqlite3	opt	-append	none	-	-	append the database to the end of the file	OPTIONS include:	merged.sqlite3.txt:16	-	-
+sqlite3	opt	-ascii	none	-	-	set output mode to 'ascii'	OPTIONS include:	merged.sqlite3.txt:17	-	-
+sqlite3	opt	-bail	none	-	-	stop after hitting an error	OPTIONS include:	merged.sqlite3.txt:18	-	-
+sqlite3	opt	-batch	none	-	-	force batch I/O	OPTIONS include:	merged.sqlite3.txt:19	-	-
+sqlite3	opt	-box	none	-	-	set output mode to 'box'	OPTIONS include:	merged.sqlite3.txt:20	-	-
+sqlite3	opt	-cmd	req	COMMAND	-	run "COMMAND" before reading stdin	OPTIONS include:	merged.sqlite3.txt:21	-	-
+sqlite3	opt	-column	none	-	-	set output mode to 'column'	OPTIONS include:	merged.sqlite3.txt:22	-	-
+sqlite3	opt	-csv	none	-	-	set output mode to 'csv'	OPTIONS include:	merged.sqlite3.txt:23	-	-
+sqlite3	opt	-deserialize	none	-	-	open the database using sqlite3_deserialize()	OPTIONS include:	merged.sqlite3.txt:24	-	-
+sqlite3	opt	-echo	none	-	-	print inputs before execution	OPTIONS include:	merged.sqlite3.txt:25	-	-
+sqlite3	opt	-escape	req	T	-	ctrl-char escape; T is one of: symbol, ascii, off	OPTIONS include:	merged.sqlite3.txt:26	-	-
+sqlite3	opt	-init	req	FILENAME	-	read/process named file	OPTIONS include:	merged.sqlite3.txt:27	-	-
+sqlite3	opt	-[no]header	none	-	-	turn headers on or off	OPTIONS include:	merged.sqlite3.txt:28	-	-
+sqlite3	opt	-help	none	-	-	show this message	OPTIONS include:	merged.sqlite3.txt:29	-	-
+sqlite3	opt	-hexkey	req	KEY	-	hexadecimal encryption key	OPTIONS include:	merged.sqlite3.txt:30	-	-
+sqlite3	opt	-html	none	-	-	set output mode to HTML	OPTIONS include:	merged.sqlite3.txt:31	-	-
+sqlite3	opt	-ifexists	none	-	-	only open if database already exists	OPTIONS include:	merged.sqlite3.txt:32	-	-
+sqlite3	opt	-interactive	none	-	-	force interactive I/O	OPTIONS include:	merged.sqlite3.txt:33	-	-
+sqlite3	opt	-key	req	KEY	-	raw encryption key	OPTIONS include:	merged.sqlite3.txt:34	-	-
+sqlite3	opt	-json	none	-	-	set output mode to 'json'	OPTIONS include:	merged.sqlite3.txt:35	-	-
+sqlite3	opt	-line	none	-	-	set output mode to 'line'	OPTIONS include:	merged.sqlite3.txt:36	-	-
+sqlite3	opt	-list	none	-	-	set output mode to 'list'	OPTIONS include:	merged.sqlite3.txt:37	-	-
+sqlite3	opt	-lookaside	req	SIZE	-	use N entries of SZ bytes for lookaside memory	OPTIONS include:	merged.sqlite3.txt:38	-	-
+sqlite3	opt	-markdown	none	-	-	set output mode to 'markdown'	OPTIONS include:	merged.sqlite3.txt:39	-	-
+sqlite3	opt	-maxsize	req	N	-	maximum size for a --deserialize database	OPTIONS include:	merged.sqlite3.txt:40	-	-
+sqlite3	opt	-memtrace	none	-	-	trace all memory allocations and deallocations	OPTIONS include:	merged.sqlite3.txt:41	-	-
+sqlite3	opt	-newline	req	SEP	-	set output row separator. Default: '\n'	OPTIONS include:	merged.sqlite3.txt:42	-	-
+sqlite3	opt	-nofollow	none	-	-	refuse to open symbolic links to database files	OPTIONS include:	merged.sqlite3.txt:43	-	-
+sqlite3	opt	-noinit	none	-	-	Do not read the ~/.sqliterc file at startup	OPTIONS include:	merged.sqlite3.txt:44	-	-
+sqlite3	opt	-nonce	req	STRING	-	set the safe-mode escape nonce	OPTIONS include:	merged.sqlite3.txt:45	-	-
+sqlite3	opt	-no-rowid-in-view	none	-	-	Disable rowid-in-view using sqlite3_config()	OPTIONS include:	merged.sqlite3.txt:46	-	-
+sqlite3	opt	-nullvalue	req	TEXT	-	set text string for NULL values. Default ''	OPTIONS include:	merged.sqlite3.txt:47	-	-
+sqlite3	opt	-pagecache	req	SIZE	-	use N slots of SZ bytes each for page cache memory	OPTIONS include:	merged.sqlite3.txt:48	-	-
+sqlite3	opt	-pcachetrace	none	-	-	trace all page cache operations	OPTIONS include:	merged.sqlite3.txt:49	-	-
+sqlite3	opt	-quote	none	-	-	set output mode to 'quote'	OPTIONS include:	merged.sqlite3.txt:50	-	-
+sqlite3	opt	-readonly	none	-	-	open the database read-only	OPTIONS include:	merged.sqlite3.txt:51	-	-
+sqlite3	opt	-safe	none	-	-	enable safe-mode	OPTIONS include:	merged.sqlite3.txt:52	-	-
+sqlite3	opt	-screenwidth	req	N	-	use N as the default screenwidth	OPTIONS include:	merged.sqlite3.txt:53	-	-
+sqlite3	opt	-separator	req	SEP	-	set output column separator. Default: '|'	OPTIONS include:	merged.sqlite3.txt:54	-	-
+sqlite3	opt	-stats	none	-	-	print memory stats before each finalize	OPTIONS include:	merged.sqlite3.txt:55	-	-
+sqlite3	opt	-textkey	req	PASSPHRASE	-	text to be hashed into the encryption key	OPTIONS include:	merged.sqlite3.txt:56	-	-
+sqlite3	opt	-table	none	-	-	set output mode to 'table'	OPTIONS include:	merged.sqlite3.txt:57	-	-
+sqlite3	opt	-tabs	none	-	-	set output mode to 'tabs'	OPTIONS include:	merged.sqlite3.txt:58	-	-
+sqlite3	opt	-unsafe-testing	none	-	-	allow unsafe commands and modes for testing	OPTIONS include:	merged.sqlite3.txt:59	-	-
+sqlite3	opt	-version	none	-	-	show SQLite version	OPTIONS include:	merged.sqlite3.txt:60	-	-
+sqlite3	opt	-vfs	req	NAME	-	use NAME as the default VFS	OPTIONS include:	merged.sqlite3.txt:61	-	-
+sqlite3	opt	-vfstrace	none	-	-	enable tracing of all VFS calls	OPTIONS include:	merged.sqlite3.txt:62	-	-
+sqlite3	opt	-zip	none	-	-	open the file as a ZIP Archive	OPTIONS include:	merged.sqlite3.txt:63	-	-

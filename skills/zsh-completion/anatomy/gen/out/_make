@@ -1,0 +1,46 @@
+#compdef make
+
+# GWZCS-Schema: 1
+# GWZCS-Program: make
+# GWZCS-Program-Version: unknown
+# GWZCS-Completion-Source: ai
+
+_make() {
+  local curcontext="$curcontext" state line
+  typeset -A opt_args
+  local ret=1
+
+  _arguments -s -S \
+    {-b,-m}'[Ignored for compatibility.]' \
+    {-B,--always-make}'[Unconditionally make all targets.]' \
+    {-C,--directory=DIRECTORY}'[Change to DIRECTORY before doing anything.]:DIRECTORY:' \
+    '-d[Print lots of debugging information.]' \
+    '--debug[Print various types of debugging information.]::FLAGS:' \
+    {-e,--environment-overrides}'[Environment variables override makefiles.]' \
+    {-f,--file,--makefile=FILE}'[Read FILE as a makefile.]:FILE:' \
+    {-h,--help}'[Print this message and exit.]' \
+    {-i,--ignore-errors}'[Ignore errors from commands.]' \
+    {-I,--include-dir=DIRECTORY}'[Search DIRECTORY for included makefiles.]:DIRECTORY:' \
+    {-j,--jobs[=N]}'[Allow N jobs at once; infinite jobs with no arg.]::N:' \
+    {-k,--keep-going}'[Keep going when some targets can'\''t be made.]' \
+    {-l,--load-average,--max-load[=N]}'[Don'\''t start multiple jobs unless load is below N.]::N:' \
+    {-L,--check-symlink-times}'[Use the latest mtime between symlinks and target.]' \
+    {-n,--just-print,--dry-run,--recon}'[Don'\''t actually run any commands; just print them.]' \
+    {-o,--old-file,--assume-old=FILE}'[Consider FILE to be very old and don'\''t remake it.]:FILE:' \
+    {-p,--print-data-base}'[Print make'\''s internal database.]' \
+    {-q,--question}'[Run no commands; exit status says if up to date.]' \
+    {-r,--no-builtin-rules}'[Disable the built-in implicit rules.]' \
+    {-R,--no-builtin-variables}'[Disable the built-in variable settings.]' \
+    {-s,--silent,--quiet}'[Don'\''t echo commands.]' \
+    {-S,--no-keep-going,--stop}'[Turns off -k.]' \
+    {-t,--touch}'[Touch targets instead of remaking them.]' \
+    {-v,--version}'[Print the version number of make and exit.]' \
+    {-w,--print-directory}'[Print the current directory.]' \
+    '--no-print-directory[Turn off -w, even if it was turned on implicitly.]' \
+    {-W,--what-if,--new-file,--assume-new=FILE}'[Consider FILE to be infinitely new.]:FILE:' \
+    '--warn-undefined-variables[Warn when an undefined variable is referenced.]' \
+    {-N,--NeXT-option=OPTION}'[Turn on value of NeXT OPTION.]:OPTION:' && ret=0
+
+  return ret
+}
+

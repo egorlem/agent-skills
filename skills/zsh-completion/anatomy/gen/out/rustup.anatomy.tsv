@@ -1,0 +1,103 @@
+path	kind	names	arity	meta	values	desc	section	source	attrs	state
+rustup	cmd	rustup	-	-	-	-	-	merged.rustup.txt:7	-	done
+rustup.check	cmd	check	-	-	-	Check for updates to Rust toolchains and rustup	-	merged.rustup.txt:27	-	done
+rustup.completions	cmd	completions	-	-	-	Generate tab-completion scripts for your shell	-	merged.rustup.txt:39	-	done
+rustup.component	cmd	component	-	-	-	Modify a toolchain's installed components	-	merged.rustup.txt:31	-	done
+rustup.default	cmd	default	-	-	-	Set the default toolchain	-	merged.rustup.txt:28	-	done
+rustup.doc	cmd	doc	-	-	-	Open the documentation for the current toolchain	-	merged.rustup.txt:35	-	done
+rustup.help	cmd	help	-	-	-	Prints this message or the help of the given subcommand(s)	-	merged.rustup.txt:40	-	failed
+rustup.man	cmd	man	-	-	-	View the man page for a given command	-	merged.rustup.txt:36	-	done
+rustup.override	cmd	override	-	-	-	Modify directory toolchain overrides	-	merged.rustup.txt:32	-	done
+rustup.run	cmd	run	-	-	-	Run a command with an environment configured for a given toolchain	-	merged.rustup.txt:33	-	done
+rustup.self	cmd	self	-	-	-	Modify the rustup installation	-	merged.rustup.txt:37	-	done
+rustup.set	cmd	set	-	-	-	Alter rustup settings	-	merged.rustup.txt:38	-	done
+rustup.show	cmd	show	-	-	-	Show the active and installed toolchains or profiles	-	merged.rustup.txt:25	-	done
+rustup.target	cmd	target	-	-	-	Modify a toolchain's supported targets	-	merged.rustup.txt:30	-	done
+rustup.toolchain	cmd	toolchain	-	-	-	Modify or query the installed toolchains	-	merged.rustup.txt:29	-	done
+rustup.update	cmd	update	-	-	-	Update Rust toolchains and rustup	-	merged.rustup.txt:26	-	done
+rustup.which	cmd	which	-	-	-	Display which binary will be run for a given command	-	merged.rustup.txt:34	-	done
+rustup.component.add	cmd	add	-	-	-	Add a component to a Rust toolchain	-	merged.rustup.txt:237	-	skipped
+rustup.component.help	cmd	help	-	-	-	Prints this message or the help of the given subcommand(s)	-	merged.rustup.txt:239	-	skipped
+rustup.component.list	cmd	list	-	-	-	List installed and available components	-	merged.rustup.txt:236	-	skipped
+rustup.component.remove	cmd	remove	-	-	-	Remove a component from a Rust toolchain	-	merged.rustup.txt:238	-	skipped
+rustup.override.help	cmd	help	-	-	-	Prints this message or the help of the given subcommand(s)	-	merged.rustup.txt:355	-	skipped
+rustup.override.list	cmd	list	-	-	-	List directory toolchain overrides	-	merged.rustup.txt:352	-	skipped
+rustup.override.set	cmd	set	-	-	-	Set the override toolchain for a directory	-	merged.rustup.txt:353	-	skipped
+rustup.override.unset	cmd	unset	-	-	-	Remove the override toolchain for a directory	-	merged.rustup.txt:354	-	skipped
+rustup.self.help	cmd	help	-	-	-	Prints this message or the help of the given subcommand(s)	-	merged.rustup.txt:429	-	skipped
+rustup.self.uninstall	cmd	uninstall	-	-	-	Uninstall rustup.	-	merged.rustup.txt:427	-	skipped
+rustup.self.update	cmd	update	-	-	-	Download and install updates to rustup	-	merged.rustup.txt:426	-	skipped
+rustup.self.upgrade-data	cmd	upgrade-data	-	-	-	Upgrade the internal data format.	-	merged.rustup.txt:428	-	skipped
+rustup.set.auto-self-update	cmd	auto-self-update	-	-	-	The rustup auto self update mode	-	merged.rustup.txt:445	-	skipped
+rustup.set.default-host	cmd	default-host	-	-	-	The triple used to identify toolchains when not specified	-	merged.rustup.txt:446	-	skipped
+rustup.set.help	cmd	help	-	-	-	Prints this message or the help of the given subcommand(s)	-	merged.rustup.txt:447	-	skipped
+rustup.set.profile	cmd	profile	-	-	-	The default components installed	-	merged.rustup.txt:448	-	skipped
+rustup.show.active-toolchain	cmd	active-toolchain	-	-	-	Show the active toolchain	-	merged.rustup.txt:464	-	skipped
+rustup.show.help	cmd	help	-	-	-	Prints this message or the help of the given subcommand(s)	-	merged.rustup.txt:468	-	skipped
+rustup.show.home	cmd	home	-	-	-	Display the computed value of RUSTUP_HOME	-	merged.rustup.txt:465	-	skipped
+rustup.show.keys	cmd	keys	-	-	-	Display the known PGP keys	-	merged.rustup.txt:467	-	skipped
+rustup.show.profile	cmd	profile	-	-	-	Show the current profile	-	merged.rustup.txt:466	-	skipped
+rustup.target.add	cmd	add	-	-	-	Add a target to a Rust toolchain	-	merged.rustup.txt:494	-	skipped
+rustup.target.help	cmd	help	-	-	-	Prints this message or the help of the given subcommand(s)	-	merged.rustup.txt:496	-	skipped
+rustup.target.list	cmd	list	-	-	-	List installed and available targets	-	merged.rustup.txt:493	-	skipped
+rustup.target.remove	cmd	remove	-	-	-	Remove a target from a Rust toolchain	-	merged.rustup.txt:495	-	skipped
+rustup.toolchain.help	cmd	help	-	-	-	Prints this message or the help of the given subcommand(s)	-	merged.rustup.txt:516	-	skipped
+rustup.toolchain.install	cmd	install	-	-	-	Install or update a given toolchain	-	merged.rustup.txt:513	-	skipped
+rustup.toolchain.link	cmd	link	-	-	-	Create a custom toolchain by symlinking to a directory	-	merged.rustup.txt:515	-	skipped
+rustup.toolchain.list	cmd	list	-	-	-	List installed toolchains	-	merged.rustup.txt:512	-	skipped
+rustup.toolchain.uninstall	cmd	uninstall	-	-	-	Uninstall a toolchain	-	merged.rustup.txt:514	-	skipped
+rustup	opt	-v,--verbose	none	-	-	Enable verbose output	FLAGS:	merged.rustup.txt:16	-	-
+rustup	opt	-q,--quiet	none	-	-	Disable progress output	FLAGS:	merged.rustup.txt:17	-	-
+rustup	opt	-h,--help	none	-	-	Prints help information	FLAGS:	merged.rustup.txt:18	-	-
+rustup	opt	-V,--version	none	-	-	Prints version information	FLAGS:	merged.rustup.txt:19	-	-
+rustup	arg	+toolchain	req	+toolchain	-	release channel (e.g. +stable) or custom toolchain to set override	ARGS:	merged.rustup.txt:22	-	-
+rustup.check	opt	-h,--help	none	-	-	Prints help information	FLAGS:	merged.rustup.txt:82	-	-
+rustup.completions	opt	-h,--help	none	-	-	Prints help information	FLAGS:	merged.rustup.txt:95	-	-
+rustup.completions	arg	shell	req	shell	-	[possible values: zsh, bash, fish, powershell, elvish]	ARGS:	merged.rustup.txt:98	-	-
+rustup.completions	arg	command	req	command	-	[possible values: rustup, cargo]	ARGS:	merged.rustup.txt:99	-	-
+rustup.component	opt	-h,--help	none	-	-	Prints help information	FLAGS:	merged.rustup.txt:233	-	-
+rustup.default	opt	-h,--help	none	-	-	Prints help information	FLAGS:	merged.rustup.txt:252	-	-
+rustup.default	arg	toolchain	req	toolchain	-	Toolchain name, such as 'stable', 'nightly', or '1.8.0'. For more information see `rustup help toolchain`	ARGS:	merged.rustup.txt:255	-	-
+rustup.doc	opt	--alloc	none	-	-	The Rust core allocation and collections library	FLAGS:	merged.rustup.txt:273	-	-
+rustup.doc	opt	--book	none	-	-	The Rust Programming Language book	FLAGS:	merged.rustup.txt:274	-	-
+rustup.doc	opt	--cargo	none	-	-	The Cargo Book	FLAGS:	merged.rustup.txt:275	-	-
+rustup.doc	opt	--core	none	-	-	The Rust Core Library	FLAGS:	merged.rustup.txt:276	-	-
+rustup.doc	opt	--edition-guide	none	-	-	The Rust Edition Guide	FLAGS:	merged.rustup.txt:277	-	-
+rustup.doc	opt	--embedded-book	none	-	-	The Embedded Rust Book	FLAGS:	merged.rustup.txt:278	-	-
+rustup.doc	opt	-h,--help	none	-	-	Prints help information	FLAGS:	merged.rustup.txt:279	-	-
+rustup.doc	opt	--nomicon	none	-	-	The Dark Arts of Advanced and Unsafe Rust Programming	FLAGS:	merged.rustup.txt:280	-	-
+rustup.doc	opt	--path	none	-	-	Only print the path to the documentation	FLAGS:	merged.rustup.txt:281	-	-
+rustup.doc	opt	--proc_macro	none	-	-	A support library for macro authors when defining new macros	FLAGS:	merged.rustup.txt:282	-	-
+rustup.doc	opt	--reference	none	-	-	The Rust Reference	FLAGS:	merged.rustup.txt:283	-	-
+rustup.doc	opt	--rust-by-example	none	-	-	A collection of runnable examples that illustrate various Rust concepts and standard libraries	FLAGS:	merged.rustup.txt:284	-	-
+rustup.doc	opt	--rustc	none	-	-	The compiler for the Rust programming language	FLAGS:	merged.rustup.txt:286	-	-
+rustup.doc	opt	--rustdoc	none	-	-	Generate documentation for Rust projects	FLAGS:	merged.rustup.txt:287	-	-
+rustup.doc	opt	--std	none	-	-	Standard library API documentation	FLAGS:	merged.rustup.txt:288	-	-
+rustup.doc	opt	--test	none	-	-	Support code for rustc's built in unit-test and micro-benchmarking framework	FLAGS:	merged.rustup.txt:289	-	-
+rustup.doc	opt	--unstable-book	none	-	-	The Unstable Book	FLAGS:	merged.rustup.txt:290	-	-
+rustup.doc	opt	--toolchain	req	toolchain	-	Toolchain name, such as 'stable', 'nightly', or '1.8.0'. For more information see `rustup help toolchain`	OPTIONS:	merged.rustup.txt:293	-	-
+rustup.doc	arg	topic	req	topic	-	Topic such as 'core', 'fn', 'usize', 'eprintln!', 'core::arch', 'alloc::format!', 'std::fs', 'std::fs::read_dir', 'std::io::Bytes', 'std::iter::Sum', 'std::io::error::Result' etc...	ARGS:	merged.rustup.txt:297	-	-
+rustup.man	opt	-h,--help	none	-	-	Prints help information	FLAGS:	merged.rustup.txt:329	-	-
+rustup.man	opt	--toolchain	req	toolchain	-	Toolchain name, such as 'stable', 'nightly', or '1.8.0'. For more information see `rustup help toolchain`	OPTIONS:	merged.rustup.txt:332	-	-
+rustup.man	arg	command	req	command	-	-	ARGS:	merged.rustup.txt:336	-	-
+rustup.override	opt	-h,--help	none	-	-	Prints help information	FLAGS:	merged.rustup.txt:349	-	-
+rustup.run	opt	-h,--help	none	-	-	Prints help information	FLAGS:	merged.rustup.txt:389	-	-
+rustup.run	opt	--install	none	-	-	Install the requested toolchain if needed	FLAGS:	merged.rustup.txt:390	-	-
+rustup.run	arg	toolchain	req	toolchain	-	Toolchain name, such as 'stable', 'nightly', or '1.8.0'. For more information see `rustup help toolchain`	ARGS:	merged.rustup.txt:393	-	-
+rustup.run	arg	command	req	command	-	-	ARGS:	merged.rustup.txt:395	-	-
+rustup.self	opt	-h,--help	none	-	-	Prints help information	FLAGS:	merged.rustup.txt:423	-	-
+rustup.set	opt	-h,--help	none	-	-	Prints help information	FLAGS:	merged.rustup.txt:442	-	-
+rustup.show	opt	-h,--help	none	-	-	Prints help information	FLAGS:	merged.rustup.txt:461	-	-
+rustup.target	opt	-h,--help	none	-	-	Prints help information	FLAGS:	merged.rustup.txt:490	-	-
+rustup.toolchain	opt	-h,--help	none	-	-	Prints help information	FLAGS:	merged.rustup.txt:509	-	-
+rustup.toolchain	arg	channel	req	channel	-	= stable|beta|nightly|<major.minor>|<major.minor.patch>	DISCUSSION:	merged.rustup.txt:530	-	-
+rustup.toolchain	arg	date	req	date	-	= YYYY-MM-DD	DISCUSSION:	merged.rustup.txt:531	-	-
+rustup.toolchain	arg	host	req	host	-	= <target-triple>	DISCUSSION:	merged.rustup.txt:532	-	-
+rustup.update	opt	--force	none	-	-	Force an update, even if some components are missing	FLAGS:	merged.rustup.txt:571	-	-
+rustup.update	opt	--force-non-host	none	-	-	Install toolchains that require an emulator. See https://github.com/rust- lang/rustup/wiki/Non-host-toolchains	FLAGS:	merged.rustup.txt:572	-	-
+rustup.update	opt	-h,--help	none	-	-	Prints help information	FLAGS:	merged.rustup.txt:574	-	-
+rustup.update	opt	--no-self-update	none	-	-	Don't perform self update when running the `rustup update` command	FLAGS:	merged.rustup.txt:575	-	-
+rustup.update	arg	toolchain	req	toolchain	-	Toolchain name, such as 'stable', 'nightly', or '1.8.0'. For more information see `rustup help toolchain`	ARGS:	merged.rustup.txt:578	-	-
+rustup.which	opt	-h,--help	none	-	-	Prints help information	FLAGS:	merged.rustup.txt:600	-	-
+rustup.which	opt	--toolchain	req	toolchain	-	Toolchain name, such as 'stable', 'nightly', or '1.8.0'. For more information see `rustup help toolchain`	OPTIONS:	merged.rustup.txt:603	-	-
+rustup.which	arg	command	req	command	-	-	ARGS:	merged.rustup.txt:607	-	-

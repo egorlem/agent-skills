@@ -1,0 +1,30 @@
+path	kind	names	arity	meta	values	desc	section	source	attrs	state
+jq	cmd	jq	-	-	-	commandline JSON processor [version 1.7.1-apple]	-	merged.jq.txt:9	-	done
+jq	opt	-n,--null-input	none	-	-	use `null` as the single input value;	Command options:	merged.jq.txt:31	-	-
+jq	opt	-R,--raw-input	none	-	-	read each line as string instead of JSON;	Command options:	merged.jq.txt:32	-	-
+jq	opt	-s,--slurp	none	-	-	read all inputs into an array and use it as the single input value;	Command options:	merged.jq.txt:33	-	-
+jq	opt	-c,--compact-output	none	-	-	compact instead of pretty-printed output;	Command options:	merged.jq.txt:35	-	-
+jq	opt	-r,--raw-output	none	-	-	output strings without escapes and quotes;	Command options:	merged.jq.txt:36	-	-
+jq	opt	--raw-output0	none	-	-	implies -r and output NUL after each output;	Command options:	merged.jq.txt:37	-	-
+jq	opt	-j,--join-output	none	-	-	implies -r and output without newline after each output;	Command options:	merged.jq.txt:38	-	-
+jq	opt	-a,--ascii-output	none	-	-	output strings by only ASCII characters using escape sequences;	Command options:	merged.jq.txt:40	-	-
+jq	opt	-S,--sort-keys	none	-	-	sort keys of each object on output;	Command options:	merged.jq.txt:42	-	-
+jq	opt	-C,--color-output	none	-	-	colorize JSON output;	Command options:	merged.jq.txt:43	-	-
+jq	opt	-M,--monochrome-output	none	-	-	disable colored output;	Command options:	merged.jq.txt:44	-	-
+jq	opt	--tab	none	-	-	use tabs for indentation;	Command options:	merged.jq.txt:45	-	-
+jq	opt	--indent	req	n	-	use n spaces for indentation (max 7 spaces);	Command options:	merged.jq.txt:46	-	-
+jq	opt	--unbuffered	none	-	-	flush output stream after each output;	Command options:	merged.jq.txt:47	-	-
+jq	opt	--stream	none	-	-	parse the input value in streaming fashion;	Command options:	merged.jq.txt:48	-	-
+jq	opt	--stream-errors	none	-	-	implies --stream and report parse error as an array;	Command options:	merged.jq.txt:49	-	-
+jq	opt	--seq	none	-	-	parse input/output as application/json-seq;	Command options:	merged.jq.txt:51	-	-
+jq	opt	-f,--from-file	req	file	-	load filter from the file;	Command options:	merged.jq.txt:52	-	-
+jq	opt	-L	req	directory	-	search modules from the directory;	Command options:	merged.jq.txt:53	-	-
+jq	opt	--arg	req	name	-	set $name to the string value;	Command options:	merged.jq.txt:54	-	-
+jq	opt	--argjson	req	name	-	set $name to the JSON value;	Command options:	merged.jq.txt:55	-	-
+jq	opt	--rawfile	req	name	-	set $name to string contents of file;	Command options:	merged.jq.txt:58	-	-
+jq	opt	--args	none	-	-	consume remaining arguments as positional string values;	Command options:	merged.jq.txt:59	-	-
+jq	opt	--jsonargs	none	-	-	consume remaining arguments as positional JSON values;	Command options:	merged.jq.txt:61	-	-
+jq	opt	-e,--exit-status	none	-	-	set exit status code based on the output;	Command options:	merged.jq.txt:63	-	-
+jq	opt	-V,--version	none	-	-	show the version;	Command options:	merged.jq.txt:64	-	-
+jq	opt	--build-configuration	none	-	-	show jq's build configuration;	Command options:	merged.jq.txt:65	-	-
+jq	opt	-h,--help	none	-	-	show the help;	Command options:	merged.jq.txt:66	-	-

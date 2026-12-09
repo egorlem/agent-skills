@@ -1,0 +1,937 @@
+path	kind	names	arity	meta	values	desc	section	source	attrs	state
+deno	cmd	deno	-	-	-	-	-	merged.deno.txt:7	-	done
+deno.add	cmd	add	-	-	-	Add dependencies	-	merged.deno.txt:32	-	done
+deno.bench	cmd	bench	-	-	-	Run benchmarks	-	merged.deno.txt:33	-	done
+deno.bundle	cmd	bundle	-	-	-	Bundle module and dependencies into single file	-	merged.deno.txt:34	-	done
+deno.cache	cmd	cache	-	-	-	Cache the dependencies	-	merged.deno.txt:35	-	done
+deno.check	cmd	check	-	-	-	Type-check the dependencies	-	merged.deno.txt:36	-	done
+deno.compile	cmd	compile	-	-	-	Compile the script into a self contained executable	-	merged.deno.txt:37	-	done
+deno.completions	cmd	completions	-	-	-	Generate shell completions	-	merged.deno.txt:38	-	done
+deno.coverage	cmd	coverage	-	-	-	Print coverage reports	-	merged.deno.txt:39	-	done
+deno.doc	cmd	doc	-	-	-	Show documentation for a module	-	merged.deno.txt:40	-	done
+deno.eval	cmd	eval	-	-	-	Eval script	-	merged.deno.txt:41	-	done
+deno.fmt	cmd	fmt	-	-	-	Format source files	-	merged.deno.txt:42	-	done
+deno.help	cmd	help	-	-	-	Print this message or the help of the given subcommand(s)	-	merged.deno.txt:56	-	failed
+deno.info	cmd	info	-	-	-	Show info about cache or info related to source file	-	merged.deno.txt:44	-	done
+deno.init	cmd	init	-	-	-	Initialize a new project	-	merged.deno.txt:43	-	done
+deno.install	cmd	install	-	-	-	Install script as an executable	-	merged.deno.txt:45	-	done
+deno.jupyter	cmd	jupyter	-	-	-	Deno kernel for Jupyter notebooks	-	merged.deno.txt:46	-	done
+deno.lint	cmd	lint	-	-	-	Lint source files	-	merged.deno.txt:49	-	done
+deno.lsp	cmd	lsp	-	-	-	Start the language server	-	merged.deno.txt:48	-	done
+deno.repl	cmd	repl	-	-	-	Read Eval Print Loop	-	merged.deno.txt:50	-	done
+deno.run	cmd	run	-	-	-	Run a JavaScript or TypeScript program	-	merged.deno.txt:31	-	done
+deno.task	cmd	task	-	-	-	Run a task defined in the configuration file	-	merged.deno.txt:51	-	done
+deno.test	cmd	test	-	-	-	Run tests	-	merged.deno.txt:52	-	done
+deno.types	cmd	types	-	-	-	Print runtime TypeScript declarations	-	merged.deno.txt:53	-	done
+deno.uninstall	cmd	uninstall	-	-	-	Uninstall a script previously installed with deno install	-	merged.deno.txt:47	-	done
+deno.upgrade	cmd	upgrade	-	-	-	Upgrade deno executable to given version	-	merged.deno.txt:54	-	done
+deno.vendor	cmd	vendor	-	-	-	Vendor remote modules into a local directory	-	merged.deno.txt:55	-	done
+deno	opt	-q,--quiet	none	-	-	Suppress diagnostic output	Options:	merged.deno.txt:59	-	-
+deno	opt	-h,--help	none	-	-	Print help (see a summary with '-h')	Options:	merged.deno.txt:62	-	-
+deno	opt	-V,--version	none	-	-	Print version	Options:	merged.deno.txt:65	-	-
+deno	opt	--unstable	none	-	-	Enable unstable features and APIs	Options:	merged.deno.txt:68	-	-
+deno	opt	--unstable-bare-node-builtins	none	-	-	Enable unstable bare node builtins feature	Options:	merged.deno.txt:71	-	-
+deno	opt	--unstable-byonm	none	-	-	Enable unstable 'bring your own node_modules' feature	Options:	merged.deno.txt:76	-	-
+deno	opt	--unstable-sloppy-imports	none	-	-	Enable unstable resolving of specifiers by extension probing, .js to .ts, and directory probing.	Options:	merged.deno.txt:81	-	-
+deno	opt	--unstable-broadcast-channel	none	-	-	Enable unstable `BroadcastChannel` API	Options:	merged.deno.txt:86	-	-
+deno	opt	--unstable-cron	none	-	-	Enable unstable Deno.cron API	Options:	merged.deno.txt:89	-	-
+deno	opt	--unstable-ffi	none	-	-	Enable unstable FFI APIs	Options:	merged.deno.txt:92	-	-
+deno	opt	--unstable-fs	none	-	-	Enable unstable file system APIs	Options:	merged.deno.txt:95	-	-
+deno	opt	--unstable-http	none	-	-	Enable unstable HTTP APIs	Options:	merged.deno.txt:98	-	-
+deno	opt	--unstable-kv	none	-	-	Enable unstable Key-Value store APIs	Options:	merged.deno.txt:101	-	-
+deno	opt	--unstable-net	none	-	-	Enable unstable net APIs	Options:	merged.deno.txt:104	-	-
+deno	opt	--unstable-temporal	none	-	-	Enable unstable Temporal API	Options:	merged.deno.txt:107	-	-
+deno	opt	--unstable-unsafe-proto	none	-	-	Enable unsafe __proto__ support. This is a security risk.	Options:	merged.deno.txt:110	-	-
+deno	opt	--unstable-webgpu	none	-	-	Enable unstable `WebGPU` API	Options:	merged.deno.txt:113	-	-
+deno	opt	--unstable-worker-options	none	-	-	Enable unstable Web Worker APIs	Options:	merged.deno.txt:116	-	-
+deno.add	arg	packages	req	packages	-	List of packages to add	Arguments:	merged.deno.txt:325	-	-
+deno.add	opt	-q,--quiet	none	-	-	Suppress diagnostic output	Options:	merged.deno.txt:329	-	-
+deno.add	opt	-h,--help	none	-	-	Print help (see a summary with '-h')	Options:	merged.deno.txt:332	-	-
+deno.add	opt	--unstable	none	-	-	Enable unstable features and APIs	Options:	merged.deno.txt:335	-	-
+deno.add	opt	--unstable-bare-node-builtins	none	-	-	Enable unstable bare node builtins feature	Options:	merged.deno.txt:338	-	-
+deno.add	opt	--unstable-byonm	none	-	-	Enable unstable 'bring your own node_modules' feature	Options:	merged.deno.txt:343	-	-
+deno.add	opt	--unstable-sloppy-imports	none	-	-	Enable unstable resolving of specifiers by extension probing, .js to .ts, and directory probing.	Options:	merged.deno.txt:348	-	-
+deno.add	opt	--unstable-broadcast-channel	none	-	-	Enable unstable `BroadcastChannel` API	Options:	merged.deno.txt:353	-	-
+deno.add	opt	--unstable-cron	none	-	-	Enable unstable Deno.cron API	Options:	merged.deno.txt:356	-	-
+deno.add	opt	--unstable-ffi	none	-	-	Enable unstable FFI APIs	Options:	merged.deno.txt:359	-	-
+deno.add	opt	--unstable-fs	none	-	-	Enable unstable file system APIs	Options:	merged.deno.txt:362	-	-
+deno.add	opt	--unstable-http	none	-	-	Enable unstable HTTP APIs	Options:	merged.deno.txt:365	-	-
+deno.add	opt	--unstable-kv	none	-	-	Enable unstable Key-Value store APIs	Options:	merged.deno.txt:368	-	-
+deno.add	opt	--unstable-net	none	-	-	Enable unstable net APIs	Options:	merged.deno.txt:371	-	-
+deno.add	opt	--unstable-temporal	none	-	-	Enable unstable Temporal API	Options:	merged.deno.txt:374	-	-
+deno.add	opt	--unstable-unsafe-proto	none	-	-	Enable unsafe __proto__ support. This is a security risk.	Options:	merged.deno.txt:377	-	-
+deno.add	opt	--unstable-webgpu	none	-	-	Enable unstable `WebGPU` API	Options:	merged.deno.txt:380	-	-
+deno.add	opt	--unstable-worker-options	none	-	-	Enable unstable Web Worker APIs	Options:	merged.deno.txt:383	-	-
+deno.bench	arg	files	opt	files	-	List of file names to run	Arguments:	merged.deno.txt:405	-	-
+deno.bench	arg	SCRIPT_ARG	opt	SCRIPT_ARG	-	Script arg	Arguments:	merged.deno.txt:408	-	-
+deno.bench	opt	--no-check	opt	NO_CHECK_TYPE	-	Skip type-checking. If the value of '--no-check=remote' is supplied, diagnostic errors from remote modules will be ignored.	Options:	merged.deno.txt:412	-	-
+deno.bench	opt	--import-map	req	FILE	-	Load import map file from local file or remote URL. Docs: https://docs.deno.com/runtime/manual/basics/import_maps Specification: https://wicg.github.io/import-maps/ Examples: https://github.com/WICG/import-maps#the-import-map	Options:	merged.deno.txt:416	-	-
+deno.bench	opt	-q,--quiet	none	-	-	Suppress diagnostic output	Options:	merged.deno.txt:422	-	-
+deno.bench	opt	--no-remote	none	-	-	Do not resolve remote modules	Options:	merged.deno.txt:425	-	-
+deno.bench	opt	--no-npm	none	-	-	Do not resolve npm modules	Options:	merged.deno.txt:428	-	-
+deno.bench	opt	--node-modules-dir	opt	node-modules-dir	-	Enables or disables the use of a local node_modules folder for npm packages	Options:	merged.deno.txt:431	-	-
+deno.bench	opt	--vendor	opt	vendor	-	UNSTABLE: Enables or disables the use of a local vendor folder for remote modules and node_modules folder for npm packages	Options:	merged.deno.txt:436	-	-
+deno.bench	opt	-c,--config	req	FILE	-	The configuration file can be used to configure different aspects of deno including TypeScript, linting, and code formatting. Typically the configuration file will be called `deno.json` or `deno.jsonc` and automatically detected; in that case this flag is not necessary. See https://deno.land/manual@v1.42.1/getting_started/configuration_file	Options:	merged.deno.txt:441	-	-
+deno.bench	opt	--no-config	none	-	-	Disable automatic loading of the configuration file.	Options:	merged.deno.txt:448	-	-
+deno.bench	opt	-r,--reload	opt	CACHE_BLOCKLIST	-	Reload source code cache (recompile TypeScript) --reload Reload everything	Options:	merged.deno.txt:451	-	-
+deno.bench	opt	--reload	req	https://deno.land/std	-	Reload only standard modules	Options:	merged.deno.txt:455	-	-
+deno.bench	opt	--lock	opt	FILE	-	Check the specified lock file.	Options:	merged.deno.txt:464	-	-
+deno.bench	opt	--lock-write	none	-	-	Force overwriting the lock file.	Options:	merged.deno.txt:469	-	-
+deno.bench	opt	--no-lock	none	-	-	Disable auto discovery of the lock file.	Options:	merged.deno.txt:472	-	-
+deno.bench	opt	--cert	req	FILE	-	Load certificate authority from PEM encoded file	Options:	merged.deno.txt:475	-	-
+deno.bench	opt	--allow-read	opt	PATH	-	Allow file system read access. Optionally specify allowed paths. Docs: https://deno.land/manual@v1.42.1/basics/permissions Examples:	Options:	merged.deno.txt:478	-	-
+deno.bench	opt	--deny-read	opt	PATH	-	Deny file system read access. Optionally specify denied paths. Docs: https://deno.land/manual@v1.42.1/basics/permissions Examples:	Options:	merged.deno.txt:485	-	-
+deno.bench	opt	--allow-write	opt	PATH	-	Allow file system write access. Optionally specify allowed paths. Docs: https://deno.land/manual@v1.42.1/basics/permissions Examples:	Options:	merged.deno.txt:492	-	-
+deno.bench	opt	--deny-write	opt	PATH	-	Deny file system write access. Optionally specify denied paths. Docs: https://deno.land/manual@v1.42.1/basics/permissions Examples:	Options:	merged.deno.txt:499	-	-
+deno.bench	opt	--allow-net	opt	IP_OR_HOSTNAME	-	Allow network access. Optionally specify allowed IP addresses and host names, with ports as necessary. Docs: https://deno.land/manual@v1.42.1/basics/permissions Examples:	Options:	merged.deno.txt:506	-	-
+deno.bench	opt	--deny-net	opt	IP_OR_HOSTNAME	-	Deny network access. Optionally specify denied IP addresses and host names, with ports as necessary. Docs: https://deno.land/manual@v1.42.1/basics/permissions Examples:	Options:	merged.deno.txt:513	-	-
+deno.bench	opt	--unsafely-ignore-certificate-errors	opt	HOSTNAMES	-	DANGER: Disables verification of TLS certificates	Options:	merged.deno.txt:520	-	-
+deno.bench	opt	--allow-env	opt	VARIABLE_NAME	-	Allow access to system environment information. Optionally specify accessible environment variables. Docs: https://deno.land/manual@v1.42.1/basics/permissions Examples:	Options:	merged.deno.txt:523	-	-
+deno.bench	opt	--deny-env	opt	VARIABLE_NAME	-	Deny access to system environment information. Optionally specify accessible environment variables. Docs: https://deno.land/manual@v1.42.1/basics/permissions Examples:	Options:	merged.deno.txt:530	-	-
+deno.bench	opt	--allow-sys	opt	API_NAME	-	Allow access to OS information. Optionally allow specific APIs by function name. Docs: https://deno.land/manual@v1.42.1/basics/permissions Examples:	Options:	merged.deno.txt:537	-	-
+deno.bench	opt	--deny-sys	opt	API_NAME	-	Deny access to OS information. Optionally deny specific APIs by function name. Docs: https://deno.land/manual@v1.42.1/basics/permissions Examples:	Options:	merged.deno.txt:544	-	-
+deno.bench	opt	--allow-run	opt	PROGRAM_NAME	-	Allow running subprocesses. Optionally specify allowed runnable program names. Docs: https://deno.land/manual@v1.42.1/basics/permissions Examples:	Options:	merged.deno.txt:551	-	-
+deno.bench	opt	--deny-run	opt	PROGRAM_NAME	-	Deny running subprocesses. Optionally specify denied runnable program names. Docs: https://deno.land/manual@v1.42.1/basics/permissions Examples:	Options:	merged.deno.txt:558	-	-
+deno.bench	opt	--allow-ffi	opt	PATH	-	(Unstable) Allow loading dynamic libraries. Optionally specify allowed directories or files. Docs: https://deno.land/manual@v1.42.1/basics/permissions Examples:	Options:	merged.deno.txt:565	-	-
+deno.bench	opt	--deny-ffi	opt	PATH	-	(Unstable) Deny loading dynamic libraries. Optionally specify denied directories or files. Docs: https://deno.land/manual@v1.42.1/basics/permissions Examples:	Options:	merged.deno.txt:572	-	-
+deno.bench	opt	--allow-hrtime	none	-	-	Allow high-resolution time measurement. Note: this can enable timing attacks and fingerprinting. Docs: https://deno.land/manual@v1.42.1/basics/permissions	Options:	merged.deno.txt:579	-	-
+deno.bench	opt	--deny-hrtime	none	-	-	Deny high-resolution time measurement. Note: this can prevent timing attacks and fingerprinting. Docs: https://deno.land/manual@v1.42.1/basics/permissions	Options:	merged.deno.txt:584	-	-
+deno.bench	opt	-A,--allow-all	none	-	-	Allow all permissions. Learn more about permissions in Deno: https://deno.land/manual@v1.42.1/basics/permissions	Options:	merged.deno.txt:589	-	-
+deno.bench	opt	--no-prompt	none	-	-	Always throw if required permission wasn't passed	Options:	merged.deno.txt:594	-	-
+deno.bench	opt	--cached-only	none	-	-	Require that remote dependencies are already cached	Options:	merged.deno.txt:597	-	-
+deno.bench	opt	--location	req	HREF	-	Value of 'globalThis.location' used by some web APIs	Options:	merged.deno.txt:600	-	-
+deno.bench	opt	--v8-flags	opt	v8-flags	-	To see a list of all available flags use --v8-flags=--help. Any flags set with this flag are appended after the DENO_V8_FLAGS environmental variable	Options:	merged.deno.txt:603	-	-
+deno.bench	opt	--seed	req	NUMBER	-	Set the random number generator seed	Options:	merged.deno.txt:607	-	-
+deno.bench	opt	--check	opt	CHECK_TYPE	-	Set type-checking behavior. This subcommand type-checks local modules by default, so adding --check is redundant. If the value of '--check=all' is supplied, diagnostic errors from remote modules will be included.	Options:	merged.deno.txt:610	-	-
+deno.bench	opt	--json	none	-	-	UNSTABLE: Output benchmark result in JSON format	Options:	merged.deno.txt:618	-	-
+deno.bench	opt	--ignore	req	ignore	-	Ignore files	Options:	merged.deno.txt:621	-	-
+deno.bench	opt	--filter	req	filter	-	Run benchmarks with this string or pattern in the bench name	Options:	merged.deno.txt:624	-	-
+deno.bench	opt	--no-run	none	-	-	Cache bench modules, but don't run benchmarks	Options:	merged.deno.txt:627	-	-
+deno.bench	opt	--watch	none	-	-	Watch for file changes and restart process automatically. Only local files from entry point module graph are watched.	Options:	merged.deno.txt:630	-	-
+deno.bench	opt	--watch-exclude	opt	FILES	-	Exclude provided files/patterns from watch mode	Options:	merged.deno.txt:634	-	-
+deno.bench	opt	--no-clear-screen	none	-	-	Do not clear terminal screen when under watch mode	Options:	merged.deno.txt:637	-	-
+deno.bench	opt	--env	opt	FILE	-	UNSTABLE: Load environment variables from local file. Only the first environment variable with a given key is used. Existing process environment variables are not overwritten.	Options:	merged.deno.txt:640	-	-
+deno.bench	opt	-h,--help	none	-	-	Print help (see a summary with '-h')	Options:	merged.deno.txt:643	-	-
+deno.bench	opt	--unstable	none	-	-	Enable unstable features and APIs	Options:	merged.deno.txt:646	-	-
+deno.bench	opt	--unstable-bare-node-builtins	none	-	-	Enable unstable bare node builtins feature	Options:	merged.deno.txt:649	-	-
+deno.bench	opt	--unstable-byonm	none	-	-	Enable unstable 'bring your own node_modules' feature	Options:	merged.deno.txt:654	-	-
+deno.bench	opt	--unstable-sloppy-imports	none	-	-	Enable unstable resolving of specifiers by extension probing, .js to .ts, and directory probing.	Options:	merged.deno.txt:659	-	-
+deno.bench	opt	--unstable-broadcast-channel	none	-	-	Enable unstable `BroadcastChannel` API	Options:	merged.deno.txt:664	-	-
+deno.bench	opt	--unstable-cron	none	-	-	Enable unstable Deno.cron API	Options:	merged.deno.txt:667	-	-
+deno.bench	opt	--unstable-ffi	none	-	-	Enable unstable FFI APIs	Options:	merged.deno.txt:670	-	-
+deno.bench	opt	--unstable-fs	none	-	-	Enable unstable file system APIs	Options:	merged.deno.txt:673	-	-
+deno.bench	opt	--unstable-http	none	-	-	Enable unstable HTTP APIs	Options:	merged.deno.txt:676	-	-
+deno.bench	opt	--unstable-kv	none	-	-	Enable unstable Key-Value store APIs	Options:	merged.deno.txt:679	-	-
+deno.bench	opt	--unstable-net	none	-	-	Enable unstable net APIs	Options:	merged.deno.txt:682	-	-
+deno.bench	opt	--unstable-temporal	none	-	-	Enable unstable Temporal API	Options:	merged.deno.txt:685	-	-
+deno.bench	opt	--unstable-unsafe-proto	none	-	-	Enable unsafe __proto__ support. This is a security risk.	Options:	merged.deno.txt:688	-	-
+deno.bench	opt	--unstable-webgpu	none	-	-	Enable unstable `WebGPU` API	Options:	merged.deno.txt:691	-	-
+deno.bench	opt	--unstable-worker-options	none	-	-	Enable unstable Web Worker APIs	Options:	merged.deno.txt:694	-	-
+deno.bundle	arg	source_file	req	source_file	-	-	Arguments:	merged.deno.txt:715	-	-
+deno.bundle	arg	out_file	opt	out_file	-	-	Arguments:	merged.deno.txt:718	-	-
+deno.bundle	opt	--no-check	opt	NO_CHECK_TYPE	-	Skip type-checking. If the value of '--no-check=remote' is supplied, diagnostic errors from remote modules will be ignored.	Options:	merged.deno.txt:722	-	-
+deno.bundle	opt	--import-map	req	FILE	-	Load import map file from local file or remote URL. Docs: https://docs.deno.com/runtime/manual/basics/import_maps Specification: https://wicg.github.io/import-maps/ Examples: https://github.com/WICG/import-maps#the-import-map	Options:	merged.deno.txt:726	-	-
+deno.bundle	opt	-q,--quiet	none	-	-	Suppress diagnostic output	Options:	merged.deno.txt:732	-	-
+deno.bundle	opt	--no-remote	none	-	-	Do not resolve remote modules	Options:	merged.deno.txt:735	-	-
+deno.bundle	opt	--no-npm	none	-	-	Do not resolve npm modules	Options:	merged.deno.txt:738	-	-
+deno.bundle	opt	--node-modules-dir	opt	node-modules-dir	-	Enables or disables the use of a local node_modules folder for npm packages	Options:	merged.deno.txt:741	-	-
+deno.bundle	opt	--vendor	opt	vendor	-	UNSTABLE: Enables or disables the use of a local vendor folder for remote modules and node_modules folder for npm packages	Options:	merged.deno.txt:746	-	-
+deno.bundle	opt	-c,--config	req	FILE	-	The configuration file can be used to configure different aspects of deno including TypeScript, linting, and code formatting. Typically the configuration file will be called `deno.json` or `deno.jsonc` and automatically detected; in that case this flag is not necessary. See https://deno.land/manual@v1.42.1/getting_started/configuration_file	Options:	merged.deno.txt:751	-	-
+deno.bundle	opt	--no-config	none	-	-	Disable automatic loading of the configuration file.	Options:	merged.deno.txt:758	-	-
+deno.bundle	opt	-r,--reload	opt	CACHE_BLOCKLIST	-	Reload source code cache (recompile TypeScript) --reload Reload everything	Options:	merged.deno.txt:761	-	-
+deno.bundle	opt	--reload	req	https://deno.land/std	-	Reload only standard modules	Options:	merged.deno.txt:765	-	-
+deno.bundle	opt	--lock	opt	FILE	-	Check the specified lock file.	Options:	merged.deno.txt:774	-	-
+deno.bundle	opt	--lock-write	none	-	-	Force overwriting the lock file.	Options:	merged.deno.txt:779	-	-
+deno.bundle	opt	--no-lock	none	-	-	Disable auto discovery of the lock file.	Options:	merged.deno.txt:782	-	-
+deno.bundle	opt	--cert	req	FILE	-	Load certificate authority from PEM encoded file	Options:	merged.deno.txt:785	-	-
+deno.bundle	opt	--check	opt	CHECK_TYPE	-	Set type-checking behavior. This subcommand type-checks local modules by default, so adding --check is redundant. If the value of '--check=all' is supplied, diagnostic errors from remote modules will be included.	Options:	merged.deno.txt:788	-	-
+deno.bundle	opt	--watch	none	-	-	Watch for file changes and restart process automatically. Only local files from entry point module graph are watched.	Options:	merged.deno.txt:796	-	-
+deno.bundle	opt	--watch-exclude	opt	FILES	-	Exclude provided files/patterns from watch mode	Options:	merged.deno.txt:800	-	-
+deno.bundle	opt	--no-clear-screen	none	-	-	Do not clear terminal screen when under watch mode	Options:	merged.deno.txt:803	-	-
+deno.bundle	opt	--ext	req	ext	-	Set content type of the supplied file	Options:	merged.deno.txt:806	-	-
+deno.bundle	opt	-h,--help	none	-	-	Print help (see a summary with '-h')	Options:	merged.deno.txt:811	-	-
+deno.bundle	opt	--unstable	none	-	-	Enable unstable features and APIs	Options:	merged.deno.txt:814	-	-
+deno.bundle	opt	--unstable-bare-node-builtins	none	-	-	Enable unstable bare node builtins feature	Options:	merged.deno.txt:817	-	-
+deno.bundle	opt	--unstable-byonm	none	-	-	Enable unstable 'bring your own node_modules' feature	Options:	merged.deno.txt:822	-	-
+deno.bundle	opt	--unstable-sloppy-imports	none	-	-	Enable unstable resolving of specifiers by extension probing, .js to .ts, and directory probing.	Options:	merged.deno.txt:827	-	-
+deno.bundle	opt	--unstable-broadcast-channel	none	-	-	Enable unstable `BroadcastChannel` API	Options:	merged.deno.txt:832	-	-
+deno.bundle	opt	--unstable-cron	none	-	-	Enable unstable Deno.cron API	Options:	merged.deno.txt:835	-	-
+deno.bundle	opt	--unstable-ffi	none	-	-	Enable unstable FFI APIs	Options:	merged.deno.txt:838	-	-
+deno.bundle	opt	--unstable-fs	none	-	-	Enable unstable file system APIs	Options:	merged.deno.txt:841	-	-
+deno.bundle	opt	--unstable-http	none	-	-	Enable unstable HTTP APIs	Options:	merged.deno.txt:844	-	-
+deno.bundle	opt	--unstable-kv	none	-	-	Enable unstable Key-Value store APIs	Options:	merged.deno.txt:847	-	-
+deno.bundle	opt	--unstable-net	none	-	-	Enable unstable net APIs	Options:	merged.deno.txt:850	-	-
+deno.bundle	opt	--unstable-temporal	none	-	-	Enable unstable Temporal API	Options:	merged.deno.txt:853	-	-
+deno.bundle	opt	--unstable-unsafe-proto	none	-	-	Enable unsafe __proto__ support. This is a security risk.	Options:	merged.deno.txt:856	-	-
+deno.bundle	opt	--unstable-webgpu	none	-	-	Enable unstable `WebGPU` API	Options:	merged.deno.txt:859	-	-
+deno.bundle	opt	--unstable-worker-options	none	-	-	Enable unstable Web Worker APIs	Options:	merged.deno.txt:862	-	-
+deno.cache	arg	file	req	file	-	-	Arguments:	merged.deno.txt:882	-	-
+deno.cache	opt	--no-check	opt	NO_CHECK_TYPE	-	Skip type-checking. If the value of '--no-check=remote' is supplied, diagnostic errors from remote modules will be ignored.	Options:	merged.deno.txt:886	-	-
+deno.cache	opt	--import-map	req	FILE	-	Load import map file from local file or remote URL. Docs: https://docs.deno.com/runtime/manual/basics/import_maps Specification: https://wicg.github.io/import-maps/ Examples: https://github.com/WICG/import-maps#the-import-map	Options:	merged.deno.txt:890	-	-
+deno.cache	opt	-q,--quiet	none	-	-	Suppress diagnostic output	Options:	merged.deno.txt:896	-	-
+deno.cache	opt	--no-remote	none	-	-	Do not resolve remote modules	Options:	merged.deno.txt:899	-	-
+deno.cache	opt	--no-npm	none	-	-	Do not resolve npm modules	Options:	merged.deno.txt:902	-	-
+deno.cache	opt	--node-modules-dir	opt	node-modules-dir	-	Enables or disables the use of a local node_modules folder for npm packages	Options:	merged.deno.txt:905	-	-
+deno.cache	opt	--vendor	opt	vendor	-	UNSTABLE: Enables or disables the use of a local vendor folder for remote modules and node_modules folder for npm packages	Options:	merged.deno.txt:910	-	-
+deno.cache	opt	-c,--config	req	FILE	-	The configuration file can be used to configure different aspects of deno including TypeScript, linting, and code formatting. Typically the configuration file will be called `deno.json` or `deno.jsonc` and automatically detected; in that case this flag is not necessary. See https://deno.land/manual@v1.42.1/getting_started/configuration_file	Options:	merged.deno.txt:915	-	-
+deno.cache	opt	--no-config	none	-	-	Disable automatic loading of the configuration file.	Options:	merged.deno.txt:922	-	-
+deno.cache	opt	-r,--reload	opt	CACHE_BLOCKLIST	-	Reload source code cache (recompile TypeScript) --reload Reload everything	Options:	merged.deno.txt:925	-	-
+deno.cache	opt	--reload	req	https://deno.land/std	-	Reload only standard modules	Options:	merged.deno.txt:929	-	-
+deno.cache	opt	--lock	opt	FILE	-	Check the specified lock file.	Options:	merged.deno.txt:938	-	-
+deno.cache	opt	--lock-write	none	-	-	Force overwriting the lock file.	Options:	merged.deno.txt:943	-	-
+deno.cache	opt	--no-lock	none	-	-	Disable auto discovery of the lock file.	Options:	merged.deno.txt:946	-	-
+deno.cache	opt	--cert	req	FILE	-	Load certificate authority from PEM encoded file	Options:	merged.deno.txt:949	-	-
+deno.cache	opt	--check	opt	CHECK_TYPE	-	Enable type-checking. This subcommand does not type-check by default. If the value of '--check=all' is supplied, diagnostic errors from remote modules will be included.	Options:	merged.deno.txt:952	-	-
+deno.cache	opt	-h,--help	none	-	-	Print help (see a summary with '-h')	Options:	merged.deno.txt:959	-	-
+deno.cache	opt	--unstable	none	-	-	Enable unstable features and APIs	Options:	merged.deno.txt:962	-	-
+deno.cache	opt	--unstable-bare-node-builtins	none	-	-	Enable unstable bare node builtins feature	Options:	merged.deno.txt:965	-	-
+deno.cache	opt	--unstable-byonm	none	-	-	Enable unstable 'bring your own node_modules' feature	Options:	merged.deno.txt:970	-	-
+deno.cache	opt	--unstable-sloppy-imports	none	-	-	Enable unstable resolving of specifiers by extension probing, .js to .ts, and directory probing.	Options:	merged.deno.txt:975	-	-
+deno.cache	opt	--unstable-broadcast-channel	none	-	-	Enable unstable `BroadcastChannel` API	Options:	merged.deno.txt:980	-	-
+deno.cache	opt	--unstable-cron	none	-	-	Enable unstable Deno.cron API	Options:	merged.deno.txt:983	-	-
+deno.cache	opt	--unstable-ffi	none	-	-	Enable unstable FFI APIs	Options:	merged.deno.txt:986	-	-
+deno.cache	opt	--unstable-fs	none	-	-	Enable unstable file system APIs	Options:	merged.deno.txt:989	-	-
+deno.cache	opt	--unstable-http	none	-	-	Enable unstable HTTP APIs	Options:	merged.deno.txt:992	-	-
+deno.cache	opt	--unstable-kv	none	-	-	Enable unstable Key-Value store APIs	Options:	merged.deno.txt:995	-	-
+deno.cache	opt	--unstable-net	none	-	-	Enable unstable net APIs	Options:	merged.deno.txt:998	-	-
+deno.cache	opt	--unstable-temporal	none	-	-	Enable unstable Temporal API	Options:	merged.deno.txt:1001	-	-
+deno.cache	opt	--unstable-unsafe-proto	none	-	-	Enable unsafe __proto__ support. This is a security risk.	Options:	merged.deno.txt:1004	-	-
+deno.cache	opt	--unstable-webgpu	none	-	-	Enable unstable `WebGPU` API	Options:	merged.deno.txt:1007	-	-
+deno.cache	opt	--unstable-worker-options	none	-	-	Enable unstable Web Worker APIs	Options:	merged.deno.txt:1010	-	-
+deno.check	arg	file	req	file	-	-	Arguments:	merged.deno.txt:1026	-	-
+deno.check	opt	--import-map	req	FILE	-	Load import map file from local file or remote URL. Docs: https://docs.deno.com/runtime/manual/basics/import_maps Specification: https://wicg.github.io/import-maps/ Examples: https://github.com/WICG/import-maps#the-import-map	Options:	merged.deno.txt:1030	-	-
+deno.check	opt	--no-remote	none	-	-	Do not resolve remote modules	Options:	merged.deno.txt:1036	-	-
+deno.check	opt	-q,--quiet	none	-	-	Suppress diagnostic output	Options:	merged.deno.txt:1039	-	-
+deno.check	opt	--no-npm	none	-	-	Do not resolve npm modules	Options:	merged.deno.txt:1042	-	-
+deno.check	opt	--node-modules-dir	opt	node-modules-dir	-	Enables or disables the use of a local node_modules folder for npm packages	Options:	merged.deno.txt:1045	-	-
+deno.check	opt	--vendor	opt	vendor	-	UNSTABLE: Enables or disables the use of a local vendor folder for remote modules and node_modules folder for npm packages	Options:	merged.deno.txt:1050	-	-
+deno.check	opt	-c,--config	req	FILE	-	The configuration file can be used to configure different aspects of deno including TypeScript, linting, and code formatting. Typically the configuration file will be called `deno.json` or `deno.jsonc` and automatically detected; in that case this flag is not necessary. See https://deno.land/manual@v1.42.1/getting_started/configuration_file	Options:	merged.deno.txt:1055	-	-
+deno.check	opt	--no-config	none	-	-	Disable automatic loading of the configuration file.	Options:	merged.deno.txt:1062	-	-
+deno.check	opt	-r,--reload	opt	CACHE_BLOCKLIST	-	Reload source code cache (recompile TypeScript) --reload Reload everything	Options:	merged.deno.txt:1065	-	-
+deno.check	opt	--reload	req	https://deno.land/std	-	Reload only standard modules	Options:	merged.deno.txt:1069	-	-
+deno.check	opt	--lock	opt	FILE	-	Check the specified lock file.	Options:	merged.deno.txt:1078	-	-
+deno.check	opt	--lock-write	none	-	-	Force overwriting the lock file.	Options:	merged.deno.txt:1083	-	-
+deno.check	opt	--no-lock	none	-	-	Disable auto discovery of the lock file.	Options:	merged.deno.txt:1086	-	-
+deno.check	opt	--cert	req	FILE	-	Load certificate authority from PEM encoded file	Options:	merged.deno.txt:1089	-	-
+deno.check	opt	--all	none	-	-	Type-check all code, including remote modules and npm packages	Options:	merged.deno.txt:1092	-	-
+deno.check	opt	-h,--help	none	-	-	Print help (see a summary with '-h')	Options:	merged.deno.txt:1095	-	-
+deno.check	opt	--unstable	none	-	-	Enable unstable features and APIs	Options:	merged.deno.txt:1098	-	-
+deno.check	opt	--unstable-bare-node-builtins	none	-	-	Enable unstable bare node builtins feature	Options:	merged.deno.txt:1101	-	-
+deno.check	opt	--unstable-byonm	none	-	-	Enable unstable 'bring your own node_modules' feature	Options:	merged.deno.txt:1106	-	-
+deno.check	opt	--unstable-sloppy-imports	none	-	-	Enable unstable resolving of specifiers by extension probing, .js to .ts, and directory probing.	Options:	merged.deno.txt:1111	-	-
+deno.check	opt	--unstable-broadcast-channel	none	-	-	Enable unstable `BroadcastChannel` API	Options:	merged.deno.txt:1116	-	-
+deno.check	opt	--unstable-cron	none	-	-	Enable unstable Deno.cron API	Options:	merged.deno.txt:1119	-	-
+deno.check	opt	--unstable-ffi	none	-	-	Enable unstable FFI APIs	Options:	merged.deno.txt:1122	-	-
+deno.check	opt	--unstable-fs	none	-	-	Enable unstable file system APIs	Options:	merged.deno.txt:1125	-	-
+deno.check	opt	--unstable-http	none	-	-	Enable unstable HTTP APIs	Options:	merged.deno.txt:1128	-	-
+deno.check	opt	--unstable-kv	none	-	-	Enable unstable Key-Value store APIs	Options:	merged.deno.txt:1131	-	-
+deno.check	opt	--unstable-net	none	-	-	Enable unstable net APIs	Options:	merged.deno.txt:1134	-	-
+deno.check	opt	--unstable-temporal	none	-	-	Enable unstable Temporal API	Options:	merged.deno.txt:1137	-	-
+deno.check	opt	--unstable-unsafe-proto	none	-	-	Enable unsafe __proto__ support. This is a security risk.	Options:	merged.deno.txt:1140	-	-
+deno.check	opt	--unstable-webgpu	none	-	-	Enable unstable `WebGPU` API	Options:	merged.deno.txt:1143	-	-
+deno.check	opt	--unstable-worker-options	none	-	-	Enable unstable Web Worker APIs	Options:	merged.deno.txt:1146	-	-
+deno.compile	arg	SCRIPT_ARG	opt	SCRIPT_ARG	-	Script arg	Arguments:	merged.deno.txt:1177	-	-
+deno.compile	opt	--no-check	opt	NO_CHECK_TYPE	-	Skip type-checking. If the value of '--no-check=remote' is supplied, diagnostic errors from remote modules will be ignored.	Options:	merged.deno.txt:1181	-	-
+deno.compile	opt	--import-map	req	FILE	-	Load import map file from local file or remote URL. Docs: https://docs.deno.com/runtime/manual/basics/import_maps Specification: https://wicg.github.io/import-maps/ Examples: https://github.com/WICG/import-maps#the-import-map	Options:	merged.deno.txt:1185	-	-
+deno.compile	opt	-q,--quiet	none	-	-	Suppress diagnostic output	Options:	merged.deno.txt:1191	-	-
+deno.compile	opt	--no-remote	none	-	-	Do not resolve remote modules	Options:	merged.deno.txt:1194	-	-
+deno.compile	opt	--no-npm	none	-	-	Do not resolve npm modules	Options:	merged.deno.txt:1197	-	-
+deno.compile	opt	--node-modules-dir	opt	node-modules-dir	-	Enables or disables the use of a local node_modules folder for npm packages	Options:	merged.deno.txt:1200	-	-
+deno.compile	opt	--vendor	opt	vendor	-	UNSTABLE: Enables or disables the use of a local vendor folder for remote modules and node_modules folder for npm packages	Options:	merged.deno.txt:1205	-	-
+deno.compile	opt	-c,--config	req	FILE	-	The configuration file can be used to configure different aspects of deno including TypeScript, linting, and code formatting. Typically the configuration file will be called `deno.json` or `deno.jsonc` and automatically detected; in that case this flag is not necessary. See https://deno.land/manual@v1.42.1/getting_started/configuration_file	Options:	merged.deno.txt:1210	-	-
+deno.compile	opt	--no-config	none	-	-	Disable automatic loading of the configuration file.	Options:	merged.deno.txt:1217	-	-
+deno.compile	opt	-r,--reload	opt	CACHE_BLOCKLIST	-	Reload source code cache (recompile TypeScript) --reload Reload everything	Options:	merged.deno.txt:1220	-	-
+deno.compile	opt	--reload	req	https://deno.land/std	-	Reload only standard modules	Options:	merged.deno.txt:1224	-	-
+deno.compile	opt	--lock	opt	FILE	-	Check the specified lock file.	Options:	merged.deno.txt:1233	-	-
+deno.compile	opt	--lock-write	none	-	-	Force overwriting the lock file.	Options:	merged.deno.txt:1238	-	-
+deno.compile	opt	--no-lock	none	-	-	Disable auto discovery of the lock file.	Options:	merged.deno.txt:1241	-	-
+deno.compile	opt	--cert	req	FILE	-	Load certificate authority from PEM encoded file	Options:	merged.deno.txt:1244	-	-
+deno.compile	opt	--allow-read	opt	PATH	-	Allow file system read access. Optionally specify allowed paths. Docs: https://deno.land/manual@v1.42.1/basics/permissions Examples:	Options:	merged.deno.txt:1247	-	-
+deno.compile	opt	--deny-read	opt	PATH	-	Deny file system read access. Optionally specify denied paths. Docs: https://deno.land/manual@v1.42.1/basics/permissions Examples:	Options:	merged.deno.txt:1254	-	-
+deno.compile	opt	--allow-write	opt	PATH	-	Allow file system write access. Optionally specify allowed paths. Docs: https://deno.land/manual@v1.42.1/basics/permissions Examples:	Options:	merged.deno.txt:1261	-	-
+deno.compile	opt	--deny-write	opt	PATH	-	Deny file system write access. Optionally specify denied paths. Docs: https://deno.land/manual@v1.42.1/basics/permissions Examples:	Options:	merged.deno.txt:1268	-	-
+deno.compile	opt	--allow-net	opt	IP_OR_HOSTNAME	-	Allow network access. Optionally specify allowed IP addresses and host names, with ports as necessary. Docs: https://deno.land/manual@v1.42.1/basics/permissions Examples:	Options:	merged.deno.txt:1275	-	-
+deno.compile	opt	--deny-net	opt	IP_OR_HOSTNAME	-	Deny network access. Optionally specify denied IP addresses and host names, with ports as necessary. Docs: https://deno.land/manual@v1.42.1/basics/permissions Examples:	Options:	merged.deno.txt:1282	-	-
+deno.compile	opt	--unsafely-ignore-certificate-errors	opt	HOSTNAMES	-	DANGER: Disables verification of TLS certificates	Options:	merged.deno.txt:1289	-	-
+deno.compile	opt	--allow-env	opt	VARIABLE_NAME	-	Allow access to system environment information. Optionally specify accessible environment variables. Docs: https://deno.land/manual@v1.42.1/basics/permissions Examples:	Options:	merged.deno.txt:1292	-	-
+deno.compile	opt	--deny-env	opt	VARIABLE_NAME	-	Deny access to system environment information. Optionally specify accessible environment variables. Docs: https://deno.land/manual@v1.42.1/basics/permissions Examples:	Options:	merged.deno.txt:1299	-	-
+deno.compile	opt	--allow-sys	opt	API_NAME	-	Allow access to OS information. Optionally allow specific APIs by function name. Docs: https://deno.land/manual@v1.42.1/basics/permissions Examples:	Options:	merged.deno.txt:1306	-	-
+deno.compile	opt	--deny-sys	opt	API_NAME	-	Deny access to OS information. Optionally deny specific APIs by function name. Docs: https://deno.land/manual@v1.42.1/basics/permissions Examples:	Options:	merged.deno.txt:1313	-	-
+deno.compile	opt	--allow-run	opt	PROGRAM_NAME	-	Allow running subprocesses. Optionally specify allowed runnable program names. Docs: https://deno.land/manual@v1.42.1/basics/permissions Examples:	Options:	merged.deno.txt:1320	-	-
+deno.compile	opt	--deny-run	opt	PROGRAM_NAME	-	Deny running subprocesses. Optionally specify denied runnable program names. Docs: https://deno.land/manual@v1.42.1/basics/permissions Examples:	Options:	merged.deno.txt:1327	-	-
+deno.compile	opt	--allow-ffi	opt	PATH	-	(Unstable) Allow loading dynamic libraries. Optionally specify allowed directories or files. Docs: https://deno.land/manual@v1.42.1/basics/permissions Examples:	Options:	merged.deno.txt:1334	-	-
+deno.compile	opt	--deny-ffi	opt	PATH	-	(Unstable) Deny loading dynamic libraries. Optionally specify denied directories or files. Docs: https://deno.land/manual@v1.42.1/basics/permissions Examples:	Options:	merged.deno.txt:1341	-	-
+deno.compile	opt	--allow-hrtime	none	-	-	Allow high-resolution time measurement. Note: this can enable timing attacks and fingerprinting. Docs: https://deno.land/manual@v1.42.1/basics/permissions	Options:	merged.deno.txt:1348	-	-
+deno.compile	opt	--deny-hrtime	none	-	-	Deny high-resolution time measurement. Note: this can prevent timing attacks and fingerprinting. Docs: https://deno.land/manual@v1.42.1/basics/permissions	Options:	merged.deno.txt:1353	-	-
+deno.compile	opt	-A,--allow-all	none	-	-	Allow all permissions. Learn more about permissions in Deno: https://deno.land/manual@v1.42.1/basics/permissions	Options:	merged.deno.txt:1358	-	-
+deno.compile	opt	--no-prompt	none	-	-	Always throw if required permission wasn't passed	Options:	merged.deno.txt:1363	-	-
+deno.compile	opt	--cached-only	none	-	-	Require that remote dependencies are already cached	Options:	merged.deno.txt:1366	-	-
+deno.compile	opt	--location	req	HREF	-	Value of 'globalThis.location' used by some web APIs	Options:	merged.deno.txt:1369	-	-
+deno.compile	opt	--v8-flags	opt	v8-flags	-	To see a list of all available flags use --v8-flags=--help. Any flags set with this flag are appended after the DENO_V8_FLAGS environmental variable	Options:	merged.deno.txt:1372	-	-
+deno.compile	opt	--seed	req	NUMBER	-	Set the random number generator seed	Options:	merged.deno.txt:1376	-	-
+deno.compile	opt	--check	opt	CHECK_TYPE	-	Set type-checking behavior. This subcommand type-checks local modules by default, so adding --check is redundant. If the value of '--check=all' is supplied, diagnostic errors from remote modules will be included.	Options:	merged.deno.txt:1379	-	-
+deno.compile	opt	--include	req	include	-	Includes an additional module in the compiled executable's module graph. Use this flag if a dynamically imported module or a web worker main module fails to load in the executable. This flag can be passed multiple times, to include multiple additional modules.	Options:	merged.deno.txt:1387	repeatable	-
+deno.compile	opt	-o,--output	req	output	-	Output file (defaults to $PWD/<inferred-name>)	Options:	merged.deno.txt:1393	-	-
+deno.compile	opt	--target	req	target	-	Target OS architecture	Options:	merged.deno.txt:1396	-	-
+deno.compile	opt	--no-terminal	none	-	-	Hide terminal on Windows	Options:	merged.deno.txt:1401	-	-
+deno.compile	opt	--ext	req	ext	-	Set content type of the supplied file	Options:	merged.deno.txt:1404	-	-
+deno.compile	opt	--env	opt	FILE	-	UNSTABLE: Load environment variables from local file. Only the first environment variable with a given key is used. Existing process environment variables are not overwritten.	Options:	merged.deno.txt:1409	-	-
+deno.compile	opt	-h,--help	none	-	-	Print help (see a summary with '-h')	Options:	merged.deno.txt:1412	-	-
+deno.compile	opt	--unstable	none	-	-	Enable unstable features and APIs	Options:	merged.deno.txt:1415	-	-
+deno.compile	opt	--unstable-bare-node-builtins	none	-	-	Enable unstable bare node builtins feature	Options:	merged.deno.txt:1418	-	-
+deno.compile	opt	--unstable-byonm	none	-	-	Enable unstable 'bring your own node_modules' feature	Options:	merged.deno.txt:1423	-	-
+deno.compile	opt	--unstable-sloppy-imports	none	-	-	Enable unstable resolving of specifiers by extension probing, .js to .ts, and directory probing.	Options:	merged.deno.txt:1428	-	-
+deno.compile	opt	--unstable-broadcast-channel	none	-	-	Enable unstable `BroadcastChannel` API	Options:	merged.deno.txt:1433	-	-
+deno.compile	opt	--unstable-cron	none	-	-	Enable unstable Deno.cron API	Options:	merged.deno.txt:1436	-	-
+deno.compile	opt	--unstable-ffi	none	-	-	Enable unstable FFI APIs	Options:	merged.deno.txt:1439	-	-
+deno.compile	opt	--unstable-fs	none	-	-	Enable unstable file system APIs	Options:	merged.deno.txt:1442	-	-
+deno.compile	opt	--unstable-http	none	-	-	Enable unstable HTTP APIs	Options:	merged.deno.txt:1445	-	-
+deno.compile	opt	--unstable-kv	none	-	-	Enable unstable Key-Value store APIs	Options:	merged.deno.txt:1448	-	-
+deno.compile	opt	--unstable-net	none	-	-	Enable unstable net APIs	Options:	merged.deno.txt:1451	-	-
+deno.compile	opt	--unstable-temporal	none	-	-	Enable unstable Temporal API	Options:	merged.deno.txt:1454	-	-
+deno.compile	opt	--unstable-unsafe-proto	none	-	-	Enable unsafe __proto__ support. This is a security risk.	Options:	merged.deno.txt:1457	-	-
+deno.compile	opt	--unstable-webgpu	none	-	-	Enable unstable `WebGPU` API	Options:	merged.deno.txt:1460	-	-
+deno.compile	opt	--unstable-worker-options	none	-	-	Enable unstable Web Worker APIs	Options:	merged.deno.txt:1463	-	-
+deno.completions	arg	shell	req	shell	-	[possible values: bash, fish, powershell, zsh, fig]	Arguments:	merged.deno.txt:1478	-	-
+deno.completions	opt	-q,--quiet	none	-	-	Suppress diagnostic output	Options:	merged.deno.txt:1482	-	-
+deno.completions	opt	-h,--help	none	-	-	Print help (see a summary with '-h')	Options:	merged.deno.txt:1485	-	-
+deno.completions	opt	--unstable	none	-	-	Enable unstable features and APIs	Options:	merged.deno.txt:1488	-	-
+deno.completions	opt	--unstable-bare-node-builtins	none	-	-	Enable unstable bare node builtins feature	Options:	merged.deno.txt:1491	-	-
+deno.completions	opt	--unstable-byonm	none	-	-	Enable unstable 'bring your own node_modules' feature	Options:	merged.deno.txt:1496	-	-
+deno.completions	opt	--unstable-sloppy-imports	none	-	-	Enable unstable resolving of specifiers by extension probing, .js to .ts, and directory probing.	Options:	merged.deno.txt:1501	-	-
+deno.completions	opt	--unstable-broadcast-channel	none	-	-	Enable unstable `BroadcastChannel` API	Options:	merged.deno.txt:1506	-	-
+deno.completions	opt	--unstable-cron	none	-	-	Enable unstable Deno.cron API	Options:	merged.deno.txt:1509	-	-
+deno.completions	opt	--unstable-ffi	none	-	-	Enable unstable FFI APIs	Options:	merged.deno.txt:1512	-	-
+deno.completions	opt	--unstable-fs	none	-	-	Enable unstable file system APIs	Options:	merged.deno.txt:1515	-	-
+deno.completions	opt	--unstable-http	none	-	-	Enable unstable HTTP APIs	Options:	merged.deno.txt:1518	-	-
+deno.completions	opt	--unstable-kv	none	-	-	Enable unstable Key-Value store APIs	Options:	merged.deno.txt:1521	-	-
+deno.completions	opt	--unstable-net	none	-	-	Enable unstable net APIs	Options:	merged.deno.txt:1524	-	-
+deno.completions	opt	--unstable-temporal	none	-	-	Enable unstable Temporal API	Options:	merged.deno.txt:1527	-	-
+deno.completions	opt	--unstable-unsafe-proto	none	-	-	Enable unsafe __proto__ support. This is a security risk.	Options:	merged.deno.txt:1530	-	-
+deno.completions	opt	--unstable-webgpu	none	-	-	Enable unstable `WebGPU` API	Options:	merged.deno.txt:1533	-	-
+deno.completions	opt	--unstable-worker-options	none	-	-	Enable unstable Web Worker APIs	Options:	merged.deno.txt:1536	-	-
+deno.coverage	arg	files	opt	files	-	-	Arguments:	merged.deno.txt:1579	-	-
+deno.coverage	opt	--ignore	req	ignore	-	Ignore coverage files	Options:	merged.deno.txt:1583	-	-
+deno.coverage	opt	--include	req	regex	-	Include source files in the report	Options:	merged.deno.txt:1586	-	-
+deno.coverage	opt	-q,--quiet	none	-	-	Suppress diagnostic output	Options:	merged.deno.txt:1591	-	-
+deno.coverage	opt	--exclude	req	regex	-	Exclude source files from the report	Options:	merged.deno.txt:1594	-	-
+deno.coverage	opt	--lcov	none	-	-	Output coverage report in lcov format	Options:	merged.deno.txt:1599	-	-
+deno.coverage	opt	--output	req	output	-	Exports the coverage report in lcov format to the given file. Filename should be passed along with '=' For example '--output=foo.lcov' If no --output arg is specified then the report is written to stdout.	Options:	merged.deno.txt:1602	-	-
+deno.coverage	opt	--html	none	-	-	Output coverage report in HTML format in the given directory	Options:	merged.deno.txt:1607	-	-
+deno.coverage	opt	--detailed	none	-	-	Output coverage report in detailed format in the terminal.	Options:	merged.deno.txt:1610	-	-
+deno.coverage	opt	-h,--help	none	-	-	Print help (see a summary with '-h')	Options:	merged.deno.txt:1613	-	-
+deno.coverage	opt	--unstable	none	-	-	Enable unstable features and APIs	Options:	merged.deno.txt:1616	-	-
+deno.coverage	opt	--unstable-bare-node-builtins	none	-	-	Enable unstable bare node builtins feature	Options:	merged.deno.txt:1619	-	-
+deno.coverage	opt	--unstable-byonm	none	-	-	Enable unstable 'bring your own node_modules' feature	Options:	merged.deno.txt:1624	-	-
+deno.coverage	opt	--unstable-sloppy-imports	none	-	-	Enable unstable resolving of specifiers by extension probing, .js to .ts, and directory probing.	Options:	merged.deno.txt:1629	-	-
+deno.coverage	opt	--unstable-broadcast-channel	none	-	-	Enable unstable `BroadcastChannel` API	Options:	merged.deno.txt:1634	-	-
+deno.coverage	opt	--unstable-cron	none	-	-	Enable unstable Deno.cron API	Options:	merged.deno.txt:1637	-	-
+deno.coverage	opt	--unstable-ffi	none	-	-	Enable unstable FFI APIs	Options:	merged.deno.txt:1640	-	-
+deno.coverage	opt	--unstable-fs	none	-	-	Enable unstable file system APIs	Options:	merged.deno.txt:1643	-	-
+deno.coverage	opt	--unstable-http	none	-	-	Enable unstable HTTP APIs	Options:	merged.deno.txt:1646	-	-
+deno.coverage	opt	--unstable-kv	none	-	-	Enable unstable Key-Value store APIs	Options:	merged.deno.txt:1649	-	-
+deno.coverage	opt	--unstable-net	none	-	-	Enable unstable net APIs	Options:	merged.deno.txt:1652	-	-
+deno.coverage	opt	--unstable-temporal	none	-	-	Enable unstable Temporal API	Options:	merged.deno.txt:1655	-	-
+deno.coverage	opt	--unstable-unsafe-proto	none	-	-	Enable unsafe __proto__ support. This is a security risk.	Options:	merged.deno.txt:1658	-	-
+deno.coverage	opt	--unstable-webgpu	none	-	-	Enable unstable `WebGPU` API	Options:	merged.deno.txt:1661	-	-
+deno.coverage	opt	--unstable-worker-options	none	-	-	Enable unstable Web Worker APIs	Options:	merged.deno.txt:1664	-	-
+deno.doc	arg	source_file	opt	source_file	-	-	Arguments:	merged.deno.txt:1707	-	-
+deno.doc	opt	--import-map	req	FILE	-	Load import map file from local file or remote URL. Docs: https://docs.deno.com/runtime/manual/basics/import_maps Specification: https://wicg.github.io/import-maps/ Examples: https://github.com/WICG/import-maps#the-import-map	Options:	merged.deno.txt:1711	-	-
+deno.doc	opt	-q,--quiet	none	-	-	Suppress diagnostic output	Options:	merged.deno.txt:1717	-	-
+deno.doc	opt	-r,--reload	opt	CACHE_BLOCKLIST	-	Reload source code cache (recompile TypeScript) --reload Reload everything	Options:	merged.deno.txt:1720	-	-
+deno.doc	opt	--reload	req	https://deno.land/std	-	Reload only standard modules	Options:	merged.deno.txt:1724	-	-
+deno.doc	opt	--lock	opt	FILE	-	Check the specified lock file.	Options:	merged.deno.txt:1733	-	-
+deno.doc	opt	--no-lock	none	-	-	Disable auto discovery of the lock file.	Options:	merged.deno.txt:1738	-	-
+deno.doc	opt	--no-npm	none	-	-	Do not resolve npm modules	Options:	merged.deno.txt:1741	-	-
+deno.doc	opt	--no-remote	none	-	-	Do not resolve remote modules	Options:	merged.deno.txt:1744	-	-
+deno.doc	opt	--json	none	-	-	Output documentation in JSON format	Options:	merged.deno.txt:1747	-	-
+deno.doc	opt	--html	none	-	-	Output documentation in HTML format	Options:	merged.deno.txt:1750	-	-
+deno.doc	opt	--name	req	name	-	The name that will be displayed in the docs	Options:	merged.deno.txt:1753	-	-
+deno.doc	opt	--output	req	output	-	Directory for HTML documentation output	Options:	merged.deno.txt:1756	-	-
+deno.doc	opt	--private	none	-	-	Output private documentation	Options:	merged.deno.txt:1759	-	-
+deno.doc	opt	--filter	req	filter	-	Dot separated path to symbol	Options:	merged.deno.txt:1762	-	-
+deno.doc	opt	--lint	none	-	-	Output documentation diagnostics.	Options:	merged.deno.txt:1765	-	-
+deno.doc	opt	-h,--help	none	-	-	Print help (see a summary with '-h')	Options:	merged.deno.txt:1768	-	-
+deno.doc	opt	--unstable	none	-	-	Enable unstable features and APIs	Options:	merged.deno.txt:1771	-	-
+deno.doc	opt	--unstable-bare-node-builtins	none	-	-	Enable unstable bare node builtins feature	Options:	merged.deno.txt:1774	-	-
+deno.doc	opt	--unstable-byonm	none	-	-	Enable unstable 'bring your own node_modules' feature	Options:	merged.deno.txt:1779	-	-
+deno.doc	opt	--unstable-sloppy-imports	none	-	-	Enable unstable resolving of specifiers by extension probing, .js to .ts, and directory probing.	Options:	merged.deno.txt:1784	-	-
+deno.doc	opt	--unstable-broadcast-channel	none	-	-	Enable unstable `BroadcastChannel` API	Options:	merged.deno.txt:1789	-	-
+deno.doc	opt	--unstable-cron	none	-	-	Enable unstable Deno.cron API	Options:	merged.deno.txt:1792	-	-
+deno.doc	opt	--unstable-ffi	none	-	-	Enable unstable FFI APIs	Options:	merged.deno.txt:1795	-	-
+deno.doc	opt	--unstable-fs	none	-	-	Enable unstable file system APIs	Options:	merged.deno.txt:1798	-	-
+deno.doc	opt	--unstable-http	none	-	-	Enable unstable HTTP APIs	Options:	merged.deno.txt:1801	-	-
+deno.doc	opt	--unstable-kv	none	-	-	Enable unstable Key-Value store APIs	Options:	merged.deno.txt:1804	-	-
+deno.doc	opt	--unstable-net	none	-	-	Enable unstable net APIs	Options:	merged.deno.txt:1807	-	-
+deno.doc	opt	--unstable-temporal	none	-	-	Enable unstable Temporal API	Options:	merged.deno.txt:1810	-	-
+deno.doc	opt	--unstable-unsafe-proto	none	-	-	Enable unsafe __proto__ support. This is a security risk.	Options:	merged.deno.txt:1813	-	-
+deno.doc	opt	--unstable-webgpu	none	-	-	Enable unstable `WebGPU` API	Options:	merged.deno.txt:1816	-	-
+deno.doc	opt	--unstable-worker-options	none	-	-	Enable unstable Web Worker APIs	Options:	merged.deno.txt:1819	-	-
+deno.eval	arg	CODE_ARG	req	CODE_ARG	-	Code arg	Arguments:	merged.deno.txt:1839	-	-
+deno.eval	opt	--no-check	opt	NO_CHECK_TYPE	-	Skip type-checking. If the value of '--no-check=remote' is supplied, diagnostic errors from remote modules will be ignored.	Options:	merged.deno.txt:1843	-	-
+deno.eval	opt	--import-map	req	FILE	-	Load import map file from local file or remote URL. Docs: https://docs.deno.com/runtime/manual/basics/import_maps Specification: https://wicg.github.io/import-maps/ Examples: https://github.com/WICG/import-maps#the-import-map	Options:	merged.deno.txt:1847	-	-
+deno.eval	opt	-q,--quiet	none	-	-	Suppress diagnostic output	Options:	merged.deno.txt:1853	-	-
+deno.eval	opt	--no-remote	none	-	-	Do not resolve remote modules	Options:	merged.deno.txt:1856	-	-
+deno.eval	opt	--no-npm	none	-	-	Do not resolve npm modules	Options:	merged.deno.txt:1859	-	-
+deno.eval	opt	--node-modules-dir	opt	node-modules-dir	-	Enables or disables the use of a local node_modules folder for npm packages	Options:	merged.deno.txt:1862	-	-
+deno.eval	opt	--vendor	opt	vendor	-	UNSTABLE: Enables or disables the use of a local vendor folder for remote modules and node_modules folder for npm packages	Options:	merged.deno.txt:1867	-	-
+deno.eval	opt	-c,--config	req	FILE	-	The configuration file can be used to configure different aspects of deno including TypeScript, linting, and code formatting. Typically the configuration file will be called `deno.json` or `deno.jsonc` and automatically detected; in that case this flag is not necessary. See https://deno.land/manual@v1.42.1/getting_started/configuration_file	Options:	merged.deno.txt:1872	-	-
+deno.eval	opt	--no-config	none	-	-	Disable automatic loading of the configuration file.	Options:	merged.deno.txt:1879	-	-
+deno.eval	opt	-r,--reload	opt	CACHE_BLOCKLIST	-	Reload source code cache (recompile TypeScript) --reload Reload everything	Options:	merged.deno.txt:1882	-	-
+deno.eval	opt	--reload	req	https://deno.land/std	-	Reload only standard modules	Options:	merged.deno.txt:1886	-	-
+deno.eval	opt	--lock	opt	FILE	-	Check the specified lock file.	Options:	merged.deno.txt:1895	-	-
+deno.eval	opt	--lock-write	none	-	-	Force overwriting the lock file.	Options:	merged.deno.txt:1900	-	-
+deno.eval	opt	--no-lock	none	-	-	Disable auto discovery of the lock file.	Options:	merged.deno.txt:1903	-	-
+deno.eval	opt	--cert	req	FILE	-	Load certificate authority from PEM encoded file	Options:	merged.deno.txt:1906	-	-
+deno.eval	opt	--inspect	opt	HOST_AND_PORT	-	Activate inspector on host:port (default: 127.0.0.1:9229)	Options:	merged.deno.txt:1909	-	-
+deno.eval	opt	--inspect-brk	opt	HOST_AND_PORT	-	Activate inspector on host:port, wait for debugger to connect and break at the start of user script	Options:	merged.deno.txt:1912	-	-
+deno.eval	opt	--inspect-wait	opt	HOST_AND_PORT	-	Activate inspector on host:port and wait for debugger to connect before running user code	Options:	merged.deno.txt:1915	-	-
+deno.eval	opt	--cached-only	none	-	-	Require that remote dependencies are already cached	Options:	merged.deno.txt:1918	-	-
+deno.eval	opt	--location	req	HREF	-	Value of 'globalThis.location' used by some web APIs	Options:	merged.deno.txt:1921	-	-
+deno.eval	opt	--v8-flags	opt	v8-flags	-	To see a list of all available flags use --v8-flags=--help. Any flags set with this flag are appended after the DENO_V8_FLAGS environmental variable	Options:	merged.deno.txt:1924	-	-
+deno.eval	opt	--seed	req	NUMBER	-	Set the random number generator seed	Options:	merged.deno.txt:1928	-	-
+deno.eval	opt	--check	opt	CHECK_TYPE	-	Enable type-checking. This subcommand does not type-check by default. If the value of '--check=all' is supplied, diagnostic errors from remote modules will be included.	Options:	merged.deno.txt:1931	-	-
+deno.eval	opt	--ext	req	ext	-	Set content type of the supplied file	Options:	merged.deno.txt:1938	-	-
+deno.eval	opt	-p,--print	none	-	-	print result to stdout	Options:	merged.deno.txt:1943	-	-
+deno.eval	opt	--env	opt	FILE	-	UNSTABLE: Load environment variables from local file. Only the first environment variable with a given key is used. Existing process environment variables are not overwritten.	Options:	merged.deno.txt:1946	-	-
+deno.eval	opt	-h,--help	none	-	-	Print help (see a summary with '-h')	Options:	merged.deno.txt:1949	-	-
+deno.eval	opt	--unstable	none	-	-	Enable unstable features and APIs	Options:	merged.deno.txt:1952	-	-
+deno.eval	opt	--unstable-bare-node-builtins	none	-	-	Enable unstable bare node builtins feature	Options:	merged.deno.txt:1955	-	-
+deno.eval	opt	--unstable-byonm	none	-	-	Enable unstable 'bring your own node_modules' feature	Options:	merged.deno.txt:1960	-	-
+deno.eval	opt	--unstable-sloppy-imports	none	-	-	Enable unstable resolving of specifiers by extension probing, .js to .ts, and directory probing.	Options:	merged.deno.txt:1965	-	-
+deno.eval	opt	--unstable-broadcast-channel	none	-	-	Enable unstable `BroadcastChannel` API	Options:	merged.deno.txt:1970	-	-
+deno.eval	opt	--unstable-cron	none	-	-	Enable unstable Deno.cron API	Options:	merged.deno.txt:1973	-	-
+deno.eval	opt	--unstable-ffi	none	-	-	Enable unstable FFI APIs	Options:	merged.deno.txt:1976	-	-
+deno.eval	opt	--unstable-fs	none	-	-	Enable unstable file system APIs	Options:	merged.deno.txt:1979	-	-
+deno.eval	opt	--unstable-http	none	-	-	Enable unstable HTTP APIs	Options:	merged.deno.txt:1982	-	-
+deno.eval	opt	--unstable-kv	none	-	-	Enable unstable Key-Value store APIs	Options:	merged.deno.txt:1985	-	-
+deno.eval	opt	--unstable-net	none	-	-	Enable unstable net APIs	Options:	merged.deno.txt:1988	-	-
+deno.eval	opt	--unstable-temporal	none	-	-	Enable unstable Temporal API	Options:	merged.deno.txt:1991	-	-
+deno.eval	opt	--unstable-unsafe-proto	none	-	-	Enable unsafe __proto__ support. This is a security risk.	Options:	merged.deno.txt:1994	-	-
+deno.eval	opt	--unstable-webgpu	none	-	-	Enable unstable `WebGPU` API	Options:	merged.deno.txt:1997	-	-
+deno.eval	opt	--unstable-worker-options	none	-	-	Enable unstable Web Worker APIs	Options:	merged.deno.txt:2000	-	-
+deno.fmt	arg	files	opt	files	-	-	Arguments:	merged.deno.txt:2028	-	-
+deno.fmt	opt	-c,--config	req	FILE	-	The configuration file can be used to configure different aspects of deno including TypeScript, linting, and code formatting. Typically the configuration file will be called `deno.json` or `deno.jsonc` and automatically detected; in that case this flag is not necessary. See https://deno.land/manual@v1.42.1/getting_started/configuration_file	Options:	merged.deno.txt:2032	-	-
+deno.fmt	opt	--no-config	none	-	-	Disable automatic loading of the configuration file.	Options:	merged.deno.txt:2039	-	-
+deno.fmt	opt	-q,--quiet	none	-	-	Suppress diagnostic output	Options:	merged.deno.txt:2042	-	-
+deno.fmt	opt	--check	none	-	-	Check if the source files are formatted	Options:	merged.deno.txt:2045	-	-
+deno.fmt	opt	--ext	req	ext	-	Set content type of the supplied file	Options:	merged.deno.txt:2048	-	-
+deno.fmt	opt	--ignore	req	ignore	-	Ignore formatting particular source files	Options:	merged.deno.txt:2054	-	-
+deno.fmt	opt	--watch	none	-	-	Watch for file changes and restart process automatically. Only local files from entry point module graph are watched.	Options:	merged.deno.txt:2057	-	-
+deno.fmt	opt	--watch-exclude	opt	FILES	-	Exclude provided files/patterns from watch mode	Options:	merged.deno.txt:2061	-	-
+deno.fmt	opt	--no-clear-screen	none	-	-	Do not clear terminal screen when under watch mode	Options:	merged.deno.txt:2064	-	-
+deno.fmt	opt	--use-tabs	opt	use-tabs	-	Use tabs instead of spaces for indentation. Defaults to false.	Options:	merged.deno.txt:2067	-	-
+deno.fmt	opt	--line-width	req	line-width	-	Define maximum line width. Defaults to 80.	Options:	merged.deno.txt:2072	-	-
+deno.fmt	opt	--indent-width	req	indent-width	-	Define indentation width. Defaults to 2.	Options:	merged.deno.txt:2075	-	-
+deno.fmt	opt	--single-quote	opt	single-quote	-	Use single quotes. Defaults to false.	Options:	merged.deno.txt:2078	-	-
+deno.fmt	opt	--prose-wrap	req	prose-wrap	-	Define how prose should be wrapped. Defaults to always.	Options:	merged.deno.txt:2083	-	-
+deno.fmt	opt	--no-semicolons	opt	no-semicolons	-	Don't use semicolons except where necessary. Defaults to false.	Options:	merged.deno.txt:2088	-	-
+deno.fmt	opt	-h,--help	none	-	-	Print help (see a summary with '-h')	Options:	merged.deno.txt:2093	-	-
+deno.fmt	opt	--unstable	none	-	-	Enable unstable features and APIs	Options:	merged.deno.txt:2096	-	-
+deno.fmt	opt	--unstable-bare-node-builtins	none	-	-	Enable unstable bare node builtins feature	Options:	merged.deno.txt:2099	-	-
+deno.fmt	opt	--unstable-byonm	none	-	-	Enable unstable 'bring your own node_modules' feature	Options:	merged.deno.txt:2104	-	-
+deno.fmt	opt	--unstable-sloppy-imports	none	-	-	Enable unstable resolving of specifiers by extension probing, .js to .ts, and directory probing.	Options:	merged.deno.txt:2109	-	-
+deno.fmt	opt	--unstable-broadcast-channel	none	-	-	Enable unstable `BroadcastChannel` API	Options:	merged.deno.txt:2114	-	-
+deno.fmt	opt	--unstable-cron	none	-	-	Enable unstable Deno.cron API	Options:	merged.deno.txt:2117	-	-
+deno.fmt	opt	--unstable-ffi	none	-	-	Enable unstable FFI APIs	Options:	merged.deno.txt:2120	-	-
+deno.fmt	opt	--unstable-fs	none	-	-	Enable unstable file system APIs	Options:	merged.deno.txt:2123	-	-
+deno.fmt	opt	--unstable-http	none	-	-	Enable unstable HTTP APIs	Options:	merged.deno.txt:2126	-	-
+deno.fmt	opt	--unstable-kv	none	-	-	Enable unstable Key-Value store APIs	Options:	merged.deno.txt:2129	-	-
+deno.fmt	opt	--unstable-net	none	-	-	Enable unstable net APIs	Options:	merged.deno.txt:2132	-	-
+deno.fmt	opt	--unstable-temporal	none	-	-	Enable unstable Temporal API	Options:	merged.deno.txt:2135	-	-
+deno.fmt	opt	--unstable-unsafe-proto	none	-	-	Enable unsafe __proto__ support. This is a security risk.	Options:	merged.deno.txt:2138	-	-
+deno.fmt	opt	--unstable-webgpu	none	-	-	Enable unstable `WebGPU` API	Options:	merged.deno.txt:2141	-	-
+deno.fmt	opt	--unstable-worker-options	none	-	-	Enable unstable Web Worker APIs	Options:	merged.deno.txt:2144	-	-
+deno.info	arg	file	opt	file	-	-	Arguments:	merged.deno.txt:2183	-	-
+deno.info	opt	-r,--reload	opt	CACHE_BLOCKLIST	-	Reload source code cache (recompile TypeScript) --reload Reload everything	Options:	merged.deno.txt:2187	-	-
+deno.info	opt	--reload	req	https://deno.land/std	-	Reload only standard modules	Options:	merged.deno.txt:2191	-	-
+deno.info	opt	--cert	req	FILE	-	Load certificate authority from PEM encoded file	Options:	merged.deno.txt:2200	-	-
+deno.info	opt	-q,--quiet	none	-	-	Suppress diagnostic output	Options:	merged.deno.txt:2203	-	-
+deno.info	opt	--location	req	HREF	-	Show files used for origin bound APIs like the Web Storage API when running a script with '--location=<HREF>'	Options:	merged.deno.txt:2206	-	-
+deno.info	opt	--no-config	none	-	-	Disable automatic loading of the configuration file.	Options:	merged.deno.txt:2209	-	-
+deno.info	opt	--no-remote	none	-	-	Do not resolve remote modules	Options:	merged.deno.txt:2212	-	-
+deno.info	opt	--no-npm	none	-	-	Do not resolve npm modules	Options:	merged.deno.txt:2215	-	-
+deno.info	opt	--lock	opt	FILE	-	Check the specified lock file.	Options:	merged.deno.txt:2218	-	-
+deno.info	opt	--lock-write	none	-	-	Force overwriting the lock file.	Options:	merged.deno.txt:2223	-	-
+deno.info	opt	--no-lock	none	-	-	Disable auto discovery of the lock file.	Options:	merged.deno.txt:2226	-	-
+deno.info	opt	-c,--config	req	FILE	-	The configuration file can be used to configure different aspects of deno including TypeScript, linting, and code formatting. Typically the configuration file will be called `deno.json` or `deno.jsonc` and automatically detected; in that case this flag is not necessary. See https://deno.land/manual@v1.42.1/getting_started/configuration_file	Options:	merged.deno.txt:2229	-	-
+deno.info	opt	--import-map	req	FILE	-	Load import map file from local file or remote URL. Docs: https://docs.deno.com/runtime/manual/basics/import_maps Specification: https://wicg.github.io/import-maps/ Examples: https://github.com/WICG/import-maps#the-import-map	Options:	merged.deno.txt:2236	-	-
+deno.info	opt	--node-modules-dir	opt	node-modules-dir	-	Enables or disables the use of a local node_modules folder for npm packages	Options:	merged.deno.txt:2242	-	-
+deno.info	opt	--vendor	opt	vendor	-	UNSTABLE: Enables or disables the use of a local vendor folder for remote modules and node_modules folder for npm packages	Options:	merged.deno.txt:2247	-	-
+deno.info	opt	--json	none	-	-	UNSTABLE: Outputs the information in JSON format	Options:	merged.deno.txt:2252	-	-
+deno.info	opt	-h,--help	none	-	-	Print help (see a summary with '-h')	Options:	merged.deno.txt:2255	-	-
+deno.info	opt	--unstable	none	-	-	Enable unstable features and APIs	Options:	merged.deno.txt:2258	-	-
+deno.info	opt	--unstable-bare-node-builtins	none	-	-	Enable unstable bare node builtins feature	Options:	merged.deno.txt:2261	-	-
+deno.info	opt	--unstable-byonm	none	-	-	Enable unstable 'bring your own node_modules' feature	Options:	merged.deno.txt:2266	-	-
+deno.info	opt	--unstable-sloppy-imports	none	-	-	Enable unstable resolving of specifiers by extension probing, .js to .ts, and directory probing.	Options:	merged.deno.txt:2271	-	-
+deno.info	opt	--unstable-broadcast-channel	none	-	-	Enable unstable `BroadcastChannel` API	Options:	merged.deno.txt:2276	-	-
+deno.info	opt	--unstable-cron	none	-	-	Enable unstable Deno.cron API	Options:	merged.deno.txt:2279	-	-
+deno.info	opt	--unstable-ffi	none	-	-	Enable unstable FFI APIs	Options:	merged.deno.txt:2282	-	-
+deno.info	opt	--unstable-fs	none	-	-	Enable unstable file system APIs	Options:	merged.deno.txt:2285	-	-
+deno.info	opt	--unstable-http	none	-	-	Enable unstable HTTP APIs	Options:	merged.deno.txt:2288	-	-
+deno.info	opt	--unstable-kv	none	-	-	Enable unstable Key-Value store APIs	Options:	merged.deno.txt:2291	-	-
+deno.info	opt	--unstable-net	none	-	-	Enable unstable net APIs	Options:	merged.deno.txt:2294	-	-
+deno.info	opt	--unstable-temporal	none	-	-	Enable unstable Temporal API	Options:	merged.deno.txt:2297	-	-
+deno.info	opt	--unstable-unsafe-proto	none	-	-	Enable unsafe __proto__ support. This is a security risk.	Options:	merged.deno.txt:2300	-	-
+deno.info	opt	--unstable-webgpu	none	-	-	Enable unstable `WebGPU` API	Options:	merged.deno.txt:2303	-	-
+deno.info	opt	--unstable-worker-options	none	-	-	Enable unstable Web Worker APIs	Options:	merged.deno.txt:2306	-	-
+deno.init	arg	dir	opt	dir	-	-	Arguments:	merged.deno.txt:2318	-	-
+deno.init	opt	-q,--quiet	none	-	-	Suppress diagnostic output	Options:	merged.deno.txt:2321	-	-
+deno.init	opt	-h,--help	none	-	-	Print help	Options:	merged.deno.txt:2323	-	-
+deno.init	opt	--unstable	none	-	-	Enable unstable features and APIs	Options:	merged.deno.txt:2325	-	-
+deno.init	opt	--unstable-bare-node-builtins	none	-	-	Enable unstable bare node builtins feature [env: DENO_UNSTABLE_BARE_NODE_BUILTINS=]	Options:	merged.deno.txt:2327	-	-
+deno.init	opt	--unstable-byonm	none	-	-	Enable unstable 'bring your own node_modules' feature [env: DENO_UNSTABLE_BYONM=]	Options:	merged.deno.txt:2329	-	-
+deno.init	opt	--unstable-sloppy-imports	none	-	-	Enable unstable resolving of specifiers by extension probing, .js to .ts, and directory probing. [env: DENO_UNSTABLE_SLOPPY_IMPORTS=]	Options:	merged.deno.txt:2331	-	-
+deno.init	opt	--unstable-broadcast-channel	none	-	-	Enable unstable `BroadcastChannel` API	Options:	merged.deno.txt:2333	-	-
+deno.init	opt	--unstable-cron	none	-	-	Enable unstable Deno.cron API	Options:	merged.deno.txt:2335	-	-
+deno.init	opt	--unstable-ffi	none	-	-	Enable unstable FFI APIs	Options:	merged.deno.txt:2337	-	-
+deno.init	opt	--unstable-fs	none	-	-	Enable unstable file system APIs	Options:	merged.deno.txt:2339	-	-
+deno.init	opt	--unstable-http	none	-	-	Enable unstable HTTP APIs	Options:	merged.deno.txt:2341	-	-
+deno.init	opt	--unstable-kv	none	-	-	Enable unstable Key-Value store APIs	Options:	merged.deno.txt:2343	-	-
+deno.init	opt	--unstable-net	none	-	-	Enable unstable net APIs	Options:	merged.deno.txt:2345	-	-
+deno.init	opt	--unstable-temporal	none	-	-	Enable unstable Temporal API	Options:	merged.deno.txt:2347	-	-
+deno.init	opt	--unstable-unsafe-proto	none	-	-	Enable unsafe __proto__ support. This is a security risk.	Options:	merged.deno.txt:2349	-	-
+deno.init	opt	--unstable-webgpu	none	-	-	Enable unstable `WebGPU` API	Options:	merged.deno.txt:2351	-	-
+deno.init	opt	--unstable-worker-options	none	-	-	Enable unstable Web Worker APIs	Options:	merged.deno.txt:2353	-	-
+deno.install	arg	cmd	req	cmd	-	-	Arguments:	merged.deno.txt:2391	-	-
+deno.install	opt	-g,--global	none	-	-	Install a package or script as a globally available executable	Options:	merged.deno.txt:2395	-	-
+deno.install	opt	--env	opt	FILE	-	UNSTABLE: Load environment variables from local file. Only the first environment variable with a given key is used. Existing process environment variables are not overwritten.	Options:	merged.deno.txt:2398	-	-
+deno.install	opt	-q,--quiet	none	-	-	Suppress diagnostic output	Options:	merged.deno.txt:2401	-	-
+deno.install	opt	--no-check	opt	NO_CHECK_TYPE	-	Skip type-checking. If the value of '--no-check=remote' is supplied, diagnostic errors from remote modules will be ignored.	Options:	merged.deno.txt:2404	-	-
+deno.install	opt	--import-map	req	FILE	-	Load import map file from local file or remote URL. Docs: https://docs.deno.com/runtime/manual/basics/import_maps Specification: https://wicg.github.io/import-maps/ Examples: https://github.com/WICG/import-maps#the-import-map	Options:	merged.deno.txt:2408	-	-
+deno.install	opt	--no-remote	none	-	-	Do not resolve remote modules	Options:	merged.deno.txt:2414	-	-
+deno.install	opt	--no-npm	none	-	-	Do not resolve npm modules	Options:	merged.deno.txt:2417	-	-
+deno.install	opt	--node-modules-dir	opt	node-modules-dir	-	Enables or disables the use of a local node_modules folder for npm packages	Options:	merged.deno.txt:2420	-	-
+deno.install	opt	--vendor	opt	vendor	-	UNSTABLE: Enables or disables the use of a local vendor folder for remote modules and node_modules folder for npm packages	Options:	merged.deno.txt:2425	-	-
+deno.install	opt	-c,--config	req	FILE	-	The configuration file can be used to configure different aspects of deno including TypeScript, linting, and code formatting. Typically the configuration file will be called `deno.json` or `deno.jsonc` and automatically detected; in that case this flag is not necessary. See https://deno.land/manual@v1.42.1/getting_started/configuration_file	Options:	merged.deno.txt:2430	-	-
+deno.install	opt	--no-config	none	-	-	Disable automatic loading of the configuration file.	Options:	merged.deno.txt:2437	-	-
+deno.install	opt	-r,--reload	opt	CACHE_BLOCKLIST	-	Reload source code cache (recompile TypeScript) --reload Reload everything	Options:	merged.deno.txt:2440	-	-
+deno.install	opt	--reload	req	https://deno.land/std	-	Reload only standard modules	Options:	merged.deno.txt:2444	-	-
+deno.install	opt	--lock	opt	FILE	-	Check the specified lock file.	Options:	merged.deno.txt:2453	-	-
+deno.install	opt	--lock-write	none	-	-	Force overwriting the lock file.	Options:	merged.deno.txt:2458	-	-
+deno.install	opt	--no-lock	none	-	-	Disable auto discovery of the lock file.	Options:	merged.deno.txt:2461	-	-
+deno.install	opt	--cert	req	FILE	-	Load certificate authority from PEM encoded file	Options:	merged.deno.txt:2464	-	-
+deno.install	opt	--allow-read	opt	PATH	-	Allow file system read access. Optionally specify allowed paths. Docs: https://deno.land/manual@v1.42.1/basics/permissions Examples:	Options:	merged.deno.txt:2467	-	-
+deno.install	opt	--deny-read	opt	PATH	-	Deny file system read access. Optionally specify denied paths. Docs: https://deno.land/manual@v1.42.1/basics/permissions Examples:	Options:	merged.deno.txt:2474	-	-
+deno.install	opt	--allow-write	opt	PATH	-	Allow file system write access. Optionally specify allowed paths. Docs: https://deno.land/manual@v1.42.1/basics/permissions Examples:	Options:	merged.deno.txt:2481	-	-
+deno.install	opt	--deny-write	opt	PATH	-	Deny file system write access. Optionally specify denied paths. Docs: https://deno.land/manual@v1.42.1/basics/permissions Examples:	Options:	merged.deno.txt:2488	-	-
+deno.install	opt	--allow-net	opt	IP_OR_HOSTNAME	-	Allow network access. Optionally specify allowed IP addresses and host names, with ports as necessary. Docs: https://deno.land/manual@v1.42.1/basics/permissions Examples:	Options:	merged.deno.txt:2495	-	-
+deno.install	opt	--deny-net	opt	IP_OR_HOSTNAME	-	Deny network access. Optionally specify denied IP addresses and host names, with ports as necessary. Docs: https://deno.land/manual@v1.42.1/basics/permissions Examples:	Options:	merged.deno.txt:2502	-	-
+deno.install	opt	--unsafely-ignore-certificate-errors	opt	HOSTNAMES	-	DANGER: Disables verification of TLS certificates	Options:	merged.deno.txt:2509	-	-
+deno.install	opt	--allow-env	opt	VARIABLE_NAME	-	Allow access to system environment information. Optionally specify accessible environment variables. Docs: https://deno.land/manual@v1.42.1/basics/permissions Examples:	Options:	merged.deno.txt:2512	-	-
+deno.install	opt	--deny-env	opt	VARIABLE_NAME	-	Deny access to system environment information. Optionally specify accessible environment variables. Docs: https://deno.land/manual@v1.42.1/basics/permissions Examples:	Options:	merged.deno.txt:2519	-	-
+deno.install	opt	--allow-sys	opt	API_NAME	-	Allow access to OS information. Optionally allow specific APIs by function name. Docs: https://deno.land/manual@v1.42.1/basics/permissions Examples:	Options:	merged.deno.txt:2526	-	-
+deno.install	opt	--deny-sys	opt	API_NAME	-	Deny access to OS information. Optionally deny specific APIs by function name. Docs: https://deno.land/manual@v1.42.1/basics/permissions Examples:	Options:	merged.deno.txt:2533	-	-
+deno.install	opt	--allow-run	opt	PROGRAM_NAME	-	Allow running subprocesses. Optionally specify allowed runnable program names. Docs: https://deno.land/manual@v1.42.1/basics/permissions Examples:	Options:	merged.deno.txt:2540	-	-
+deno.install	opt	--deny-run	opt	PROGRAM_NAME	-	Deny running subprocesses. Optionally specify denied runnable program names. Docs: https://deno.land/manual@v1.42.1/basics/permissions Examples:	Options:	merged.deno.txt:2547	-	-
+deno.install	opt	--allow-ffi	opt	PATH	-	(Unstable) Allow loading dynamic libraries. Optionally specify allowed directories or files. Docs: https://deno.land/manual@v1.42.1/basics/permissions Examples:	Options:	merged.deno.txt:2554	-	-
+deno.install	opt	--deny-ffi	opt	PATH	-	(Unstable) Deny loading dynamic libraries. Optionally specify denied directories or files. Docs: https://deno.land/manual@v1.42.1/basics/permissions Examples:	Options:	merged.deno.txt:2561	-	-
+deno.install	opt	--allow-hrtime	none	-	-	Allow high-resolution time measurement. Note: this can enable timing attacks and fingerprinting. Docs: https://deno.land/manual@v1.42.1/basics/permissions	Options:	merged.deno.txt:2568	-	-
+deno.install	opt	--deny-hrtime	none	-	-	Deny high-resolution time measurement. Note: this can prevent timing attacks and fingerprinting. Docs: https://deno.land/manual@v1.42.1/basics/permissions	Options:	merged.deno.txt:2573	-	-
+deno.install	opt	-A,--allow-all	none	-	-	Allow all permissions. Learn more about permissions in Deno: https://deno.land/manual@v1.42.1/basics/permissions	Options:	merged.deno.txt:2578	-	-
+deno.install	opt	--no-prompt	none	-	-	Always throw if required permission wasn't passed	Options:	merged.deno.txt:2583	-	-
+deno.install	opt	--inspect	opt	HOST_AND_PORT	-	Activate inspector on host:port (default: 127.0.0.1:9229)	Options:	merged.deno.txt:2586	-	-
+deno.install	opt	--inspect-brk	opt	HOST_AND_PORT	-	Activate inspector on host:port, wait for debugger to connect and break at the start of user script	Options:	merged.deno.txt:2589	-	-
+deno.install	opt	--inspect-wait	opt	HOST_AND_PORT	-	Activate inspector on host:port and wait for debugger to connect before running user code	Options:	merged.deno.txt:2592	-	-
+deno.install	opt	--cached-only	none	-	-	Require that remote dependencies are already cached	Options:	merged.deno.txt:2595	-	-
+deno.install	opt	--location	req	HREF	-	Value of 'globalThis.location' used by some web APIs	Options:	merged.deno.txt:2598	-	-
+deno.install	opt	--v8-flags	opt	v8-flags	-	To see a list of all available flags use --v8-flags=--help. Any flags set with this flag are appended after the DENO_V8_FLAGS environmental variable	Options:	merged.deno.txt:2601	-	-
+deno.install	opt	--seed	req	NUMBER	-	Set the random number generator seed	Options:	merged.deno.txt:2605	-	-
+deno.install	opt	--check	opt	CHECK_TYPE	-	Set type-checking behavior. This subcommand type-checks local modules by default, so adding --check is redundant. If the value of '--check=all' is supplied, diagnostic errors from remote modules will be included.	Options:	merged.deno.txt:2608	-	-
+deno.install	opt	-n,--name	req	name	-	Executable file name	Options:	merged.deno.txt:2616	-	-
+deno.install	opt	--root	req	root	-	Installation root	Options:	merged.deno.txt:2619	-	-
+deno.install	opt	-f,--force	none	-	-	Forcefully overwrite existing installation	Options:	merged.deno.txt:2622	-	-
+deno.install	opt	-h,--help	none	-	-	Print help (see a summary with '-h')	Options:	merged.deno.txt:2625	-	-
+deno.install	opt	--unstable	none	-	-	Enable unstable features and APIs	Options:	merged.deno.txt:2628	-	-
+deno.install	opt	--unstable-bare-node-builtins	none	-	-	Enable unstable bare node builtins feature	Options:	merged.deno.txt:2631	-	-
+deno.install	opt	--unstable-byonm	none	-	-	Enable unstable 'bring your own node_modules' feature	Options:	merged.deno.txt:2636	-	-
+deno.install	opt	--unstable-sloppy-imports	none	-	-	Enable unstable resolving of specifiers by extension probing, .js to .ts, and directory probing.	Options:	merged.deno.txt:2641	-	-
+deno.install	opt	--unstable-broadcast-channel	none	-	-	Enable unstable `BroadcastChannel` API	Options:	merged.deno.txt:2646	-	-
+deno.install	opt	--unstable-cron	none	-	-	Enable unstable Deno.cron API	Options:	merged.deno.txt:2649	-	-
+deno.install	opt	--unstable-ffi	none	-	-	Enable unstable FFI APIs	Options:	merged.deno.txt:2652	-	-
+deno.install	opt	--unstable-fs	none	-	-	Enable unstable file system APIs	Options:	merged.deno.txt:2655	-	-
+deno.install	opt	--unstable-http	none	-	-	Enable unstable HTTP APIs	Options:	merged.deno.txt:2658	-	-
+deno.install	opt	--unstable-kv	none	-	-	Enable unstable Key-Value store APIs	Options:	merged.deno.txt:2661	-	-
+deno.install	opt	--unstable-net	none	-	-	Enable unstable net APIs	Options:	merged.deno.txt:2664	-	-
+deno.install	opt	--unstable-temporal	none	-	-	Enable unstable Temporal API	Options:	merged.deno.txt:2667	-	-
+deno.install	opt	--unstable-unsafe-proto	none	-	-	Enable unsafe __proto__ support. This is a security risk.	Options:	merged.deno.txt:2670	-	-
+deno.install	opt	--unstable-webgpu	none	-	-	Enable unstable `WebGPU` API	Options:	merged.deno.txt:2673	-	-
+deno.install	opt	--unstable-worker-options	none	-	-	Enable unstable Web Worker APIs	Options:	merged.deno.txt:2676	-	-
+deno.jupyter	opt	--install	none	-	-	Installs kernelspec, requires 'jupyter' command to be available.	Options:	merged.deno.txt:2688	-	-
+deno.jupyter	opt	--kernel	none	-	-	Start the kernel	Options:	merged.deno.txt:2690	-	-
+deno.jupyter	opt	-q,--quiet	none	-	-	Suppress diagnostic output	Options:	merged.deno.txt:2692	-	-
+deno.jupyter	opt	--conn	req	conn	-	Path to JSON file describing connection parameters, provided by Jupyter	Options:	merged.deno.txt:2694	-	-
+deno.jupyter	opt	-h,--help	none	-	-	Print help	Options:	merged.deno.txt:2696	-	-
+deno.jupyter	opt	--unstable	none	-	-	Enable unstable features and APIs	Options:	merged.deno.txt:2698	-	-
+deno.jupyter	opt	--unstable-bare-node-builtins	none	-	-	Enable unstable bare node builtins feature [env: DENO_UNSTABLE_BARE_NODE_BUILTINS=]	Options:	merged.deno.txt:2700	-	-
+deno.jupyter	opt	--unstable-byonm	none	-	-	Enable unstable 'bring your own node_modules' feature [env: DENO_UNSTABLE_BYONM=]	Options:	merged.deno.txt:2702	-	-
+deno.jupyter	opt	--unstable-sloppy-imports	none	-	-	Enable unstable resolving of specifiers by extension probing, .js to .ts, and directory probing. [env: DENO_UNSTABLE_SLOPPY_IMPORTS=]	Options:	merged.deno.txt:2704	-	-
+deno.jupyter	opt	--unstable-broadcast-channel	none	-	-	Enable unstable `BroadcastChannel` API	Options:	merged.deno.txt:2706	-	-
+deno.jupyter	opt	--unstable-cron	none	-	-	Enable unstable Deno.cron API	Options:	merged.deno.txt:2708	-	-
+deno.jupyter	opt	--unstable-ffi	none	-	-	Enable unstable FFI APIs	Options:	merged.deno.txt:2710	-	-
+deno.jupyter	opt	--unstable-fs	none	-	-	Enable unstable file system APIs	Options:	merged.deno.txt:2712	-	-
+deno.jupyter	opt	--unstable-http	none	-	-	Enable unstable HTTP APIs	Options:	merged.deno.txt:2714	-	-
+deno.jupyter	opt	--unstable-kv	none	-	-	Enable unstable Key-Value store APIs	Options:	merged.deno.txt:2716	-	-
+deno.jupyter	opt	--unstable-net	none	-	-	Enable unstable net APIs	Options:	merged.deno.txt:2718	-	-
+deno.jupyter	opt	--unstable-temporal	none	-	-	Enable unstable Temporal API	Options:	merged.deno.txt:2720	-	-
+deno.jupyter	opt	--unstable-unsafe-proto	none	-	-	Enable unsafe __proto__ support. This is a security risk.	Options:	merged.deno.txt:2722	-	-
+deno.jupyter	opt	--unstable-webgpu	none	-	-	Enable unstable `WebGPU` API	Options:	merged.deno.txt:2724	-	-
+deno.jupyter	opt	--unstable-worker-options	none	-	-	Enable unstable Web Worker APIs	Options:	merged.deno.txt:2726	-	-
+deno.lint	arg	files	opt	files	-	-	Arguments:	merged.deno.txt:2767	-	-
+deno.lint	opt	--fix	none	-	-	Fix any linting errors for rules that support it	Options:	merged.deno.txt:2771	-	-
+deno.lint	opt	-q,--quiet	none	-	-	Suppress diagnostic output	Options:	merged.deno.txt:2774	-	-
+deno.lint	opt	--rules	none	-	-	List available rules	Options:	merged.deno.txt:2777	-	-
+deno.lint	opt	--rules-tags	req	rules-tags	-	Use set of rules with a tag	Options:	merged.deno.txt:2780	-	-
+deno.lint	opt	--rules-include	req	rules-include	-	Include lint rules	Options:	merged.deno.txt:2783	-	-
+deno.lint	opt	--rules-exclude	req	rules-exclude	-	Exclude lint rules	Options:	merged.deno.txt:2786	-	-
+deno.lint	opt	--no-config	none	-	-	Disable automatic loading of the configuration file.	Options:	merged.deno.txt:2789	-	-
+deno.lint	opt	-c,--config	req	FILE	-	The configuration file can be used to configure different aspects of deno including TypeScript, linting, and code formatting. Typically the configuration file will be called `deno.json` or `deno.jsonc` and automatically detected; in that case this flag is not necessary. See https://deno.land/manual@v1.42.1/getting_started/configuration_file	Options:	merged.deno.txt:2792	-	-
+deno.lint	opt	--ignore	req	ignore	-	Ignore linting particular source files	Options:	merged.deno.txt:2799	-	-
+deno.lint	opt	--json	none	-	-	Output lint result in JSON format	Options:	merged.deno.txt:2802	-	-
+deno.lint	opt	--compact	none	-	-	Output lint result in compact format	Options:	merged.deno.txt:2805	-	-
+deno.lint	opt	--watch	none	-	-	Watch for file changes and restart process automatically. Only local files from entry point module graph are watched.	Options:	merged.deno.txt:2808	-	-
+deno.lint	opt	--watch-exclude	opt	FILES	-	Exclude provided files/patterns from watch mode	Options:	merged.deno.txt:2812	-	-
+deno.lint	opt	--no-clear-screen	none	-	-	Do not clear terminal screen when under watch mode	Options:	merged.deno.txt:2815	-	-
+deno.lint	opt	-h,--help	none	-	-	Print help (see a summary with '-h')	Options:	merged.deno.txt:2818	-	-
+deno.lint	opt	--unstable	none	-	-	Enable unstable features and APIs	Options:	merged.deno.txt:2821	-	-
+deno.lint	opt	--unstable-bare-node-builtins	none	-	-	Enable unstable bare node builtins feature	Options:	merged.deno.txt:2824	-	-
+deno.lint	opt	--unstable-byonm	none	-	-	Enable unstable 'bring your own node_modules' feature	Options:	merged.deno.txt:2829	-	-
+deno.lint	opt	--unstable-sloppy-imports	none	-	-	Enable unstable resolving of specifiers by extension probing, .js to .ts, and directory probing.	Options:	merged.deno.txt:2834	-	-
+deno.lint	opt	--unstable-broadcast-channel	none	-	-	Enable unstable `BroadcastChannel` API	Options:	merged.deno.txt:2839	-	-
+deno.lint	opt	--unstable-cron	none	-	-	Enable unstable Deno.cron API	Options:	merged.deno.txt:2842	-	-
+deno.lint	opt	--unstable-ffi	none	-	-	Enable unstable FFI APIs	Options:	merged.deno.txt:2845	-	-
+deno.lint	opt	--unstable-fs	none	-	-	Enable unstable file system APIs	Options:	merged.deno.txt:2848	-	-
+deno.lint	opt	--unstable-http	none	-	-	Enable unstable HTTP APIs	Options:	merged.deno.txt:2851	-	-
+deno.lint	opt	--unstable-kv	none	-	-	Enable unstable Key-Value store APIs	Options:	merged.deno.txt:2854	-	-
+deno.lint	opt	--unstable-net	none	-	-	Enable unstable net APIs	Options:	merged.deno.txt:2857	-	-
+deno.lint	opt	--unstable-temporal	none	-	-	Enable unstable Temporal API	Options:	merged.deno.txt:2860	-	-
+deno.lint	opt	--unstable-unsafe-proto	none	-	-	Enable unsafe __proto__ support. This is a security risk.	Options:	merged.deno.txt:2863	-	-
+deno.lint	opt	--unstable-webgpu	none	-	-	Enable unstable `WebGPU` API	Options:	merged.deno.txt:2866	-	-
+deno.lint	opt	--unstable-worker-options	none	-	-	Enable unstable Web Worker APIs	Options:	merged.deno.txt:2869	-	-
+deno.lsp	opt	-q,--quiet	none	-	-	Suppress diagnostic output	Options:	merged.deno.txt:2887	-	-
+deno.lsp	opt	-h,--help	none	-	-	Print help (see a summary with '-h')	Options:	merged.deno.txt:2890	-	-
+deno.lsp	opt	--unstable	none	-	-	Enable unstable features and APIs	Options:	merged.deno.txt:2893	-	-
+deno.lsp	opt	--unstable-bare-node-builtins	none	-	-	Enable unstable bare node builtins feature	Options:	merged.deno.txt:2896	-	-
+deno.lsp	opt	--unstable-byonm	none	-	-	Enable unstable 'bring your own node_modules' feature	Options:	merged.deno.txt:2901	-	-
+deno.lsp	opt	--unstable-sloppy-imports	none	-	-	Enable unstable resolving of specifiers by extension probing, .js to .ts, and directory probing.	Options:	merged.deno.txt:2906	-	-
+deno.lsp	opt	--unstable-broadcast-channel	none	-	-	Enable unstable `BroadcastChannel` API	Options:	merged.deno.txt:2911	-	-
+deno.lsp	opt	--unstable-cron	none	-	-	Enable unstable Deno.cron API	Options:	merged.deno.txt:2914	-	-
+deno.lsp	opt	--unstable-ffi	none	-	-	Enable unstable FFI APIs	Options:	merged.deno.txt:2917	-	-
+deno.lsp	opt	--unstable-fs	none	-	-	Enable unstable file system APIs	Options:	merged.deno.txt:2920	-	-
+deno.lsp	opt	--unstable-http	none	-	-	Enable unstable HTTP APIs	Options:	merged.deno.txt:2923	-	-
+deno.lsp	opt	--unstable-kv	none	-	-	Enable unstable Key-Value store APIs	Options:	merged.deno.txt:2926	-	-
+deno.lsp	opt	--unstable-net	none	-	-	Enable unstable net APIs	Options:	merged.deno.txt:2929	-	-
+deno.lsp	opt	--unstable-temporal	none	-	-	Enable unstable Temporal API	Options:	merged.deno.txt:2932	-	-
+deno.lsp	opt	--unstable-unsafe-proto	none	-	-	Enable unsafe __proto__ support. This is a security risk.	Options:	merged.deno.txt:2935	-	-
+deno.lsp	opt	--unstable-webgpu	none	-	-	Enable unstable `WebGPU` API	Options:	merged.deno.txt:2938	-	-
+deno.lsp	opt	--unstable-worker-options	none	-	-	Enable unstable Web Worker APIs	Options:	merged.deno.txt:2941	-	-
+deno.repl	opt	--env	opt	FILE	-	UNSTABLE: Load environment variables from local file. Only the first environment variable with a given key is used. Existing process environment variables are not overwritten.	Options:	merged.deno.txt:2953	-	-
+deno.repl	opt	--no-check	opt	NO_CHECK_TYPE	-	Skip type-checking. If the value of '--no-check=remote' is supplied, diagnostic errors from remote modules will be ignored.	Options:	merged.deno.txt:2956	-	-
+deno.repl	opt	-q,--quiet	none	-	-	Suppress diagnostic output	Options:	merged.deno.txt:2960	-	-
+deno.repl	opt	--import-map	req	FILE	-	Load import map file from local file or remote URL. Docs: https://docs.deno.com/runtime/manual/basics/import_maps Specification: https://wicg.github.io/import-maps/ Examples: https://github.com/WICG/import-maps#the-import-map	Options:	merged.deno.txt:2963	-	-
+deno.repl	opt	--no-remote	none	-	-	Do not resolve remote modules	Options:	merged.deno.txt:2969	-	-
+deno.repl	opt	--no-npm	none	-	-	Do not resolve npm modules	Options:	merged.deno.txt:2972	-	-
+deno.repl	opt	--node-modules-dir	opt	node-modules-dir	-	Enables or disables the use of a local node_modules folder for npm packages	Options:	merged.deno.txt:2975	-	-
+deno.repl	opt	--vendor	opt	vendor	-	UNSTABLE: Enables or disables the use of a local vendor folder for remote modules and node_modules folder for npm packages	Options:	merged.deno.txt:2980	-	-
+deno.repl	opt	-c,--config	req	FILE	-	The configuration file can be used to configure different aspects of deno including TypeScript, linting, and code formatting. Typically the configuration file will be called `deno.json` or `deno.jsonc` and automatically detected; in that case this flag is not necessary. See https://deno.land/manual@v1.42.1/getting_started/configuration_file	Options:	merged.deno.txt:2985	-	-
+deno.repl	opt	--no-config	none	-	-	Disable automatic loading of the configuration file.	Options:	merged.deno.txt:2992	-	-
+deno.repl	opt	-r,--reload	opt	CACHE_BLOCKLIST	-	Reload source code cache (recompile TypeScript) --reload Reload everything	Options:	merged.deno.txt:2995	-	-
+deno.repl	opt	--reload	req	https://deno.land/std	-	Reload only standard modules	Options:	merged.deno.txt:2999	-	-
+deno.repl	opt	--lock	opt	FILE	-	Check the specified lock file.	Options:	merged.deno.txt:3008	-	-
+deno.repl	opt	--lock-write	none	-	-	Force overwriting the lock file.	Options:	merged.deno.txt:3013	-	-
+deno.repl	opt	--no-lock	none	-	-	Disable auto discovery of the lock file.	Options:	merged.deno.txt:3016	-	-
+deno.repl	opt	--cert	req	FILE	-	Load certificate authority from PEM encoded file	Options:	merged.deno.txt:3019	-	-
+deno.repl	opt	--allow-read	opt	PATH	-	Allow file system read access. Optionally specify allowed paths. Docs: https://deno.land/manual@v1.42.1/basics/permissions Examples:	Options:	merged.deno.txt:3022	-	-
+deno.repl	opt	--deny-read	opt	PATH	-	Deny file system read access. Optionally specify denied paths. Docs: https://deno.land/manual@v1.42.1/basics/permissions Examples:	Options:	merged.deno.txt:3029	-	-
+deno.repl	opt	--allow-write	opt	PATH	-	Allow file system write access. Optionally specify allowed paths. Docs: https://deno.land/manual@v1.42.1/basics/permissions Examples:	Options:	merged.deno.txt:3036	-	-
+deno.repl	opt	--deny-write	opt	PATH	-	Deny file system write access. Optionally specify denied paths. Docs: https://deno.land/manual@v1.42.1/basics/permissions Examples:	Options:	merged.deno.txt:3043	-	-
+deno.repl	opt	--allow-net	opt	IP_OR_HOSTNAME	-	Allow network access. Optionally specify allowed IP addresses and host names, with ports as necessary. Docs: https://deno.land/manual@v1.42.1/basics/permissions Examples:	Options:	merged.deno.txt:3050	-	-
+deno.repl	opt	--deny-net	opt	IP_OR_HOSTNAME	-	Deny network access. Optionally specify denied IP addresses and host names, with ports as necessary. Docs: https://deno.land/manual@v1.42.1/basics/permissions Examples:	Options:	merged.deno.txt:3057	-	-
+deno.repl	opt	--unsafely-ignore-certificate-errors	opt	HOSTNAMES	-	DANGER: Disables verification of TLS certificates	Options:	merged.deno.txt:3064	-	-
+deno.repl	opt	--allow-env	opt	VARIABLE_NAME	-	Allow access to system environment information. Optionally specify accessible environment variables. Docs: https://deno.land/manual@v1.42.1/basics/permissions Examples:	Options:	merged.deno.txt:3067	-	-
+deno.repl	opt	--deny-env	opt	VARIABLE_NAME	-	Deny access to system environment information. Optionally specify accessible environment variables. Docs: https://deno.land/manual@v1.42.1/basics/permissions Examples:	Options:	merged.deno.txt:3074	-	-
+deno.repl	opt	--allow-sys	opt	API_NAME	-	Allow access to OS information. Optionally allow specific APIs by function name. Docs: https://deno.land/manual@v1.42.1/basics/permissions Examples:	Options:	merged.deno.txt:3081	-	-
+deno.repl	opt	--deny-sys	opt	API_NAME	-	Deny access to OS information. Optionally deny specific APIs by function name. Docs: https://deno.land/manual@v1.42.1/basics/permissions Examples:	Options:	merged.deno.txt:3088	-	-
+deno.repl	opt	--allow-run	opt	PROGRAM_NAME	-	Allow running subprocesses. Optionally specify allowed runnable program names. Docs: https://deno.land/manual@v1.42.1/basics/permissions Examples:	Options:	merged.deno.txt:3095	-	-
+deno.repl	opt	--deny-run	opt	PROGRAM_NAME	-	Deny running subprocesses. Optionally specify denied runnable program names. Docs: https://deno.land/manual@v1.42.1/basics/permissions Examples:	Options:	merged.deno.txt:3102	-	-
+deno.repl	opt	--allow-ffi	opt	PATH	-	(Unstable) Allow loading dynamic libraries. Optionally specify allowed directories or files. Docs: https://deno.land/manual@v1.42.1/basics/permissions Examples:	Options:	merged.deno.txt:3109	-	-
+deno.repl	opt	--deny-ffi	opt	PATH	-	(Unstable) Deny loading dynamic libraries. Optionally specify denied directories or files. Docs: https://deno.land/manual@v1.42.1/basics/permissions Examples:	Options:	merged.deno.txt:3116	-	-
+deno.repl	opt	--allow-hrtime	none	-	-	Allow high-resolution time measurement. Note: this can enable timing attacks and fingerprinting. Docs: https://deno.land/manual@v1.42.1/basics/permissions	Options:	merged.deno.txt:3123	-	-
+deno.repl	opt	--deny-hrtime	none	-	-	Deny high-resolution time measurement. Note: this can prevent timing attacks and fingerprinting. Docs: https://deno.land/manual@v1.42.1/basics/permissions	Options:	merged.deno.txt:3128	-	-
+deno.repl	opt	-A,--allow-all	none	-	-	Allow all permissions. Learn more about permissions in Deno: https://deno.land/manual@v1.42.1/basics/permissions	Options:	merged.deno.txt:3133	-	-
+deno.repl	opt	--no-prompt	none	-	-	Always throw if required permission wasn't passed	Options:	merged.deno.txt:3138	-	-
+deno.repl	opt	--inspect	opt	HOST_AND_PORT	-	Activate inspector on host:port (default: 127.0.0.1:9229)	Options:	merged.deno.txt:3141	-	-
+deno.repl	opt	--inspect-brk	opt	HOST_AND_PORT	-	Activate inspector on host:port, wait for debugger to connect and break at the start of user script	Options:	merged.deno.txt:3144	-	-
+deno.repl	opt	--inspect-wait	opt	HOST_AND_PORT	-	Activate inspector on host:port and wait for debugger to connect before running user code	Options:	merged.deno.txt:3147	-	-
+deno.repl	opt	--cached-only	none	-	-	Require that remote dependencies are already cached	Options:	merged.deno.txt:3150	-	-
+deno.repl	opt	--location	req	HREF	-	Value of 'globalThis.location' used by some web APIs	Options:	merged.deno.txt:3153	-	-
+deno.repl	opt	--v8-flags	opt	v8-flags	-	To see a list of all available flags use --v8-flags=--help. Any flags set with this flag are appended after the DENO_V8_FLAGS environmental variable	Options:	merged.deno.txt:3156	-	-
+deno.repl	opt	--seed	req	NUMBER	-	Set the random number generator seed	Options:	merged.deno.txt:3160	-	-
+deno.repl	opt	--check	opt	CHECK_TYPE	-	Enable type-checking. This subcommand does not type-check by default. If the value of '--check=all' is supplied, diagnostic errors from remote modules will be included.	Options:	merged.deno.txt:3163	-	-
+deno.repl	opt	--eval-file	req	eval-file	-	Evaluates the provided file(s) as scripts when the REPL starts. Accepts file paths and URLs.	Options:	merged.deno.txt:3170	-	-
+deno.repl	opt	--eval	req	code	-	Evaluates the provided code when the REPL starts.	Options:	merged.deno.txt:3173	-	-
+deno.repl	opt	-h,--help	none	-	-	Print help (see a summary with '-h')	Options:	merged.deno.txt:3176	-	-
+deno.repl	opt	--unstable	none	-	-	Enable unstable features and APIs	Options:	merged.deno.txt:3179	-	-
+deno.repl	opt	--unstable-bare-node-builtins	none	-	-	Enable unstable bare node builtins feature	Options:	merged.deno.txt:3182	-	-
+deno.repl	opt	--unstable-byonm	none	-	-	Enable unstable 'bring your own node_modules' feature	Options:	merged.deno.txt:3187	-	-
+deno.repl	opt	--unstable-sloppy-imports	none	-	-	Enable unstable resolving of specifiers by extension probing, .js to .ts, and directory probing.	Options:	merged.deno.txt:3192	-	-
+deno.repl	opt	--unstable-broadcast-channel	none	-	-	Enable unstable `BroadcastChannel` API	Options:	merged.deno.txt:3197	-	-
+deno.repl	opt	--unstable-cron	none	-	-	Enable unstable Deno.cron API	Options:	merged.deno.txt:3200	-	-
+deno.repl	opt	--unstable-ffi	none	-	-	Enable unstable FFI APIs	Options:	merged.deno.txt:3203	-	-
+deno.repl	opt	--unstable-fs	none	-	-	Enable unstable file system APIs	Options:	merged.deno.txt:3206	-	-
+deno.repl	opt	--unstable-http	none	-	-	Enable unstable HTTP APIs	Options:	merged.deno.txt:3209	-	-
+deno.repl	opt	--unstable-kv	none	-	-	Enable unstable Key-Value store APIs	Options:	merged.deno.txt:3212	-	-
+deno.repl	opt	--unstable-net	none	-	-	Enable unstable net APIs	Options:	merged.deno.txt:3215	-	-
+deno.repl	opt	--unstable-temporal	none	-	-	Enable unstable Temporal API	Options:	merged.deno.txt:3218	-	-
+deno.repl	opt	--unstable-unsafe-proto	none	-	-	Enable unsafe __proto__ support. This is a security risk.	Options:	merged.deno.txt:3221	-	-
+deno.repl	opt	--unstable-webgpu	none	-	-	Enable unstable `WebGPU` API	Options:	merged.deno.txt:3224	-	-
+deno.repl	opt	--unstable-worker-options	none	-	-	Enable unstable Web Worker APIs	Options:	merged.deno.txt:3227	-	-
+deno.run	arg	SCRIPT_ARG	opt	SCRIPT_ARG	-	Script arg	Arguments:	merged.deno.txt:3260	-	-
+deno.run	opt	--no-check	opt	NO_CHECK_TYPE	-	Skip type-checking. If the value of '--no-check=remote' is supplied, diagnostic errors from remote modules will be ignored.	Options:	merged.deno.txt:3264	-	-
+deno.run	opt	--import-map	req	FILE	-	Load import map file from local file or remote URL. Docs: https://docs.deno.com/runtime/manual/basics/import_maps Specification: https://wicg.github.io/import-maps/ Examples: https://github.com/WICG/import-maps#the-import-map	Options:	merged.deno.txt:3268	-	-
+deno.run	opt	-q,--quiet	none	-	-	Suppress diagnostic output	Options:	merged.deno.txt:3274	-	-
+deno.run	opt	--no-remote	none	-	-	Do not resolve remote modules	Options:	merged.deno.txt:3277	-	-
+deno.run	opt	--no-npm	none	-	-	Do not resolve npm modules	Options:	merged.deno.txt:3280	-	-
+deno.run	opt	--node-modules-dir	opt	node-modules-dir	-	Enables or disables the use of a local node_modules folder for npm packages	Options:	merged.deno.txt:3283	-	-
+deno.run	opt	--vendor	opt	vendor	-	UNSTABLE: Enables or disables the use of a local vendor folder for remote modules and node_modules folder for npm packages	Options:	merged.deno.txt:3288	-	-
+deno.run	opt	-c,--config	req	FILE	-	The configuration file can be used to configure different aspects of deno including TypeScript, linting, and code formatting. Typically the configuration file will be called `deno.json` or `deno.jsonc` and automatically detected; in that case this flag is not necessary. See https://deno.land/manual@v1.42.1/getting_started/configuration_file	Options:	merged.deno.txt:3293	-	-
+deno.run	opt	--no-config	none	-	-	Disable automatic loading of the configuration file.	Options:	merged.deno.txt:3300	-	-
+deno.run	opt	-r,--reload	opt	CACHE_BLOCKLIST	-	Reload source code cache (recompile TypeScript) --reload Reload everything	Options:	merged.deno.txt:3303	-	-
+deno.run	opt	--reload	req	https://deno.land/std	-	Reload only standard modules	Options:	merged.deno.txt:3307	-	-
+deno.run	opt	--lock	opt	FILE	-	Check the specified lock file.	Options:	merged.deno.txt:3316	-	-
+deno.run	opt	--lock-write	none	-	-	Force overwriting the lock file.	Options:	merged.deno.txt:3321	-	-
+deno.run	opt	--no-lock	none	-	-	Disable auto discovery of the lock file.	Options:	merged.deno.txt:3324	-	-
+deno.run	opt	--cert	req	FILE	-	Load certificate authority from PEM encoded file	Options:	merged.deno.txt:3327	-	-
+deno.run	opt	--allow-read	opt	PATH	-	Allow file system read access. Optionally specify allowed paths. Docs: https://deno.land/manual@v1.42.1/basics/permissions Examples:	Options:	merged.deno.txt:3330	-	-
+deno.run	opt	--deny-read	opt	PATH	-	Deny file system read access. Optionally specify denied paths. Docs: https://deno.land/manual@v1.42.1/basics/permissions Examples:	Options:	merged.deno.txt:3337	-	-
+deno.run	opt	--allow-write	opt	PATH	-	Allow file system write access. Optionally specify allowed paths. Docs: https://deno.land/manual@v1.42.1/basics/permissions Examples:	Options:	merged.deno.txt:3344	-	-
+deno.run	opt	--deny-write	opt	PATH	-	Deny file system write access. Optionally specify denied paths. Docs: https://deno.land/manual@v1.42.1/basics/permissions Examples:	Options:	merged.deno.txt:3351	-	-
+deno.run	opt	--allow-net	opt	IP_OR_HOSTNAME	-	Allow network access. Optionally specify allowed IP addresses and host names, with ports as necessary. Docs: https://deno.land/manual@v1.42.1/basics/permissions Examples:	Options:	merged.deno.txt:3358	-	-
+deno.run	opt	--deny-net	opt	IP_OR_HOSTNAME	-	Deny network access. Optionally specify denied IP addresses and host names, with ports as necessary. Docs: https://deno.land/manual@v1.42.1/basics/permissions Examples:	Options:	merged.deno.txt:3365	-	-
+deno.run	opt	--unsafely-ignore-certificate-errors	opt	HOSTNAMES	-	DANGER: Disables verification of TLS certificates	Options:	merged.deno.txt:3372	-	-
+deno.run	opt	--allow-env	opt	VARIABLE_NAME	-	Allow access to system environment information. Optionally specify accessible environment variables. Docs: https://deno.land/manual@v1.42.1/basics/permissions Examples:	Options:	merged.deno.txt:3375	-	-
+deno.run	opt	--deny-env	opt	VARIABLE_NAME	-	Deny access to system environment information. Optionally specify accessible environment variables. Docs: https://deno.land/manual@v1.42.1/basics/permissions Examples:	Options:	merged.deno.txt:3382	-	-
+deno.run	opt	--allow-sys	opt	API_NAME	-	Allow access to OS information. Optionally allow specific APIs by function name. Docs: https://deno.land/manual@v1.42.1/basics/permissions Examples:	Options:	merged.deno.txt:3389	-	-
+deno.run	opt	--deny-sys	opt	API_NAME	-	Deny access to OS information. Optionally deny specific APIs by function name. Docs: https://deno.land/manual@v1.42.1/basics/permissions Examples:	Options:	merged.deno.txt:3396	-	-
+deno.run	opt	--allow-run	opt	PROGRAM_NAME	-	Allow running subprocesses. Optionally specify allowed runnable program names. Docs: https://deno.land/manual@v1.42.1/basics/permissions Examples:	Options:	merged.deno.txt:3403	-	-
+deno.run	opt	--deny-run	opt	PROGRAM_NAME	-	Deny running subprocesses. Optionally specify denied runnable program names. Docs: https://deno.land/manual@v1.42.1/basics/permissions Examples:	Options:	merged.deno.txt:3410	-	-
+deno.run	opt	--allow-ffi	opt	PATH	-	(Unstable) Allow loading dynamic libraries. Optionally specify allowed directories or files. Docs: https://deno.land/manual@v1.42.1/basics/permissions Examples:	Options:	merged.deno.txt:3417	-	-
+deno.run	opt	--deny-ffi	opt	PATH	-	(Unstable) Deny loading dynamic libraries. Optionally specify denied directories or files. Docs: https://deno.land/manual@v1.42.1/basics/permissions Examples:	Options:	merged.deno.txt:3424	-	-
+deno.run	opt	--allow-hrtime	none	-	-	Allow high-resolution time measurement. Note: this can enable timing attacks and fingerprinting. Docs: https://deno.land/manual@v1.42.1/basics/permissions	Options:	merged.deno.txt:3431	-	-
+deno.run	opt	--deny-hrtime	none	-	-	Deny high-resolution time measurement. Note: this can prevent timing attacks and fingerprinting. Docs: https://deno.land/manual@v1.42.1/basics/permissions	Options:	merged.deno.txt:3436	-	-
+deno.run	opt	-A,--allow-all	none	-	-	Allow all permissions. Learn more about permissions in Deno: https://deno.land/manual@v1.42.1/basics/permissions	Options:	merged.deno.txt:3441	-	-
+deno.run	opt	--no-prompt	none	-	-	Always throw if required permission wasn't passed	Options:	merged.deno.txt:3446	-	-
+deno.run	opt	--inspect	opt	HOST_AND_PORT	-	Activate inspector on host:port (default: 127.0.0.1:9229)	Options:	merged.deno.txt:3449	-	-
+deno.run	opt	--inspect-brk	opt	HOST_AND_PORT	-	Activate inspector on host:port, wait for debugger to connect and break at the start of user script	Options:	merged.deno.txt:3452	-	-
+deno.run	opt	--inspect-wait	opt	HOST_AND_PORT	-	Activate inspector on host:port and wait for debugger to connect before running user code	Options:	merged.deno.txt:3455	-	-
+deno.run	opt	--cached-only	none	-	-	Require that remote dependencies are already cached	Options:	merged.deno.txt:3458	-	-
+deno.run	opt	--location	req	HREF	-	Value of 'globalThis.location' used by some web APIs	Options:	merged.deno.txt:3461	-	-
+deno.run	opt	--v8-flags	opt	v8-flags	-	To see a list of all available flags use --v8-flags=--help. Any flags set with this flag are appended after the DENO_V8_FLAGS environmental variable	Options:	merged.deno.txt:3464	-	-
+deno.run	opt	--seed	req	NUMBER	-	Set the random number generator seed	Options:	merged.deno.txt:3468	-	-
+deno.run	opt	--check	opt	CHECK_TYPE	-	Enable type-checking. This subcommand does not type-check by default. If the value of '--check=all' is supplied, diagnostic errors from remote modules will be included.	Options:	merged.deno.txt:3471	-	-
+deno.run	opt	--watch	opt	FILES	-	Watch for file changes and restart process automatically. Local files from entry point module graph are watched by default. Additional paths might be watched by passing them as arguments to this flag.	Options:	merged.deno.txt:3478	-	-
+deno.run	opt	--watch-exclude	opt	FILES	-	Exclude provided files/patterns from watch mode	Options:	merged.deno.txt:3483	-	-
+deno.run	opt	--unstable-hmr	opt	FILES	-	Watch for file changes and restart process automatically. Local files from entry point module graph are watched by default. Additional paths might be watched by passing them as arguments to this flag.	Options:	merged.deno.txt:3486	-	-
+deno.run	opt	--no-clear-screen	none	-	-	Do not clear terminal screen when under watch mode	Options:	merged.deno.txt:3491	-	-
+deno.run	opt	--ext	req	ext	-	Set content type of the supplied file	Options:	merged.deno.txt:3494	-	-
+deno.run	opt	--env	opt	FILE	-	UNSTABLE: Load environment variables from local file. Only the first environment variable with a given key is used. Existing process environment variables are not overwritten.	Options:	merged.deno.txt:3499	-	-
+deno.run	opt	-h,--help	none	-	-	Print help (see a summary with '-h')	Options:	merged.deno.txt:3502	-	-
+deno.run	opt	--unstable	none	-	-	Enable unstable features and APIs	Options:	merged.deno.txt:3505	-	-
+deno.run	opt	--unstable-bare-node-builtins	none	-	-	Enable unstable bare node builtins feature	Options:	merged.deno.txt:3508	-	-
+deno.run	opt	--unstable-byonm	none	-	-	Enable unstable 'bring your own node_modules' feature	Options:	merged.deno.txt:3513	-	-
+deno.run	opt	--unstable-sloppy-imports	none	-	-	Enable unstable resolving of specifiers by extension probing, .js to .ts, and directory probing.	Options:	merged.deno.txt:3518	-	-
+deno.run	opt	--unstable-broadcast-channel	none	-	-	Enable unstable `BroadcastChannel` API	Options:	merged.deno.txt:3523	-	-
+deno.run	opt	--unstable-cron	none	-	-	Enable unstable Deno.cron API	Options:	merged.deno.txt:3526	-	-
+deno.run	opt	--unstable-ffi	none	-	-	Enable unstable FFI APIs	Options:	merged.deno.txt:3529	-	-
+deno.run	opt	--unstable-fs	none	-	-	Enable unstable file system APIs	Options:	merged.deno.txt:3532	-	-
+deno.run	opt	--unstable-http	none	-	-	Enable unstable HTTP APIs	Options:	merged.deno.txt:3535	-	-
+deno.run	opt	--unstable-kv	none	-	-	Enable unstable Key-Value store APIs	Options:	merged.deno.txt:3538	-	-
+deno.run	opt	--unstable-net	none	-	-	Enable unstable net APIs	Options:	merged.deno.txt:3541	-	-
+deno.run	opt	--unstable-temporal	none	-	-	Enable unstable Temporal API	Options:	merged.deno.txt:3544	-	-
+deno.run	opt	--unstable-unsafe-proto	none	-	-	Enable unsafe __proto__ support. This is a security risk.	Options:	merged.deno.txt:3547	-	-
+deno.run	opt	--unstable-webgpu	none	-	-	Enable unstable `WebGPU` API	Options:	merged.deno.txt:3550	-	-
+deno.run	opt	--unstable-worker-options	none	-	-	Enable unstable Web Worker APIs	Options:	merged.deno.txt:3553	-	-
+deno.task	opt	-c,--config	req	FILE	-	The configuration file can be used to configure different aspects of deno including TypeScript, linting, and code formatting. Typically the configuration file will be called `deno.json` or `deno.jsonc` and automatically detected; in that case this flag is not necessary. See https://deno.land/manual@v1.42.1/getting_started/configuration_file	Options:	merged.deno.txt:3567	-	-
+deno.task	opt	--cwd	req	DIR	-	Specify the directory to run the task in	Options:	merged.deno.txt:3574	-	-
+deno.task	opt	-q,--quiet	none	-	-	Suppress diagnostic output	Options:	merged.deno.txt:3577	-	-
+deno.task	opt	-h,--help	none	-	-	Print help (see a summary with '-h')	Options:	merged.deno.txt:3580	-	-
+deno.task	opt	--unstable	none	-	-	Enable unstable features and APIs	Options:	merged.deno.txt:3583	-	-
+deno.task	opt	--unstable-bare-node-builtins	none	-	-	Enable unstable bare node builtins feature	Options:	merged.deno.txt:3586	-	-
+deno.task	opt	--unstable-byonm	none	-	-	Enable unstable 'bring your own node_modules' feature	Options:	merged.deno.txt:3591	-	-
+deno.task	opt	--unstable-sloppy-imports	none	-	-	Enable unstable resolving of specifiers by extension probing, .js to .ts, and directory probing.	Options:	merged.deno.txt:3596	-	-
+deno.task	opt	--unstable-broadcast-channel	none	-	-	Enable unstable `BroadcastChannel` API	Options:	merged.deno.txt:3601	-	-
+deno.task	opt	--unstable-cron	none	-	-	Enable unstable Deno.cron API	Options:	merged.deno.txt:3604	-	-
+deno.task	opt	--unstable-ffi	none	-	-	Enable unstable FFI APIs	Options:	merged.deno.txt:3607	-	-
+deno.task	opt	--unstable-fs	none	-	-	Enable unstable file system APIs	Options:	merged.deno.txt:3610	-	-
+deno.task	opt	--unstable-http	none	-	-	Enable unstable HTTP APIs	Options:	merged.deno.txt:3613	-	-
+deno.task	opt	--unstable-kv	none	-	-	Enable unstable Key-Value store APIs	Options:	merged.deno.txt:3616	-	-
+deno.task	opt	--unstable-net	none	-	-	Enable unstable net APIs	Options:	merged.deno.txt:3619	-	-
+deno.task	opt	--unstable-temporal	none	-	-	Enable unstable Temporal API	Options:	merged.deno.txt:3622	-	-
+deno.task	opt	--unstable-unsafe-proto	none	-	-	Enable unsafe __proto__ support. This is a security risk.	Options:	merged.deno.txt:3625	-	-
+deno.task	opt	--unstable-webgpu	none	-	-	Enable unstable `WebGPU` API	Options:	merged.deno.txt:3628	-	-
+deno.task	opt	--unstable-worker-options	none	-	-	Enable unstable Web Worker APIs	Options:	merged.deno.txt:3631	-	-
+deno.test	arg	files	opt	files	-	List of file names to run	Arguments:	merged.deno.txt:3653	-	-
+deno.test	arg	SCRIPT_ARG	opt	SCRIPT_ARG	-	Script arg	Arguments:	merged.deno.txt:3656	-	-
+deno.test	opt	--no-check	opt	NO_CHECK_TYPE	-	Skip type-checking. If the value of '--no-check=remote' is supplied, diagnostic errors from remote modules will be ignored.	Options:	merged.deno.txt:3660	-	-
+deno.test	opt	--import-map	req	FILE	-	Load import map file from local file or remote URL. Docs: https://docs.deno.com/runtime/manual/basics/import_maps Specification: https://wicg.github.io/import-maps/ Examples: https://github.com/WICG/import-maps#the-import-map	Options:	merged.deno.txt:3664	-	-
+deno.test	opt	-q,--quiet	none	-	-	Suppress diagnostic output	Options:	merged.deno.txt:3670	-	-
+deno.test	opt	--no-remote	none	-	-	Do not resolve remote modules	Options:	merged.deno.txt:3673	-	-
+deno.test	opt	--no-npm	none	-	-	Do not resolve npm modules	Options:	merged.deno.txt:3676	-	-
+deno.test	opt	--node-modules-dir	opt	node-modules-dir	-	Enables or disables the use of a local node_modules folder for npm packages	Options:	merged.deno.txt:3679	-	-
+deno.test	opt	--vendor	opt	vendor	-	UNSTABLE: Enables or disables the use of a local vendor folder for remote modules and node_modules folder for npm packages	Options:	merged.deno.txt:3684	-	-
+deno.test	opt	-c,--config	req	FILE	-	The configuration file can be used to configure different aspects of deno including TypeScript, linting, and code formatting. Typically the configuration file will be called `deno.json` or `deno.jsonc` and automatically detected; in that case this flag is not necessary. See https://deno.land/manual@v1.42.1/getting_started/configuration_file	Options:	merged.deno.txt:3689	-	-
+deno.test	opt	--no-config	none	-	-	Disable automatic loading of the configuration file.	Options:	merged.deno.txt:3696	-	-
+deno.test	opt	-r,--reload	opt	CACHE_BLOCKLIST	-	Reload source code cache (recompile TypeScript) --reload Reload everything	Options:	merged.deno.txt:3699	-	-
+deno.test	opt	--reload	req	https://deno.land/std	-	Reload only standard modules	Options:	merged.deno.txt:3703	-	-
+deno.test	opt	--lock	opt	FILE	-	Check the specified lock file.	Options:	merged.deno.txt:3712	-	-
+deno.test	opt	--lock-write	none	-	-	Force overwriting the lock file.	Options:	merged.deno.txt:3717	-	-
+deno.test	opt	--no-lock	none	-	-	Disable auto discovery of the lock file.	Options:	merged.deno.txt:3720	-	-
+deno.test	opt	--cert	req	FILE	-	Load certificate authority from PEM encoded file	Options:	merged.deno.txt:3723	-	-
+deno.test	opt	--allow-read	opt	PATH	-	Allow file system read access. Optionally specify allowed paths. Docs: https://deno.land/manual@v1.42.1/basics/permissions Examples:	Options:	merged.deno.txt:3726	-	-
+deno.test	opt	--deny-read	opt	PATH	-	Deny file system read access. Optionally specify denied paths. Docs: https://deno.land/manual@v1.42.1/basics/permissions Examples:	Options:	merged.deno.txt:3733	-	-
+deno.test	opt	--allow-write	opt	PATH	-	Allow file system write access. Optionally specify allowed paths. Docs: https://deno.land/manual@v1.42.1/basics/permissions Examples:	Options:	merged.deno.txt:3740	-	-
+deno.test	opt	--deny-write	opt	PATH	-	Deny file system write access. Optionally specify denied paths. Docs: https://deno.land/manual@v1.42.1/basics/permissions Examples:	Options:	merged.deno.txt:3747	-	-
+deno.test	opt	--allow-net	opt	IP_OR_HOSTNAME	-	Allow network access. Optionally specify allowed IP addresses and host names, with ports as necessary. Docs: https://deno.land/manual@v1.42.1/basics/permissions Examples:	Options:	merged.deno.txt:3754	-	-
+deno.test	opt	--deny-net	opt	IP_OR_HOSTNAME	-	Deny network access. Optionally specify denied IP addresses and host names, with ports as necessary. Docs: https://deno.land/manual@v1.42.1/basics/permissions Examples:	Options:	merged.deno.txt:3761	-	-
+deno.test	opt	--unsafely-ignore-certificate-errors	opt	HOSTNAMES	-	DANGER: Disables verification of TLS certificates	Options:	merged.deno.txt:3768	-	-
+deno.test	opt	--allow-env	opt	VARIABLE_NAME	-	Allow access to system environment information. Optionally specify accessible environment variables. Docs: https://deno.land/manual@v1.42.1/basics/permissions Examples:	Options:	merged.deno.txt:3771	-	-
+deno.test	opt	--deny-env	opt	VARIABLE_NAME	-	Deny access to system environment information. Optionally specify accessible environment variables. Docs: https://deno.land/manual@v1.42.1/basics/permissions Examples:	Options:	merged.deno.txt:3778	-	-
+deno.test	opt	--allow-sys	opt	API_NAME	-	Allow access to OS information. Optionally allow specific APIs by function name. Docs: https://deno.land/manual@v1.42.1/basics/permissions Examples:	Options:	merged.deno.txt:3785	-	-
+deno.test	opt	--deny-sys	opt	API_NAME	-	Deny access to OS information. Optionally deny specific APIs by function name. Docs: https://deno.land/manual@v1.42.1/basics/permissions Examples:	Options:	merged.deno.txt:3792	-	-
+deno.test	opt	--allow-run	opt	PROGRAM_NAME	-	Allow running subprocesses. Optionally specify allowed runnable program names. Docs: https://deno.land/manual@v1.42.1/basics/permissions Examples:	Options:	merged.deno.txt:3799	-	-
+deno.test	opt	--deny-run	opt	PROGRAM_NAME	-	Deny running subprocesses. Optionally specify denied runnable program names. Docs: https://deno.land/manual@v1.42.1/basics/permissions Examples:	Options:	merged.deno.txt:3806	-	-
+deno.test	opt	--allow-ffi	opt	PATH	-	(Unstable) Allow loading dynamic libraries. Optionally specify allowed directories or files. Docs: https://deno.land/manual@v1.42.1/basics/permissions Examples:	Options:	merged.deno.txt:3813	-	-
+deno.test	opt	--deny-ffi	opt	PATH	-	(Unstable) Deny loading dynamic libraries. Optionally specify denied directories or files. Docs: https://deno.land/manual@v1.42.1/basics/permissions Examples:	Options:	merged.deno.txt:3820	-	-
+deno.test	opt	--allow-hrtime	none	-	-	Allow high-resolution time measurement. Note: this can enable timing attacks and fingerprinting. Docs: https://deno.land/manual@v1.42.1/basics/permissions	Options:	merged.deno.txt:3827	-	-
+deno.test	opt	--deny-hrtime	none	-	-	Deny high-resolution time measurement. Note: this can prevent timing attacks and fingerprinting. Docs: https://deno.land/manual@v1.42.1/basics/permissions	Options:	merged.deno.txt:3832	-	-
+deno.test	opt	-A,--allow-all	none	-	-	Allow all permissions. Learn more about permissions in Deno: https://deno.land/manual@v1.42.1/basics/permissions	Options:	merged.deno.txt:3837	-	-
+deno.test	opt	--no-prompt	none	-	-	Always throw if required permission wasn't passed	Options:	merged.deno.txt:3842	-	-
+deno.test	opt	--inspect	opt	HOST_AND_PORT	-	Activate inspector on host:port (default: 127.0.0.1:9229)	Options:	merged.deno.txt:3845	-	-
+deno.test	opt	--inspect-brk	opt	HOST_AND_PORT	-	Activate inspector on host:port, wait for debugger to connect and break at the start of user script	Options:	merged.deno.txt:3848	-	-
+deno.test	opt	--inspect-wait	opt	HOST_AND_PORT	-	Activate inspector on host:port and wait for debugger to connect before running user code	Options:	merged.deno.txt:3851	-	-
+deno.test	opt	--cached-only	none	-	-	Require that remote dependencies are already cached	Options:	merged.deno.txt:3854	-	-
+deno.test	opt	--location	req	HREF	-	Value of 'globalThis.location' used by some web APIs	Options:	merged.deno.txt:3857	-	-
+deno.test	opt	--v8-flags	opt	v8-flags	-	To see a list of all available flags use --v8-flags=--help. Any flags set with this flag are appended after the DENO_V8_FLAGS environmental variable	Options:	merged.deno.txt:3860	-	-
+deno.test	opt	--seed	req	NUMBER	-	Set the random number generator seed	Options:	merged.deno.txt:3864	-	-
+deno.test	opt	--check	opt	CHECK_TYPE	-	Set type-checking behavior. This subcommand type-checks local modules by default, so adding --check is redundant. If the value of '--check=all' is supplied, diagnostic errors from remote modules will be included.	Options:	merged.deno.txt:3867	-	-
+deno.test	opt	--ignore	req	ignore	-	Ignore files	Options:	merged.deno.txt:3875	-	-
+deno.test	opt	--no-run	none	-	-	Cache test modules, but don't run tests	Options:	merged.deno.txt:3878	-	-
+deno.test	opt	--trace-leaks	none	-	-	Enable tracing of leaks. Useful when debugging leaking ops in test, but impacts test execution time.	Options:	merged.deno.txt:3881	-	-
+deno.test	opt	--doc	none	-	-	Type-check code blocks in JSDoc and Markdown	Options:	merged.deno.txt:3884	-	-
+deno.test	opt	--fail-fast	opt	N	-	Stop after N errors. Defaults to stopping after first failure.	Options:	merged.deno.txt:3887	-	-
+deno.test	opt	--allow-none	none	-	-	Don't return error code if no test files are found	Options:	merged.deno.txt:3890	-	-
+deno.test	opt	--filter	req	filter	-	Run tests with this string or pattern in the test name	Options:	merged.deno.txt:3893	-	-
+deno.test	opt	--shuffle	opt	NUMBER	-	Shuffle the order in which the tests are run	Options:	merged.deno.txt:3896	-	-
+deno.test	opt	--coverage	opt	DIR	-	Collect coverage profile data into DIR. If DIR is not specified, it uses 'coverage/'.	Options:	merged.deno.txt:3899	-	-
+deno.test	opt	--parallel	none	-	-	Run test modules in parallel. Parallelism defaults to the number of available CPUs or the value in the DENO_JOBS environment variable.	Options:	merged.deno.txt:3902	-	-
+deno.test	opt	--watch	none	-	-	Watch for file changes and restart process automatically. Only local files from entry point module graph are watched.	Options:	merged.deno.txt:3905	-	-
+deno.test	opt	--watch-exclude	opt	FILES	-	Exclude provided files/patterns from watch mode	Options:	merged.deno.txt:3909	-	-
+deno.test	opt	--no-clear-screen	none	-	-	Do not clear terminal screen when under watch mode	Options:	merged.deno.txt:3912	-	-
+deno.test	opt	--junit-path	req	PATH	-	Write a JUnit XML test report to PATH. Use '-' to write to stdout which is the default when PATH is not provided.	Options:	merged.deno.txt:3915	-	-
+deno.test	opt	--reporter	req	reporter	-	Select reporter to use. Default to 'pretty'.	Options:	merged.deno.txt:3918	-	-
+deno.test	opt	--env	opt	FILE	-	UNSTABLE: Load environment variables from local file. Only the first environment variable with a given key is used. Existing process environment variables are not overwritten.	Options:	merged.deno.txt:3923	-	-
+deno.test	opt	-h,--help	none	-	-	Print help (see a summary with '-h')	Options:	merged.deno.txt:3926	-	-
+deno.test	opt	--unstable	none	-	-	Enable unstable features and APIs	Options:	merged.deno.txt:3929	-	-
+deno.test	opt	--unstable-bare-node-builtins	none	-	-	Enable unstable bare node builtins feature	Options:	merged.deno.txt:3932	-	-
+deno.test	opt	--unstable-byonm	none	-	-	Enable unstable 'bring your own node_modules' feature	Options:	merged.deno.txt:3937	-	-
+deno.test	opt	--unstable-sloppy-imports	none	-	-	Enable unstable resolving of specifiers by extension probing, .js to .ts, and directory probing.	Options:	merged.deno.txt:3942	-	-
+deno.test	opt	--unstable-broadcast-channel	none	-	-	Enable unstable `BroadcastChannel` API	Options:	merged.deno.txt:3947	-	-
+deno.test	opt	--unstable-cron	none	-	-	Enable unstable Deno.cron API	Options:	merged.deno.txt:3950	-	-
+deno.test	opt	--unstable-ffi	none	-	-	Enable unstable FFI APIs	Options:	merged.deno.txt:3953	-	-
+deno.test	opt	--unstable-fs	none	-	-	Enable unstable file system APIs	Options:	merged.deno.txt:3956	-	-
+deno.test	opt	--unstable-http	none	-	-	Enable unstable HTTP APIs	Options:	merged.deno.txt:3959	-	-
+deno.test	opt	--unstable-kv	none	-	-	Enable unstable Key-Value store APIs	Options:	merged.deno.txt:3962	-	-
+deno.test	opt	--unstable-net	none	-	-	Enable unstable net APIs	Options:	merged.deno.txt:3965	-	-
+deno.test	opt	--unstable-temporal	none	-	-	Enable unstable Temporal API	Options:	merged.deno.txt:3968	-	-
+deno.test	opt	--unstable-unsafe-proto	none	-	-	Enable unsafe __proto__ support. This is a security risk.	Options:	merged.deno.txt:3971	-	-
+deno.test	opt	--unstable-webgpu	none	-	-	Enable unstable `WebGPU` API	Options:	merged.deno.txt:3974	-	-
+deno.test	opt	--unstable-worker-options	none	-	-	Enable unstable Web Worker APIs	Options:	merged.deno.txt:3977	-	-
+deno.types	opt	-q,--quiet	none	-	-	Suppress diagnostic output	Options:	merged.deno.txt:3993	-	-
+deno.types	opt	-h,--help	none	-	-	Print help (see a summary with '-h')	Options:	merged.deno.txt:3996	-	-
+deno.types	opt	--unstable	none	-	-	Enable unstable features and APIs	Options:	merged.deno.txt:3999	-	-
+deno.types	opt	--unstable-bare-node-builtins	none	-	-	Enable unstable bare node builtins feature	Options:	merged.deno.txt:4002	-	-
+deno.types	opt	--unstable-byonm	none	-	-	Enable unstable 'bring your own node_modules' feature	Options:	merged.deno.txt:4007	-	-
+deno.types	opt	--unstable-sloppy-imports	none	-	-	Enable unstable resolving of specifiers by extension probing, .js to .ts, and directory probing.	Options:	merged.deno.txt:4012	-	-
+deno.types	opt	--unstable-broadcast-channel	none	-	-	Enable unstable `BroadcastChannel` API	Options:	merged.deno.txt:4017	-	-
+deno.types	opt	--unstable-cron	none	-	-	Enable unstable Deno.cron API	Options:	merged.deno.txt:4020	-	-
+deno.types	opt	--unstable-ffi	none	-	-	Enable unstable FFI APIs	Options:	merged.deno.txt:4023	-	-
+deno.types	opt	--unstable-fs	none	-	-	Enable unstable file system APIs	Options:	merged.deno.txt:4026	-	-
+deno.types	opt	--unstable-http	none	-	-	Enable unstable HTTP APIs	Options:	merged.deno.txt:4029	-	-
+deno.types	opt	--unstable-kv	none	-	-	Enable unstable Key-Value store APIs	Options:	merged.deno.txt:4032	-	-
+deno.types	opt	--unstable-net	none	-	-	Enable unstable net APIs	Options:	merged.deno.txt:4035	-	-
+deno.types	opt	--unstable-temporal	none	-	-	Enable unstable Temporal API	Options:	merged.deno.txt:4038	-	-
+deno.types	opt	--unstable-unsafe-proto	none	-	-	Enable unsafe __proto__ support. This is a security risk.	Options:	merged.deno.txt:4041	-	-
+deno.types	opt	--unstable-webgpu	none	-	-	Enable unstable `WebGPU` API	Options:	merged.deno.txt:4044	-	-
+deno.types	opt	--unstable-worker-options	none	-	-	Enable unstable Web Worker APIs	Options:	merged.deno.txt:4047	-	-
+deno.uninstall	arg	name	req	name	-	-	Arguments:	merged.deno.txt:4070	-	-
+deno.uninstall	opt	--root	req	root	-	Installation root	Options:	merged.deno.txt:4074	-	-
+deno.uninstall	opt	-g,--global	none	-	-	Remove globally installed package or module	Options:	merged.deno.txt:4077	-	-
+deno.uninstall	opt	-q,--quiet	none	-	-	Suppress diagnostic output	Options:	merged.deno.txt:4080	-	-
+deno.uninstall	opt	-h,--help	none	-	-	Print help (see a summary with '-h')	Options:	merged.deno.txt:4083	-	-
+deno.uninstall	opt	--unstable	none	-	-	Enable unstable features and APIs	Options:	merged.deno.txt:4086	-	-
+deno.uninstall	opt	--unstable-bare-node-builtins	none	-	-	Enable unstable bare node builtins feature	Options:	merged.deno.txt:4089	-	-
+deno.uninstall	opt	--unstable-byonm	none	-	-	Enable unstable 'bring your own node_modules' feature	Options:	merged.deno.txt:4094	-	-
+deno.uninstall	opt	--unstable-sloppy-imports	none	-	-	Enable unstable resolving of specifiers by extension probing, .js to .ts, and directory probing.	Options:	merged.deno.txt:4099	-	-
+deno.uninstall	opt	--unstable-broadcast-channel	none	-	-	Enable unstable `BroadcastChannel` API	Options:	merged.deno.txt:4104	-	-
+deno.uninstall	opt	--unstable-cron	none	-	-	Enable unstable Deno.cron API	Options:	merged.deno.txt:4107	-	-
+deno.uninstall	opt	--unstable-ffi	none	-	-	Enable unstable FFI APIs	Options:	merged.deno.txt:4110	-	-
+deno.uninstall	opt	--unstable-fs	none	-	-	Enable unstable file system APIs	Options:	merged.deno.txt:4113	-	-
+deno.uninstall	opt	--unstable-http	none	-	-	Enable unstable HTTP APIs	Options:	merged.deno.txt:4116	-	-
+deno.uninstall	opt	--unstable-kv	none	-	-	Enable unstable Key-Value store APIs	Options:	merged.deno.txt:4119	-	-
+deno.uninstall	opt	--unstable-net	none	-	-	Enable unstable net APIs	Options:	merged.deno.txt:4122	-	-
+deno.uninstall	opt	--unstable-temporal	none	-	-	Enable unstable Temporal API	Options:	merged.deno.txt:4125	-	-
+deno.uninstall	opt	--unstable-unsafe-proto	none	-	-	Enable unsafe __proto__ support. This is a security risk.	Options:	merged.deno.txt:4128	-	-
+deno.uninstall	opt	--unstable-webgpu	none	-	-	Enable unstable `WebGPU` API	Options:	merged.deno.txt:4131	-	-
+deno.uninstall	opt	--unstable-worker-options	none	-	-	Enable unstable Web Worker APIs	Options:	merged.deno.txt:4134	-	-
+deno.upgrade	opt	--version	req	version	-	The version to upgrade to	Options:	merged.deno.txt:4156	-	-
+deno.upgrade	opt	--output	req	output	-	The path to output the updated version to	Options:	merged.deno.txt:4159	-	-
+deno.upgrade	opt	-q,--quiet	none	-	-	Suppress diagnostic output	Options:	merged.deno.txt:4162	-	-
+deno.upgrade	opt	--dry-run	none	-	-	Perform all checks without replacing old exe	Options:	merged.deno.txt:4165	-	-
+deno.upgrade	opt	-f,--force	none	-	-	Replace current exe even if not out-of-date	Options:	merged.deno.txt:4168	-	-
+deno.upgrade	opt	--canary	none	-	-	Upgrade to canary builds	Options:	merged.deno.txt:4171	-	-
+deno.upgrade	opt	--cert	req	FILE	-	Load certificate authority from PEM encoded file	Options:	merged.deno.txt:4174	-	-
+deno.upgrade	opt	-h,--help	none	-	-	Print help (see a summary with '-h')	Options:	merged.deno.txt:4177	-	-
+deno.upgrade	opt	--unstable	none	-	-	Enable unstable features and APIs	Options:	merged.deno.txt:4180	-	-
+deno.upgrade	opt	--unstable-bare-node-builtins	none	-	-	Enable unstable bare node builtins feature	Options:	merged.deno.txt:4183	-	-
+deno.upgrade	opt	--unstable-byonm	none	-	-	Enable unstable 'bring your own node_modules' feature	Options:	merged.deno.txt:4188	-	-
+deno.upgrade	opt	--unstable-sloppy-imports	none	-	-	Enable unstable resolving of specifiers by extension probing, .js to .ts, and directory probing.	Options:	merged.deno.txt:4193	-	-
+deno.upgrade	opt	--unstable-broadcast-channel	none	-	-	Enable unstable `BroadcastChannel` API	Options:	merged.deno.txt:4198	-	-
+deno.upgrade	opt	--unstable-cron	none	-	-	Enable unstable Deno.cron API	Options:	merged.deno.txt:4201	-	-
+deno.upgrade	opt	--unstable-ffi	none	-	-	Enable unstable FFI APIs	Options:	merged.deno.txt:4204	-	-
+deno.upgrade	opt	--unstable-fs	none	-	-	Enable unstable file system APIs	Options:	merged.deno.txt:4207	-	-
+deno.upgrade	opt	--unstable-http	none	-	-	Enable unstable HTTP APIs	Options:	merged.deno.txt:4210	-	-
+deno.upgrade	opt	--unstable-kv	none	-	-	Enable unstable Key-Value store APIs	Options:	merged.deno.txt:4213	-	-
+deno.upgrade	opt	--unstable-net	none	-	-	Enable unstable net APIs	Options:	merged.deno.txt:4216	-	-
+deno.upgrade	opt	--unstable-temporal	none	-	-	Enable unstable Temporal API	Options:	merged.deno.txt:4219	-	-
+deno.upgrade	opt	--unstable-unsafe-proto	none	-	-	Enable unsafe __proto__ support. This is a security risk.	Options:	merged.deno.txt:4222	-	-
+deno.upgrade	opt	--unstable-webgpu	none	-	-	Enable unstable `WebGPU` API	Options:	merged.deno.txt:4225	-	-
+deno.upgrade	opt	--unstable-worker-options	none	-	-	Enable unstable Web Worker APIs	Options:	merged.deno.txt:4228	-	-
+deno.vendor	arg	specifiers	req	specifiers	-	-	Arguments:	merged.deno.txt:4251	-	-
+deno.vendor	opt	--output	req	output	-	The directory to output the vendored modules to	Options:	merged.deno.txt:4255	-	-
+deno.vendor	opt	-f,--force	none	-	-	Forcefully overwrite conflicting files in existing output directory	Options:	merged.deno.txt:4258	-	-
+deno.vendor	opt	-q,--quiet	none	-	-	Suppress diagnostic output	Options:	merged.deno.txt:4261	-	-
+deno.vendor	opt	--no-config	none	-	-	Disable automatic loading of the configuration file.	Options:	merged.deno.txt:4264	-	-
+deno.vendor	opt	-c,--config	req	FILE	-	The configuration file can be used to configure different aspects of deno including TypeScript, linting, and code formatting. Typically the configuration file will be called `deno.json` or `deno.jsonc` and automatically detected; in that case this flag is not necessary. See https://deno.land/manual@v1.42.1/getting_started/configuration_file	Options:	merged.deno.txt:4267	-	-
+deno.vendor	opt	--import-map	req	FILE	-	Load import map file from local file or remote URL. Docs: https://docs.deno.com/runtime/manual/basics/import_maps Specification: https://wicg.github.io/import-maps/ Examples: https://github.com/WICG/import-maps#the-import-map	Options:	merged.deno.txt:4274	-	-
+deno.vendor	opt	--lock	opt	FILE	-	Check the specified lock file.	Options:	merged.deno.txt:4280	-	-
+deno.vendor	opt	--node-modules-dir	opt	node-modules-dir	-	Enables or disables the use of a local node_modules folder for npm packages	Options:	merged.deno.txt:4285	-	-
+deno.vendor	opt	--vendor	opt	vendor	-	UNSTABLE: Enables or disables the use of a local vendor folder for remote modules and node_modules folder for npm packages	Options:	merged.deno.txt:4290	-	-
+deno.vendor	opt	-r,--reload	opt	CACHE_BLOCKLIST	-	Reload source code cache (recompile TypeScript) --reload Reload everything	Options:	merged.deno.txt:4295	-	-
+deno.vendor	opt	--reload	req	https://deno.land/std	-	Reload only standard modules	Options:	merged.deno.txt:4299	-	-
+deno.vendor	opt	--cert	req	FILE	-	Load certificate authority from PEM encoded file	Options:	merged.deno.txt:4308	-	-
+deno.vendor	opt	-h,--help	none	-	-	Print help (see a summary with '-h')	Options:	merged.deno.txt:4311	-	-
+deno.vendor	opt	--unstable	none	-	-	Enable unstable features and APIs	Options:	merged.deno.txt:4314	-	-
+deno.vendor	opt	--unstable-bare-node-builtins	none	-	-	Enable unstable bare node builtins feature	Options:	merged.deno.txt:4317	-	-
+deno.vendor	opt	--unstable-byonm	none	-	-	Enable unstable 'bring your own node_modules' feature	Options:	merged.deno.txt:4322	-	-
+deno.vendor	opt	--unstable-sloppy-imports	none	-	-	Enable unstable resolving of specifiers by extension probing, .js to .ts, and directory probing.	Options:	merged.deno.txt:4327	-	-
+deno.vendor	opt	--unstable-broadcast-channel	none	-	-	Enable unstable `BroadcastChannel` API	Options:	merged.deno.txt:4332	-	-
+deno.vendor	opt	--unstable-cron	none	-	-	Enable unstable Deno.cron API	Options:	merged.deno.txt:4335	-	-
+deno.vendor	opt	--unstable-ffi	none	-	-	Enable unstable FFI APIs	Options:	merged.deno.txt:4338	-	-
+deno.vendor	opt	--unstable-fs	none	-	-	Enable unstable file system APIs	Options:	merged.deno.txt:4341	-	-
+deno.vendor	opt	--unstable-http	none	-	-	Enable unstable HTTP APIs	Options:	merged.deno.txt:4344	-	-
+deno.vendor	opt	--unstable-kv	none	-	-	Enable unstable Key-Value store APIs	Options:	merged.deno.txt:4347	-	-
+deno.vendor	opt	--unstable-net	none	-	-	Enable unstable net APIs	Options:	merged.deno.txt:4350	-	-
+deno.vendor	opt	--unstable-temporal	none	-	-	Enable unstable Temporal API	Options:	merged.deno.txt:4353	-	-
+deno.vendor	opt	--unstable-unsafe-proto	none	-	-	Enable unsafe __proto__ support. This is a security risk.	Options:	merged.deno.txt:4356	-	-
+deno.vendor	opt	--unstable-webgpu	none	-	-	Enable unstable `WebGPU` API	Options:	merged.deno.txt:4359	-	-
+deno.vendor	opt	--unstable-worker-options	none	-	-	Enable unstable Web Worker APIs	Options:	merged.deno.txt:4362	-	-

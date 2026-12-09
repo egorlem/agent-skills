@@ -1,0 +1,324 @@
+#compdef pi
+
+# GWZCS-Schema: 1
+# GWZCS-Program: pi
+# GWZCS-Program-Version: unknown
+# GWZCS-Completion-Source: ai
+
+_pi() {
+  local curcontext="$curcontext" state line
+  typeset -A opt_args
+  local ret=1
+
+  _arguments -s -S -C \
+    '--provider[Provider to search for --model (requires --model)]:name:' \
+    '--model[Model pattern or ID (supports "provider/id" and optional "\:<thinking>")]:pattern:' \
+    '--api-key[API key (defaults to env vars)]:key:' \
+    '--system-prompt[System prompt (default\: coding assistant prompt)]:text:' \
+    '*--append-system-prompt[Append text or file contents to the system prompt (can be used multiple times)]:text:' \
+    '--mode[Output mode\: text (default), json, or rpc]:mode:' \
+    {-p,--print}'[Non-interactive mode\: process prompt and exit]' \
+    {-c,--continue}'[Continue the most recent session for the current directory]' \
+    {-r,--resume}'[Pick a session to resume]' \
+    '--session[Open a session by file path or full/partial ID]:path|id:' \
+    '--session-id[Use the current directory'\''s existing session with the ID, creating it otherwise]:id:' \
+    '--fork[Fork a session by file path or full/partial ID into the current directory]:path|id:' \
+    '--session-dir[Directory for session storage and lookup (overrides PI_CODING_AGENT_SESSION_DIR and the sessionDir setting)]:dir:' \
+    '--agent-dir[Config directory for settings, auth, and resources (overrides PI_CODING_AGENT_DIR)]:dir:' \
+    '--no-session[Don'\''t save session (ephemeral)]' \
+    {-n,--name}'[Set session display name]:name:' \
+    '--models[Comma-separated model patterns for Ctrl+P cycling Supports globs (anthropic/*, *sonnet*) and fuzzy matching]:patterns:' \
+    {-nt,--no-tools}'[Disable all tools by default (built-in and extension)]' \
+    {-nbt,--no-builtin-tools}'[Disable built-in tools by default but keep extension/custom tools enabled]' \
+    {-t,--tools}'[Comma-separated allowlist of tool names or patterns (*) to enable Keeps MCP tools unless an entry starts with mcp__ Only +name/-name entries add to or remove from the defaults]:tools:' \
+    {-xt,--exclude-tools}'[Comma-separated denylist of tool names or patterns (*) to disable Applies to all tools, MCP tools included]:tools:' \
+    '--thinking[Set thinking level\: off, minimal, low, medium, high, xhigh, max]:level:' \
+    '*'{-e,--extension}'[Load an extension file or builtin\:<name> (can be used multiple times)]:path:' \
+    {-ne,--no-extensions}'[Disable extension discovery and built-in extensions (explicit -e paths still work)]' \
+    '--no-mcp[Disable built-in MCP support\: no servers connect and no MCP tools]' \
+    '*--skill[Load a skill file or directory (can be used multiple times)]:path:' \
+    {-ns,--no-skills}'[Disable skills discovery and loading]' \
+    '*--prompt-template[Load a prompt template file or directory (can be used multiple times)]:path:' \
+    {-np,--no-prompt-templates}'[Disable prompt template discovery and loading]' \
+    '*--theme[Load a theme file or directory (can be used multiple times)]:path:' \
+    '--use-theme[Set the initial interactive theme for this run]::name:' \
+    '--no-themes[Disable theme discovery and loading]' \
+    {-nc,--no-context-files}'[Disable AGENTS.md and CLAUDE.md discovery and loading]' \
+    '--export[Export session file to HTML and exit]:file:' \
+    '--list-models[List available models (with optional fuzzy search)]::search:' \
+    '--verbose[Force verbose startup (overrides quietStartup setting)]' \
+    '--tui-mode[TUI mode\: fullscreen (default) or regular]:mode:' \
+    {-a,--approve}'[Trust project-local files for this run]' \
+    {-na,--no-approve}'[Ignore project-local files for this run]' \
+    '--offline[Disable startup network operations (same as PI_OFFLINE=1)]' \
+    {-h,--help}'[Show this help]' \
+    {-v,--version}'[Show version number]' \
+    '(-): :->command' \
+    '(-)*:: :->args' && ret=0
+
+  case $state in
+    (command)
+      _pi_commands && ret=0
+      ;;
+    (args)
+      case $words[1] in
+        (install) _pi_install && ret=0 ;;
+        (remove) _pi_remove && ret=0 ;;
+        (uninstall) _pi_uninstall && ret=0 ;;
+        (update) _pi_update && ret=0 ;;
+        (list) _pi_list && ret=0 ;;
+        (config) _pi_config && ret=0 ;;
+        (auth) _pi_auth && ret=0 ;;
+        (mcp) _pi_mcp && ret=0 ;;
+        (*) _default && ret=0 ;;
+      esac
+      ;;
+  esac
+
+  return ret
+}
+
+_pi_commands() {
+  local -a commands=(
+    'install:Install extension source and add to settings'
+    'remove:Remove extension source from settings'
+    'uninstall:Alias for remove'
+    'update:Update pi, extensions, or model catalogs'
+    'list:List installed extensions from settings'
+    'config:Open TUI to enable/disable package resources (Tab switches scope)'
+    'auth:Log in or out, print credentials, or check provider readiness'
+    'mcp:Manage MCP servers'
+  )
+  _describe -t commands 'pi command' commands
+}
+
+_pi_install() {
+  local curcontext="$curcontext" state line
+  typeset -A opt_args
+  local ret=1
+
+  _arguments -s -S \
+    {-l,--local}'[Install project-locally (.pi/settings.json)]' \
+    {-a,--approve}'[Trust project-local files for this command]' \
+    {-na,--no-approve}'[Ignore project-local files for this command]' && ret=0
+
+  return ret
+}
+
+_pi_remove() {
+  local curcontext="$curcontext" state line
+  typeset -A opt_args
+  local ret=1
+
+  _arguments -s -S \
+    {-l,--local}'[Remove from project settings (.pi/settings.json)]' \
+    {-a,--approve}'[Trust project-local files for this command]' \
+    {-na,--no-approve}'[Ignore project-local files for this command]' && ret=0
+
+  return ret
+}
+
+_pi_uninstall() {
+  local curcontext="$curcontext" state line
+  typeset -A opt_args
+  local ret=1
+
+  _default && ret=0
+
+  return ret
+}
+
+_pi_update() {
+  local curcontext="$curcontext" state line
+  typeset -A opt_args
+  local ret=1
+
+  _arguments -s -S \
+    '--self[Update pi only (default when no target is given)]' \
+    '--extensions[Update installed packages only]' \
+    '--models[Refresh model catalogs only]' \
+    '--all[Update pi and installed packages]' \
+    '--extension[Update one package only]:source:' \
+    {-a,--approve}'[Trust project-local files for this command]' \
+    {-na,--no-approve}'[Ignore project-local files for this command]' \
+    '--force[Reinstall pi even if the current version is latest]' && ret=0
+
+  return ret
+}
+
+_pi_list() {
+  local curcontext="$curcontext" state line
+  typeset -A opt_args
+  local ret=1
+
+  _arguments -s -S \
+    {-a,--approve}'[Trust project-local files for this command]' \
+    {-na,--no-approve}'[Ignore project-local files for this command]' && ret=0
+
+  return ret
+}
+
+_pi_config() {
+  local curcontext="$curcontext" state line
+  typeset -A opt_args
+  local ret=1
+
+  _arguments -s -S \
+    {-l,--local}'[Edit project overrides (.pi/settings.json)]' \
+    {-a,--approve}'[Trust project-local files for this command with -l]' \
+    {-na,--no-approve}'[Ignore project-local files for this command with -l]' && ret=0
+
+  return ret
+}
+
+_pi_auth() {
+  local curcontext="$curcontext" state line
+  typeset -A opt_args
+  local ret=1
+
+  _arguments -s -S -C \
+    '--provider[Resolve credentials for a provider]:provider:' \
+    '--model[Resolve credentials from a model]:model:' \
+    '--api-key[Save an API key instead of signing in with an account]' \
+    '--no-browser[Do not open a browser; use another sign-in method, e.g. device code]' \
+    '--min-expiry[Minimum remaining token lifetime for print-bearer-token e.g. 30m or 1h]:duration:' \
+    '--json[Print the check result as JSON]' \
+    '--credentials[Emit the credential from check, or include it in JSON output]' \
+    '--no-refresh[Do not refresh expired OAuth credentials during check]' \
+    '(-): :->command' \
+    '(-)*:: :->args' && ret=0
+
+  case $state in
+    (command)
+      _pi_auth_commands && ret=0
+      ;;
+    (args)
+      case $words[1] in
+        (login) _pi_auth_login && ret=0 ;;
+        (logout) _pi_auth_logout && ret=0 ;;
+        (print-api-key) _pi_auth_print_api_key && ret=0 ;;
+        (print-bearer-token) _pi_auth_print_bearer_token && ret=0 ;;
+        (check) _pi_auth_check && ret=0 ;;
+        (*) _default && ret=0 ;;
+      esac
+      ;;
+  esac
+
+  return ret
+}
+
+_pi_auth_commands() {
+  local -a commands=(
+    'login:Sign in with an account in the browser, or save an API key, then exit'
+    'logout:Remove the stored credentials; environment variables and models.json stay'
+    'print-api-key:Print the resolved API key'
+    'print-bearer-token:Print a resolved OAuth bearer token (refreshes if expired)'
+    'check:Print ready, not_ready, or invalid; exit with 0, 1, or 2'
+  )
+  _describe -t commands 'pi auth command' commands
+}
+
+_pi_auth_login() {
+  # state=skipped: факты не собраны, спеки не выдумываются
+  return 1
+}
+
+_pi_auth_logout() {
+  # state=skipped: факты не собраны, спеки не выдумываются
+  return 1
+}
+
+_pi_auth_print_api_key() {
+  # state=skipped: факты не собраны, спеки не выдумываются
+  return 1
+}
+
+_pi_auth_print_bearer_token() {
+  # state=skipped: факты не собраны, спеки не выдумываются
+  return 1
+}
+
+_pi_auth_check() {
+  # state=skipped: факты не собраны, спеки не выдумываются
+  return 1
+}
+
+_pi_mcp() {
+  local curcontext="$curcontext" state line
+  typeset -A opt_args
+  local ret=1
+
+  _arguments -s -S -C \
+    {-l,--local}'[Use .pi/mcp.json in the current project instead of the global file]' \
+    '--url[Streamable HTTP server URL (instead of a command)]:url:' \
+    '--env[Environment variable for a stdio server (repeatable)]:KEY=VALUE:' \
+    '--cwd[Working directory for a stdio server]:dir:' \
+    '--header[HTTP header (repeatable)]:KEY=VALUE:' \
+    '--bearer-token-env-var[Send "Authorization\: Bearer ${NAME}"]:NAME:' \
+    '--oauth-client-id[Pre-registered OAuth client id]:id:' \
+    '--oauth-client-secret[OAuth client secret (may be ${NAME} or !command)]:secret:' \
+    '--oauth-callback-port[Fixed OAuth callback port]:port:' \
+    '--oauth-client-name[Client name sent when registering with the OAuth server]:name:' \
+    '--oauth-client-registration[auto (default), cimd, or dcr]:mode:' \
+    '--exposure[codemode (default), deferred, direct, or hidden]:mode:' \
+    '--description[What the server offers, shown in the system prompt]:text:' \
+    '--json[Print the list as JSON]' \
+    '--timeout[Time limit for the whole sign-in (default\: 300)]:seconds:' \
+    '(-): :->command' \
+    '(-)*:: :->args' && ret=0
+
+  case $state in
+    (command)
+      _pi_mcp_commands && ret=0
+      ;;
+    (args)
+      case $words[1] in
+        (add) _pi_mcp_add && ret=0 ;;
+        (remove) _pi_mcp_remove && ret=0 ;;
+        (list) _pi_mcp_list && ret=0 ;;
+        (login) _pi_mcp_login && ret=0 ;;
+        (logout) _pi_mcp_logout && ret=0 ;;
+        (*) _default && ret=0 ;;
+      esac
+      ;;
+  esac
+
+  return ret
+}
+
+_pi_mcp_commands() {
+  local -a commands=(
+    'add:Add or replace a server in mcp.json'
+    'remove:Remove a server from mcp.json'
+    'list:Show state, tools, and errors (exits 1 on failure)'
+    'login:Sign in through the browser'
+    'logout:Delete the stored OAuth credentials'
+  )
+  _describe -t commands 'pi mcp command' commands
+}
+
+_pi_mcp_add() {
+  # state=skipped: факты не собраны, спеки не выдумываются
+  return 1
+}
+
+_pi_mcp_remove() {
+  # state=skipped: факты не собраны, спеки не выдумываются
+  return 1
+}
+
+_pi_mcp_list() {
+  # state=skipped: факты не собраны, спеки не выдумываются
+  return 1
+}
+
+_pi_mcp_login() {
+  # state=skipped: факты не собраны, спеки не выдумываются
+  return 1
+}
+
+_pi_mcp_logout() {
+  # state=skipped: факты не собраны, спеки не выдумываются
+  return 1
+}
+

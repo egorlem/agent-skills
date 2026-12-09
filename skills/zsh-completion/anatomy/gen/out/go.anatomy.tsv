@@ -1,0 +1,21 @@
+path	kind	names	arity	meta	values	desc	section	source	attrs	state
+go	cmd	go	-	-	-	-	-	merged.go.txt:7	-	failed
+go.bug	cmd	bug	-	-	-	start a bug report	-	merged.go.txt:17	-	failed
+go.build	cmd	build	-	-	-	compile packages and dependencies	-	merged.go.txt:18	-	failed
+go.clean	cmd	clean	-	-	-	remove object files and cached files	-	merged.go.txt:19	-	failed
+go.doc	cmd	doc	-	-	-	show documentation for package or symbol	-	merged.go.txt:20	-	failed
+go.env	cmd	env	-	-	-	print Go environment information	-	merged.go.txt:21	-	failed
+go.fix	cmd	fix	-	-	-	apply fixes suggested by static checkers	-	merged.go.txt:22	-	failed
+go.fmt	cmd	fmt	-	-	-	gofmt (reformat) package sources	-	merged.go.txt:23	-	failed
+go.generate	cmd	generate	-	-	-	generate Go files by processing source	-	merged.go.txt:24	-	failed
+go.get	cmd	get	-	-	-	add dependencies to current module and install them	-	merged.go.txt:25	-	failed
+go.install	cmd	install	-	-	-	compile and install packages and dependencies	-	merged.go.txt:26	-	failed
+go.list	cmd	list	-	-	-	list packages or modules	-	merged.go.txt:27	-	failed
+go.mod	cmd	mod	-	-	-	module maintenance	-	merged.go.txt:28	-	failed
+go.run	cmd	run	-	-	-	compile and run Go program	-	merged.go.txt:30	-	failed
+go.telemetry	cmd	telemetry	-	-	-	manage telemetry data and settings	-	merged.go.txt:31	-	failed
+go.test	cmd	test	-	-	-	test packages	-	merged.go.txt:32	-	failed
+go.tool	cmd	tool	-	-	-	run specified go tool	-	merged.go.txt:33	-	failed
+go.version	cmd	version	-	-	-	print Go version	-	merged.go.txt:34	-	failed
+go.vet	cmd	vet	-	-	-	report likely mistakes in packages	-	merged.go.txt:35	-	failed
+go.work	cmd	work	-	-	-	workspace maintenance	-	merged.go.txt:29	-	failed

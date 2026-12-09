@@ -1,0 +1,1252 @@
+#compdef deno
+
+# GWZCS-Schema: 1
+# GWZCS-Program: deno
+# GWZCS-Program-Version: unknown
+# GWZCS-Completion-Source: ai
+
+_deno() {
+  local curcontext="$curcontext" state line
+  typeset -A opt_args
+  local ret=1
+
+  _arguments -s -S -C \
+    {-q,--quiet}'[Suppress diagnostic output]' \
+    {-h,--help}'[Print help (see a summary with '\''-h'\'')]' \
+    {-V,--version}'[Print version]' \
+    '--unstable[Enable unstable features and APIs]' \
+    '--unstable-bare-node-builtins[Enable unstable bare node builtins feature]' \
+    '--unstable-byonm[Enable unstable '\''bring your own node_modules'\'' feature]' \
+    '--unstable-sloppy-imports[Enable unstable resolving of specifiers by extension probing, .js to .ts, and directory probing.]' \
+    '--unstable-broadcast-channel[Enable unstable `BroadcastChannel` API]' \
+    '--unstable-cron[Enable unstable Deno.cron API]' \
+    '--unstable-ffi[Enable unstable FFI APIs]' \
+    '--unstable-fs[Enable unstable file system APIs]' \
+    '--unstable-http[Enable unstable HTTP APIs]' \
+    '--unstable-kv[Enable unstable Key-Value store APIs]' \
+    '--unstable-net[Enable unstable net APIs]' \
+    '--unstable-temporal[Enable unstable Temporal API]' \
+    '--unstable-unsafe-proto[Enable unsafe __proto__ support. This is a security risk.]' \
+    '--unstable-webgpu[Enable unstable `WebGPU` API]' \
+    '--unstable-worker-options[Enable unstable Web Worker APIs]' \
+    '(-): :->command' \
+    '(-)*:: :->args' && ret=0
+
+  case $state in
+    (command)
+      _deno_commands && ret=0
+      ;;
+    (args)
+      case $words[1] in
+        (run) _deno_run && ret=0 ;;
+        (add) _deno_add && ret=0 ;;
+        (bench) _deno_bench && ret=0 ;;
+        (bundle) _deno_bundle && ret=0 ;;
+        (cache) _deno_cache && ret=0 ;;
+        (check) _deno_check && ret=0 ;;
+        (compile) _deno_compile && ret=0 ;;
+        (completions) _deno_completions && ret=0 ;;
+        (coverage) _deno_coverage && ret=0 ;;
+        (doc) _deno_doc && ret=0 ;;
+        (eval) _deno_eval && ret=0 ;;
+        (fmt) _deno_fmt && ret=0 ;;
+        (init) _deno_init && ret=0 ;;
+        (info) _deno_info && ret=0 ;;
+        (install) _deno_install && ret=0 ;;
+        (jupyter) _deno_jupyter && ret=0 ;;
+        (uninstall) _deno_uninstall && ret=0 ;;
+        (lsp) _deno_lsp && ret=0 ;;
+        (lint) _deno_lint && ret=0 ;;
+        (repl) _deno_repl && ret=0 ;;
+        (task) _deno_task && ret=0 ;;
+        (test) _deno_test && ret=0 ;;
+        (types) _deno_types && ret=0 ;;
+        (upgrade) _deno_upgrade && ret=0 ;;
+        (vendor) _deno_vendor && ret=0 ;;
+        (help) _deno_help && ret=0 ;;
+        (*) _default && ret=0 ;;
+      esac
+      ;;
+  esac
+
+  return ret
+}
+
+_deno_commands() {
+  local -a commands=(
+    'run:Run a JavaScript or TypeScript program'
+    'add:Add dependencies'
+    'bench:Run benchmarks'
+    'bundle:Bundle module and dependencies into single file'
+    'cache:Cache the dependencies'
+    'check:Type-check the dependencies'
+    'compile:Compile the script into a self contained executable'
+    'completions:Generate shell completions'
+    'coverage:Print coverage reports'
+    'doc:Show documentation for a module'
+    'eval:Eval script'
+    'fmt:Format source files'
+    'init:Initialize a new project'
+    'info:Show info about cache or info related to source file'
+    'install:Install script as an executable'
+    'jupyter:Deno kernel for Jupyter notebooks'
+    'uninstall:Uninstall a script previously installed with deno install'
+    'lsp:Start the language server'
+    'lint:Lint source files'
+    'repl:Read Eval Print Loop'
+    'task:Run a task defined in the configuration file'
+    'test:Run tests'
+    'types:Print runtime TypeScript declarations'
+    'upgrade:Upgrade deno executable to given version'
+    'vendor:Vendor remote modules into a local directory'
+    'help:Print this message or the help of the given subcommand(s)'
+  )
+  _describe -t commands 'deno command' commands
+}
+
+_deno_run() {
+  local curcontext="$curcontext" state line
+  typeset -A opt_args
+  local ret=1
+
+  _arguments -s -S \
+    '--no-check[Skip type-checking. If the value of '\''--no-check=remote'\'' is supplied, diagnostic errors from remote modules will be ignored.]::NO_CHECK_TYPE:' \
+    '--import-map[Load import map file from local file or remote URL. Docs\: https\://docs.deno.com/runtime/manual/basics/import_maps Specification\: https\://wicg.github.io/import-maps/ Examples\: https\://github.com/WICG/import-maps#the-import-map]:FILE:' \
+    {-q,--quiet}'[Suppress diagnostic output]' \
+    '--no-remote[Do not resolve remote modules]' \
+    '--no-npm[Do not resolve npm modules]' \
+    '--node-modules-dir[Enables or disables the use of a local node_modules folder for npm packages]::node-modules-dir:' \
+    '--vendor[UNSTABLE\: Enables or disables the use of a local vendor folder for remote modules and node_modules folder for npm packages]::vendor:' \
+    {-c,--config}'[The configuration file can be used to configure different aspects of deno including TypeScript, linting, and code formatting. Typically the configuration file will be called `deno.json` or `deno.jsonc` and automatically detected; in that case this flag is not necessary. See https\://deno.land/manual@v1.42.1/getting_started/configuration_file]:FILE:' \
+    '--no-config[Disable automatic loading of the configuration file.]' \
+    {-r,--reload}'[Reload source code cache (recompile TypeScript) --reload Reload everything]::CACHE_BLOCKLIST:' \
+    '--reload[Reload only standard modules]:https\://deno.land/std:' \
+    '--lock[Check the specified lock file.]::FILE:' \
+    '--lock-write[Force overwriting the lock file.]' \
+    '--no-lock[Disable auto discovery of the lock file.]' \
+    '--cert[Load certificate authority from PEM encoded file]:FILE:' \
+    '--allow-read[Allow file system read access. Optionally specify allowed paths. Docs\: https\://deno.land/manual@v1.42.1/basics/permissions Examples\:]::PATH:' \
+    '--deny-read[Deny file system read access. Optionally specify denied paths. Docs\: https\://deno.land/manual@v1.42.1/basics/permissions Examples\:]::PATH:' \
+    '--allow-write[Allow file system write access. Optionally specify allowed paths. Docs\: https\://deno.land/manual@v1.42.1/basics/permissions Examples\:]::PATH:' \
+    '--deny-write[Deny file system write access. Optionally specify denied paths. Docs\: https\://deno.land/manual@v1.42.1/basics/permissions Examples\:]::PATH:' \
+    '--allow-net[Allow network access. Optionally specify allowed IP addresses and host names, with ports as necessary. Docs\: https\://deno.land/manual@v1.42.1/basics/permissions Examples\:]::IP_OR_HOSTNAME:' \
+    '--deny-net[Deny network access. Optionally specify denied IP addresses and host names, with ports as necessary. Docs\: https\://deno.land/manual@v1.42.1/basics/permissions Examples\:]::IP_OR_HOSTNAME:' \
+    '--unsafely-ignore-certificate-errors[DANGER\: Disables verification of TLS certificates]::HOSTNAMES:' \
+    '--allow-env[Allow access to system environment information. Optionally specify accessible environment variables. Docs\: https\://deno.land/manual@v1.42.1/basics/permissions Examples\:]::VARIABLE_NAME:' \
+    '--deny-env[Deny access to system environment information. Optionally specify accessible environment variables. Docs\: https\://deno.land/manual@v1.42.1/basics/permissions Examples\:]::VARIABLE_NAME:' \
+    '--allow-sys[Allow access to OS information. Optionally allow specific APIs by function name. Docs\: https\://deno.land/manual@v1.42.1/basics/permissions Examples\:]::API_NAME:' \
+    '--deny-sys[Deny access to OS information. Optionally deny specific APIs by function name. Docs\: https\://deno.land/manual@v1.42.1/basics/permissions Examples\:]::API_NAME:' \
+    '--allow-run[Allow running subprocesses. Optionally specify allowed runnable program names. Docs\: https\://deno.land/manual@v1.42.1/basics/permissions Examples\:]::PROGRAM_NAME:' \
+    '--deny-run[Deny running subprocesses. Optionally specify denied runnable program names. Docs\: https\://deno.land/manual@v1.42.1/basics/permissions Examples\:]::PROGRAM_NAME:' \
+    '--allow-ffi[(Unstable) Allow loading dynamic libraries. Optionally specify allowed directories or files. Docs\: https\://deno.land/manual@v1.42.1/basics/permissions Examples\:]::PATH:' \
+    '--deny-ffi[(Unstable) Deny loading dynamic libraries. Optionally specify denied directories or files. Docs\: https\://deno.land/manual@v1.42.1/basics/permissions Examples\:]::PATH:' \
+    '--allow-hrtime[Allow high-resolution time measurement. Note\: this can enable timing attacks and fingerprinting. Docs\: https\://deno.land/manual@v1.42.1/basics/permissions]' \
+    '--deny-hrtime[Deny high-resolution time measurement. Note\: this can prevent timing attacks and fingerprinting. Docs\: https\://deno.land/manual@v1.42.1/basics/permissions]' \
+    {-A,--allow-all}'[Allow all permissions. Learn more about permissions in Deno\: https\://deno.land/manual@v1.42.1/basics/permissions]' \
+    '--no-prompt[Always throw if required permission wasn'\''t passed]' \
+    '--inspect[Activate inspector on host\:port (default\: 127.0.0.1\:9229)]::HOST_AND_PORT:' \
+    '--inspect-brk[Activate inspector on host\:port, wait for debugger to connect and break at the start of user script]::HOST_AND_PORT:' \
+    '--inspect-wait[Activate inspector on host\:port and wait for debugger to connect before running user code]::HOST_AND_PORT:' \
+    '--cached-only[Require that remote dependencies are already cached]' \
+    '--location[Value of '\''globalThis.location'\'' used by some web APIs]:HREF:' \
+    '--v8-flags[To see a list of all available flags use --v8-flags=--help. Any flags set with this flag are appended after the DENO_V8_FLAGS environmental variable]::v8-flags:' \
+    '--seed[Set the random number generator seed]:NUMBER:' \
+    '--check[Enable type-checking. This subcommand does not type-check by default. If the value of '\''--check=all'\'' is supplied, diagnostic errors from remote modules will be included.]::CHECK_TYPE:' \
+    '--watch[Watch for file changes and restart process automatically. Local files from entry point module graph are watched by default. Additional paths might be watched by passing them as arguments to this flag.]::FILES:' \
+    '--watch-exclude[Exclude provided files/patterns from watch mode]::FILES:' \
+    '--unstable-hmr[Watch for file changes and restart process automatically. Local files from entry point module graph are watched by default. Additional paths might be watched by passing them as arguments to this flag.]::FILES:' \
+    '--no-clear-screen[Do not clear terminal screen when under watch mode]' \
+    '--ext[Set content type of the supplied file]:ext:' \
+    '--env[UNSTABLE\: Load environment variables from local file. Only the first environment variable with a given key is used. Existing process environment variables are not overwritten.]::FILE:' \
+    {-h,--help}'[Print help (see a summary with '\''-h'\'')]' \
+    '--unstable[Enable unstable features and APIs]' \
+    '--unstable-bare-node-builtins[Enable unstable bare node builtins feature]' \
+    '--unstable-byonm[Enable unstable '\''bring your own node_modules'\'' feature]' \
+    '--unstable-sloppy-imports[Enable unstable resolving of specifiers by extension probing, .js to .ts, and directory probing.]' \
+    '--unstable-broadcast-channel[Enable unstable `BroadcastChannel` API]' \
+    '--unstable-cron[Enable unstable Deno.cron API]' \
+    '--unstable-ffi[Enable unstable FFI APIs]' \
+    '--unstable-fs[Enable unstable file system APIs]' \
+    '--unstable-http[Enable unstable HTTP APIs]' \
+    '--unstable-kv[Enable unstable Key-Value store APIs]' \
+    '--unstable-net[Enable unstable net APIs]' \
+    '--unstable-temporal[Enable unstable Temporal API]' \
+    '--unstable-unsafe-proto[Enable unsafe __proto__ support. This is a security risk.]' \
+    '--unstable-webgpu[Enable unstable `WebGPU` API]' \
+    '--unstable-worker-options[Enable unstable Web Worker APIs]' \
+    '::SCRIPT_ARG:' && ret=0
+
+  return ret
+}
+
+_deno_add() {
+  local curcontext="$curcontext" state line
+  typeset -A opt_args
+  local ret=1
+
+  _arguments -s -S \
+    {-q,--quiet}'[Suppress diagnostic output]' \
+    {-h,--help}'[Print help (see a summary with '\''-h'\'')]' \
+    '--unstable[Enable unstable features and APIs]' \
+    '--unstable-bare-node-builtins[Enable unstable bare node builtins feature]' \
+    '--unstable-byonm[Enable unstable '\''bring your own node_modules'\'' feature]' \
+    '--unstable-sloppy-imports[Enable unstable resolving of specifiers by extension probing, .js to .ts, and directory probing.]' \
+    '--unstable-broadcast-channel[Enable unstable `BroadcastChannel` API]' \
+    '--unstable-cron[Enable unstable Deno.cron API]' \
+    '--unstable-ffi[Enable unstable FFI APIs]' \
+    '--unstable-fs[Enable unstable file system APIs]' \
+    '--unstable-http[Enable unstable HTTP APIs]' \
+    '--unstable-kv[Enable unstable Key-Value store APIs]' \
+    '--unstable-net[Enable unstable net APIs]' \
+    '--unstable-temporal[Enable unstable Temporal API]' \
+    '--unstable-unsafe-proto[Enable unsafe __proto__ support. This is a security risk.]' \
+    '--unstable-webgpu[Enable unstable `WebGPU` API]' \
+    '--unstable-worker-options[Enable unstable Web Worker APIs]' \
+    ':packages:' && ret=0
+
+  return ret
+}
+
+_deno_bench() {
+  local curcontext="$curcontext" state line
+  typeset -A opt_args
+  local ret=1
+
+  _arguments -s -S \
+    '--no-check[Skip type-checking. If the value of '\''--no-check=remote'\'' is supplied, diagnostic errors from remote modules will be ignored.]::NO_CHECK_TYPE:' \
+    '--import-map[Load import map file from local file or remote URL. Docs\: https\://docs.deno.com/runtime/manual/basics/import_maps Specification\: https\://wicg.github.io/import-maps/ Examples\: https\://github.com/WICG/import-maps#the-import-map]:FILE:' \
+    {-q,--quiet}'[Suppress diagnostic output]' \
+    '--no-remote[Do not resolve remote modules]' \
+    '--no-npm[Do not resolve npm modules]' \
+    '--node-modules-dir[Enables or disables the use of a local node_modules folder for npm packages]::node-modules-dir:' \
+    '--vendor[UNSTABLE\: Enables or disables the use of a local vendor folder for remote modules and node_modules folder for npm packages]::vendor:' \
+    {-c,--config}'[The configuration file can be used to configure different aspects of deno including TypeScript, linting, and code formatting. Typically the configuration file will be called `deno.json` or `deno.jsonc` and automatically detected; in that case this flag is not necessary. See https\://deno.land/manual@v1.42.1/getting_started/configuration_file]:FILE:' \
+    '--no-config[Disable automatic loading of the configuration file.]' \
+    {-r,--reload}'[Reload source code cache (recompile TypeScript) --reload Reload everything]::CACHE_BLOCKLIST:' \
+    '--reload[Reload only standard modules]:https\://deno.land/std:' \
+    '--lock[Check the specified lock file.]::FILE:' \
+    '--lock-write[Force overwriting the lock file.]' \
+    '--no-lock[Disable auto discovery of the lock file.]' \
+    '--cert[Load certificate authority from PEM encoded file]:FILE:' \
+    '--allow-read[Allow file system read access. Optionally specify allowed paths. Docs\: https\://deno.land/manual@v1.42.1/basics/permissions Examples\:]::PATH:' \
+    '--deny-read[Deny file system read access. Optionally specify denied paths. Docs\: https\://deno.land/manual@v1.42.1/basics/permissions Examples\:]::PATH:' \
+    '--allow-write[Allow file system write access. Optionally specify allowed paths. Docs\: https\://deno.land/manual@v1.42.1/basics/permissions Examples\:]::PATH:' \
+    '--deny-write[Deny file system write access. Optionally specify denied paths. Docs\: https\://deno.land/manual@v1.42.1/basics/permissions Examples\:]::PATH:' \
+    '--allow-net[Allow network access. Optionally specify allowed IP addresses and host names, with ports as necessary. Docs\: https\://deno.land/manual@v1.42.1/basics/permissions Examples\:]::IP_OR_HOSTNAME:' \
+    '--deny-net[Deny network access. Optionally specify denied IP addresses and host names, with ports as necessary. Docs\: https\://deno.land/manual@v1.42.1/basics/permissions Examples\:]::IP_OR_HOSTNAME:' \
+    '--unsafely-ignore-certificate-errors[DANGER\: Disables verification of TLS certificates]::HOSTNAMES:' \
+    '--allow-env[Allow access to system environment information. Optionally specify accessible environment variables. Docs\: https\://deno.land/manual@v1.42.1/basics/permissions Examples\:]::VARIABLE_NAME:' \
+    '--deny-env[Deny access to system environment information. Optionally specify accessible environment variables. Docs\: https\://deno.land/manual@v1.42.1/basics/permissions Examples\:]::VARIABLE_NAME:' \
+    '--allow-sys[Allow access to OS information. Optionally allow specific APIs by function name. Docs\: https\://deno.land/manual@v1.42.1/basics/permissions Examples\:]::API_NAME:' \
+    '--deny-sys[Deny access to OS information. Optionally deny specific APIs by function name. Docs\: https\://deno.land/manual@v1.42.1/basics/permissions Examples\:]::API_NAME:' \
+    '--allow-run[Allow running subprocesses. Optionally specify allowed runnable program names. Docs\: https\://deno.land/manual@v1.42.1/basics/permissions Examples\:]::PROGRAM_NAME:' \
+    '--deny-run[Deny running subprocesses. Optionally specify denied runnable program names. Docs\: https\://deno.land/manual@v1.42.1/basics/permissions Examples\:]::PROGRAM_NAME:' \
+    '--allow-ffi[(Unstable) Allow loading dynamic libraries. Optionally specify allowed directories or files. Docs\: https\://deno.land/manual@v1.42.1/basics/permissions Examples\:]::PATH:' \
+    '--deny-ffi[(Unstable) Deny loading dynamic libraries. Optionally specify denied directories or files. Docs\: https\://deno.land/manual@v1.42.1/basics/permissions Examples\:]::PATH:' \
+    '--allow-hrtime[Allow high-resolution time measurement. Note\: this can enable timing attacks and fingerprinting. Docs\: https\://deno.land/manual@v1.42.1/basics/permissions]' \
+    '--deny-hrtime[Deny high-resolution time measurement. Note\: this can prevent timing attacks and fingerprinting. Docs\: https\://deno.land/manual@v1.42.1/basics/permissions]' \
+    {-A,--allow-all}'[Allow all permissions. Learn more about permissions in Deno\: https\://deno.land/manual@v1.42.1/basics/permissions]' \
+    '--no-prompt[Always throw if required permission wasn'\''t passed]' \
+    '--cached-only[Require that remote dependencies are already cached]' \
+    '--location[Value of '\''globalThis.location'\'' used by some web APIs]:HREF:' \
+    '--v8-flags[To see a list of all available flags use --v8-flags=--help. Any flags set with this flag are appended after the DENO_V8_FLAGS environmental variable]::v8-flags:' \
+    '--seed[Set the random number generator seed]:NUMBER:' \
+    '--check[Set type-checking behavior. This subcommand type-checks local modules by default, so adding --check is redundant. If the value of '\''--check=all'\'' is supplied, diagnostic errors from remote modules will be included.]::CHECK_TYPE:' \
+    '--json[UNSTABLE\: Output benchmark result in JSON format]' \
+    '--ignore[Ignore files]:ignore:' \
+    '--filter[Run benchmarks with this string or pattern in the bench name]:filter:' \
+    '--no-run[Cache bench modules, but don'\''t run benchmarks]' \
+    '--watch[Watch for file changes and restart process automatically. Only local files from entry point module graph are watched.]' \
+    '--watch-exclude[Exclude provided files/patterns from watch mode]::FILES:' \
+    '--no-clear-screen[Do not clear terminal screen when under watch mode]' \
+    '--env[UNSTABLE\: Load environment variables from local file. Only the first environment variable with a given key is used. Existing process environment variables are not overwritten.]::FILE:' \
+    {-h,--help}'[Print help (see a summary with '\''-h'\'')]' \
+    '--unstable[Enable unstable features and APIs]' \
+    '--unstable-bare-node-builtins[Enable unstable bare node builtins feature]' \
+    '--unstable-byonm[Enable unstable '\''bring your own node_modules'\'' feature]' \
+    '--unstable-sloppy-imports[Enable unstable resolving of specifiers by extension probing, .js to .ts, and directory probing.]' \
+    '--unstable-broadcast-channel[Enable unstable `BroadcastChannel` API]' \
+    '--unstable-cron[Enable unstable Deno.cron API]' \
+    '--unstable-ffi[Enable unstable FFI APIs]' \
+    '--unstable-fs[Enable unstable file system APIs]' \
+    '--unstable-http[Enable unstable HTTP APIs]' \
+    '--unstable-kv[Enable unstable Key-Value store APIs]' \
+    '--unstable-net[Enable unstable net APIs]' \
+    '--unstable-temporal[Enable unstable Temporal API]' \
+    '--unstable-unsafe-proto[Enable unsafe __proto__ support. This is a security risk.]' \
+    '--unstable-webgpu[Enable unstable `WebGPU` API]' \
+    '--unstable-worker-options[Enable unstable Web Worker APIs]' \
+    '::files:' \
+    '::SCRIPT_ARG:' && ret=0
+
+  return ret
+}
+
+_deno_bundle() {
+  local curcontext="$curcontext" state line
+  typeset -A opt_args
+  local ret=1
+
+  _arguments -s -S \
+    '--no-check[Skip type-checking. If the value of '\''--no-check=remote'\'' is supplied, diagnostic errors from remote modules will be ignored.]::NO_CHECK_TYPE:' \
+    '--import-map[Load import map file from local file or remote URL. Docs\: https\://docs.deno.com/runtime/manual/basics/import_maps Specification\: https\://wicg.github.io/import-maps/ Examples\: https\://github.com/WICG/import-maps#the-import-map]:FILE:' \
+    {-q,--quiet}'[Suppress diagnostic output]' \
+    '--no-remote[Do not resolve remote modules]' \
+    '--no-npm[Do not resolve npm modules]' \
+    '--node-modules-dir[Enables or disables the use of a local node_modules folder for npm packages]::node-modules-dir:' \
+    '--vendor[UNSTABLE\: Enables or disables the use of a local vendor folder for remote modules and node_modules folder for npm packages]::vendor:' \
+    {-c,--config}'[The configuration file can be used to configure different aspects of deno including TypeScript, linting, and code formatting. Typically the configuration file will be called `deno.json` or `deno.jsonc` and automatically detected; in that case this flag is not necessary. See https\://deno.land/manual@v1.42.1/getting_started/configuration_file]:FILE:' \
+    '--no-config[Disable automatic loading of the configuration file.]' \
+    {-r,--reload}'[Reload source code cache (recompile TypeScript) --reload Reload everything]::CACHE_BLOCKLIST:' \
+    '--reload[Reload only standard modules]:https\://deno.land/std:' \
+    '--lock[Check the specified lock file.]::FILE:' \
+    '--lock-write[Force overwriting the lock file.]' \
+    '--no-lock[Disable auto discovery of the lock file.]' \
+    '--cert[Load certificate authority from PEM encoded file]:FILE:' \
+    '--check[Set type-checking behavior. This subcommand type-checks local modules by default, so adding --check is redundant. If the value of '\''--check=all'\'' is supplied, diagnostic errors from remote modules will be included.]::CHECK_TYPE:' \
+    '--watch[Watch for file changes and restart process automatically. Only local files from entry point module graph are watched.]' \
+    '--watch-exclude[Exclude provided files/patterns from watch mode]::FILES:' \
+    '--no-clear-screen[Do not clear terminal screen when under watch mode]' \
+    '--ext[Set content type of the supplied file]:ext:' \
+    {-h,--help}'[Print help (see a summary with '\''-h'\'')]' \
+    '--unstable[Enable unstable features and APIs]' \
+    '--unstable-bare-node-builtins[Enable unstable bare node builtins feature]' \
+    '--unstable-byonm[Enable unstable '\''bring your own node_modules'\'' feature]' \
+    '--unstable-sloppy-imports[Enable unstable resolving of specifiers by extension probing, .js to .ts, and directory probing.]' \
+    '--unstable-broadcast-channel[Enable unstable `BroadcastChannel` API]' \
+    '--unstable-cron[Enable unstable Deno.cron API]' \
+    '--unstable-ffi[Enable unstable FFI APIs]' \
+    '--unstable-fs[Enable unstable file system APIs]' \
+    '--unstable-http[Enable unstable HTTP APIs]' \
+    '--unstable-kv[Enable unstable Key-Value store APIs]' \
+    '--unstable-net[Enable unstable net APIs]' \
+    '--unstable-temporal[Enable unstable Temporal API]' \
+    '--unstable-unsafe-proto[Enable unsafe __proto__ support. This is a security risk.]' \
+    '--unstable-webgpu[Enable unstable `WebGPU` API]' \
+    '--unstable-worker-options[Enable unstable Web Worker APIs]' \
+    ':source_file:' \
+    '::out_file:' && ret=0
+
+  return ret
+}
+
+_deno_cache() {
+  local curcontext="$curcontext" state line
+  typeset -A opt_args
+  local ret=1
+
+  _arguments -s -S \
+    '--no-check[Skip type-checking. If the value of '\''--no-check=remote'\'' is supplied, diagnostic errors from remote modules will be ignored.]::NO_CHECK_TYPE:' \
+    '--import-map[Load import map file from local file or remote URL. Docs\: https\://docs.deno.com/runtime/manual/basics/import_maps Specification\: https\://wicg.github.io/import-maps/ Examples\: https\://github.com/WICG/import-maps#the-import-map]:FILE:' \
+    {-q,--quiet}'[Suppress diagnostic output]' \
+    '--no-remote[Do not resolve remote modules]' \
+    '--no-npm[Do not resolve npm modules]' \
+    '--node-modules-dir[Enables or disables the use of a local node_modules folder for npm packages]::node-modules-dir:' \
+    '--vendor[UNSTABLE\: Enables or disables the use of a local vendor folder for remote modules and node_modules folder for npm packages]::vendor:' \
+    {-c,--config}'[The configuration file can be used to configure different aspects of deno including TypeScript, linting, and code formatting. Typically the configuration file will be called `deno.json` or `deno.jsonc` and automatically detected; in that case this flag is not necessary. See https\://deno.land/manual@v1.42.1/getting_started/configuration_file]:FILE:' \
+    '--no-config[Disable automatic loading of the configuration file.]' \
+    {-r,--reload}'[Reload source code cache (recompile TypeScript) --reload Reload everything]::CACHE_BLOCKLIST:' \
+    '--reload[Reload only standard modules]:https\://deno.land/std:' \
+    '--lock[Check the specified lock file.]::FILE:' \
+    '--lock-write[Force overwriting the lock file.]' \
+    '--no-lock[Disable auto discovery of the lock file.]' \
+    '--cert[Load certificate authority from PEM encoded file]:FILE:' \
+    '--check[Enable type-checking. This subcommand does not type-check by default. If the value of '\''--check=all'\'' is supplied, diagnostic errors from remote modules will be included.]::CHECK_TYPE:' \
+    {-h,--help}'[Print help (see a summary with '\''-h'\'')]' \
+    '--unstable[Enable unstable features and APIs]' \
+    '--unstable-bare-node-builtins[Enable unstable bare node builtins feature]' \
+    '--unstable-byonm[Enable unstable '\''bring your own node_modules'\'' feature]' \
+    '--unstable-sloppy-imports[Enable unstable resolving of specifiers by extension probing, .js to .ts, and directory probing.]' \
+    '--unstable-broadcast-channel[Enable unstable `BroadcastChannel` API]' \
+    '--unstable-cron[Enable unstable Deno.cron API]' \
+    '--unstable-ffi[Enable unstable FFI APIs]' \
+    '--unstable-fs[Enable unstable file system APIs]' \
+    '--unstable-http[Enable unstable HTTP APIs]' \
+    '--unstable-kv[Enable unstable Key-Value store APIs]' \
+    '--unstable-net[Enable unstable net APIs]' \
+    '--unstable-temporal[Enable unstable Temporal API]' \
+    '--unstable-unsafe-proto[Enable unsafe __proto__ support. This is a security risk.]' \
+    '--unstable-webgpu[Enable unstable `WebGPU` API]' \
+    '--unstable-worker-options[Enable unstable Web Worker APIs]' \
+    ':file:' && ret=0
+
+  return ret
+}
+
+_deno_check() {
+  local curcontext="$curcontext" state line
+  typeset -A opt_args
+  local ret=1
+
+  _arguments -s -S \
+    '--import-map[Load import map file from local file or remote URL. Docs\: https\://docs.deno.com/runtime/manual/basics/import_maps Specification\: https\://wicg.github.io/import-maps/ Examples\: https\://github.com/WICG/import-maps#the-import-map]:FILE:' \
+    '--no-remote[Do not resolve remote modules]' \
+    {-q,--quiet}'[Suppress diagnostic output]' \
+    '--no-npm[Do not resolve npm modules]' \
+    '--node-modules-dir[Enables or disables the use of a local node_modules folder for npm packages]::node-modules-dir:' \
+    '--vendor[UNSTABLE\: Enables or disables the use of a local vendor folder for remote modules and node_modules folder for npm packages]::vendor:' \
+    {-c,--config}'[The configuration file can be used to configure different aspects of deno including TypeScript, linting, and code formatting. Typically the configuration file will be called `deno.json` or `deno.jsonc` and automatically detected; in that case this flag is not necessary. See https\://deno.land/manual@v1.42.1/getting_started/configuration_file]:FILE:' \
+    '--no-config[Disable automatic loading of the configuration file.]' \
+    {-r,--reload}'[Reload source code cache (recompile TypeScript) --reload Reload everything]::CACHE_BLOCKLIST:' \
+    '--reload[Reload only standard modules]:https\://deno.land/std:' \
+    '--lock[Check the specified lock file.]::FILE:' \
+    '--lock-write[Force overwriting the lock file.]' \
+    '--no-lock[Disable auto discovery of the lock file.]' \
+    '--cert[Load certificate authority from PEM encoded file]:FILE:' \
+    '--all[Type-check all code, including remote modules and npm packages]' \
+    {-h,--help}'[Print help (see a summary with '\''-h'\'')]' \
+    '--unstable[Enable unstable features and APIs]' \
+    '--unstable-bare-node-builtins[Enable unstable bare node builtins feature]' \
+    '--unstable-byonm[Enable unstable '\''bring your own node_modules'\'' feature]' \
+    '--unstable-sloppy-imports[Enable unstable resolving of specifiers by extension probing, .js to .ts, and directory probing.]' \
+    '--unstable-broadcast-channel[Enable unstable `BroadcastChannel` API]' \
+    '--unstable-cron[Enable unstable Deno.cron API]' \
+    '--unstable-ffi[Enable unstable FFI APIs]' \
+    '--unstable-fs[Enable unstable file system APIs]' \
+    '--unstable-http[Enable unstable HTTP APIs]' \
+    '--unstable-kv[Enable unstable Key-Value store APIs]' \
+    '--unstable-net[Enable unstable net APIs]' \
+    '--unstable-temporal[Enable unstable Temporal API]' \
+    '--unstable-unsafe-proto[Enable unsafe __proto__ support. This is a security risk.]' \
+    '--unstable-webgpu[Enable unstable `WebGPU` API]' \
+    '--unstable-worker-options[Enable unstable Web Worker APIs]' \
+    ':file:' && ret=0
+
+  return ret
+}
+
+_deno_compile() {
+  local curcontext="$curcontext" state line
+  typeset -A opt_args
+  local ret=1
+
+  _arguments -s -S \
+    '--no-check[Skip type-checking. If the value of '\''--no-check=remote'\'' is supplied, diagnostic errors from remote modules will be ignored.]::NO_CHECK_TYPE:' \
+    '--import-map[Load import map file from local file or remote URL. Docs\: https\://docs.deno.com/runtime/manual/basics/import_maps Specification\: https\://wicg.github.io/import-maps/ Examples\: https\://github.com/WICG/import-maps#the-import-map]:FILE:' \
+    {-q,--quiet}'[Suppress diagnostic output]' \
+    '--no-remote[Do not resolve remote modules]' \
+    '--no-npm[Do not resolve npm modules]' \
+    '--node-modules-dir[Enables or disables the use of a local node_modules folder for npm packages]::node-modules-dir:' \
+    '--vendor[UNSTABLE\: Enables or disables the use of a local vendor folder for remote modules and node_modules folder for npm packages]::vendor:' \
+    {-c,--config}'[The configuration file can be used to configure different aspects of deno including TypeScript, linting, and code formatting. Typically the configuration file will be called `deno.json` or `deno.jsonc` and automatically detected; in that case this flag is not necessary. See https\://deno.land/manual@v1.42.1/getting_started/configuration_file]:FILE:' \
+    '--no-config[Disable automatic loading of the configuration file.]' \
+    {-r,--reload}'[Reload source code cache (recompile TypeScript) --reload Reload everything]::CACHE_BLOCKLIST:' \
+    '--reload[Reload only standard modules]:https\://deno.land/std:' \
+    '--lock[Check the specified lock file.]::FILE:' \
+    '--lock-write[Force overwriting the lock file.]' \
+    '--no-lock[Disable auto discovery of the lock file.]' \
+    '--cert[Load certificate authority from PEM encoded file]:FILE:' \
+    '--allow-read[Allow file system read access. Optionally specify allowed paths. Docs\: https\://deno.land/manual@v1.42.1/basics/permissions Examples\:]::PATH:' \
+    '--deny-read[Deny file system read access. Optionally specify denied paths. Docs\: https\://deno.land/manual@v1.42.1/basics/permissions Examples\:]::PATH:' \
+    '--allow-write[Allow file system write access. Optionally specify allowed paths. Docs\: https\://deno.land/manual@v1.42.1/basics/permissions Examples\:]::PATH:' \
+    '--deny-write[Deny file system write access. Optionally specify denied paths. Docs\: https\://deno.land/manual@v1.42.1/basics/permissions Examples\:]::PATH:' \
+    '--allow-net[Allow network access. Optionally specify allowed IP addresses and host names, with ports as necessary. Docs\: https\://deno.land/manual@v1.42.1/basics/permissions Examples\:]::IP_OR_HOSTNAME:' \
+    '--deny-net[Deny network access. Optionally specify denied IP addresses and host names, with ports as necessary. Docs\: https\://deno.land/manual@v1.42.1/basics/permissions Examples\:]::IP_OR_HOSTNAME:' \
+    '--unsafely-ignore-certificate-errors[DANGER\: Disables verification of TLS certificates]::HOSTNAMES:' \
+    '--allow-env[Allow access to system environment information. Optionally specify accessible environment variables. Docs\: https\://deno.land/manual@v1.42.1/basics/permissions Examples\:]::VARIABLE_NAME:' \
+    '--deny-env[Deny access to system environment information. Optionally specify accessible environment variables. Docs\: https\://deno.land/manual@v1.42.1/basics/permissions Examples\:]::VARIABLE_NAME:' \
+    '--allow-sys[Allow access to OS information. Optionally allow specific APIs by function name. Docs\: https\://deno.land/manual@v1.42.1/basics/permissions Examples\:]::API_NAME:' \
+    '--deny-sys[Deny access to OS information. Optionally deny specific APIs by function name. Docs\: https\://deno.land/manual@v1.42.1/basics/permissions Examples\:]::API_NAME:' \
+    '--allow-run[Allow running subprocesses. Optionally specify allowed runnable program names. Docs\: https\://deno.land/manual@v1.42.1/basics/permissions Examples\:]::PROGRAM_NAME:' \
+    '--deny-run[Deny running subprocesses. Optionally specify denied runnable program names. Docs\: https\://deno.land/manual@v1.42.1/basics/permissions Examples\:]::PROGRAM_NAME:' \
+    '--allow-ffi[(Unstable) Allow loading dynamic libraries. Optionally specify allowed directories or files. Docs\: https\://deno.land/manual@v1.42.1/basics/permissions Examples\:]::PATH:' \
+    '--deny-ffi[(Unstable) Deny loading dynamic libraries. Optionally specify denied directories or files. Docs\: https\://deno.land/manual@v1.42.1/basics/permissions Examples\:]::PATH:' \
+    '--allow-hrtime[Allow high-resolution time measurement. Note\: this can enable timing attacks and fingerprinting. Docs\: https\://deno.land/manual@v1.42.1/basics/permissions]' \
+    '--deny-hrtime[Deny high-resolution time measurement. Note\: this can prevent timing attacks and fingerprinting. Docs\: https\://deno.land/manual@v1.42.1/basics/permissions]' \
+    {-A,--allow-all}'[Allow all permissions. Learn more about permissions in Deno\: https\://deno.land/manual@v1.42.1/basics/permissions]' \
+    '--no-prompt[Always throw if required permission wasn'\''t passed]' \
+    '--cached-only[Require that remote dependencies are already cached]' \
+    '--location[Value of '\''globalThis.location'\'' used by some web APIs]:HREF:' \
+    '--v8-flags[To see a list of all available flags use --v8-flags=--help. Any flags set with this flag are appended after the DENO_V8_FLAGS environmental variable]::v8-flags:' \
+    '--seed[Set the random number generator seed]:NUMBER:' \
+    '--check[Set type-checking behavior. This subcommand type-checks local modules by default, so adding --check is redundant. If the value of '\''--check=all'\'' is supplied, diagnostic errors from remote modules will be included.]::CHECK_TYPE:' \
+    '*--include[Includes an additional module in the compiled executable'\''s module graph. Use this flag if a dynamically imported module or a web worker main module fails to load in the executable. This flag can be passed multiple times, to include multiple additional modules.]:include:' \
+    {-o,--output}'[Output file (defaults to $PWD/<inferred-name>)]:output:' \
+    '--target[Target OS architecture]:target:' \
+    '--no-terminal[Hide terminal on Windows]' \
+    '--ext[Set content type of the supplied file]:ext:' \
+    '--env[UNSTABLE\: Load environment variables from local file. Only the first environment variable with a given key is used. Existing process environment variables are not overwritten.]::FILE:' \
+    {-h,--help}'[Print help (see a summary with '\''-h'\'')]' \
+    '--unstable[Enable unstable features and APIs]' \
+    '--unstable-bare-node-builtins[Enable unstable bare node builtins feature]' \
+    '--unstable-byonm[Enable unstable '\''bring your own node_modules'\'' feature]' \
+    '--unstable-sloppy-imports[Enable unstable resolving of specifiers by extension probing, .js to .ts, and directory probing.]' \
+    '--unstable-broadcast-channel[Enable unstable `BroadcastChannel` API]' \
+    '--unstable-cron[Enable unstable Deno.cron API]' \
+    '--unstable-ffi[Enable unstable FFI APIs]' \
+    '--unstable-fs[Enable unstable file system APIs]' \
+    '--unstable-http[Enable unstable HTTP APIs]' \
+    '--unstable-kv[Enable unstable Key-Value store APIs]' \
+    '--unstable-net[Enable unstable net APIs]' \
+    '--unstable-temporal[Enable unstable Temporal API]' \
+    '--unstable-unsafe-proto[Enable unsafe __proto__ support. This is a security risk.]' \
+    '--unstable-webgpu[Enable unstable `WebGPU` API]' \
+    '--unstable-worker-options[Enable unstable Web Worker APIs]' \
+    '::SCRIPT_ARG:' && ret=0
+
+  return ret
+}
+
+_deno_completions() {
+  local curcontext="$curcontext" state line
+  typeset -A opt_args
+  local ret=1
+
+  _arguments -s -S \
+    {-q,--quiet}'[Suppress diagnostic output]' \
+    {-h,--help}'[Print help (see a summary with '\''-h'\'')]' \
+    '--unstable[Enable unstable features and APIs]' \
+    '--unstable-bare-node-builtins[Enable unstable bare node builtins feature]' \
+    '--unstable-byonm[Enable unstable '\''bring your own node_modules'\'' feature]' \
+    '--unstable-sloppy-imports[Enable unstable resolving of specifiers by extension probing, .js to .ts, and directory probing.]' \
+    '--unstable-broadcast-channel[Enable unstable `BroadcastChannel` API]' \
+    '--unstable-cron[Enable unstable Deno.cron API]' \
+    '--unstable-ffi[Enable unstable FFI APIs]' \
+    '--unstable-fs[Enable unstable file system APIs]' \
+    '--unstable-http[Enable unstable HTTP APIs]' \
+    '--unstable-kv[Enable unstable Key-Value store APIs]' \
+    '--unstable-net[Enable unstable net APIs]' \
+    '--unstable-temporal[Enable unstable Temporal API]' \
+    '--unstable-unsafe-proto[Enable unsafe __proto__ support. This is a security risk.]' \
+    '--unstable-webgpu[Enable unstable `WebGPU` API]' \
+    '--unstable-worker-options[Enable unstable Web Worker APIs]' \
+    ':shell:' && ret=0
+
+  return ret
+}
+
+_deno_coverage() {
+  local curcontext="$curcontext" state line
+  typeset -A opt_args
+  local ret=1
+
+  _arguments -s -S \
+    '--ignore[Ignore coverage files]:ignore:' \
+    '--include[Include source files in the report]:regex:' \
+    {-q,--quiet}'[Suppress diagnostic output]' \
+    '--exclude[Exclude source files from the report]:regex:' \
+    '--lcov[Output coverage report in lcov format]' \
+    '--output[Exports the coverage report in lcov format to the given file. Filename should be passed along with '\''='\'' For example '\''--output=foo.lcov'\'' If no --output arg is specified then the report is written to stdout.]:output:' \
+    '--html[Output coverage report in HTML format in the given directory]' \
+    '--detailed[Output coverage report in detailed format in the terminal.]' \
+    {-h,--help}'[Print help (see a summary with '\''-h'\'')]' \
+    '--unstable[Enable unstable features and APIs]' \
+    '--unstable-bare-node-builtins[Enable unstable bare node builtins feature]' \
+    '--unstable-byonm[Enable unstable '\''bring your own node_modules'\'' feature]' \
+    '--unstable-sloppy-imports[Enable unstable resolving of specifiers by extension probing, .js to .ts, and directory probing.]' \
+    '--unstable-broadcast-channel[Enable unstable `BroadcastChannel` API]' \
+    '--unstable-cron[Enable unstable Deno.cron API]' \
+    '--unstable-ffi[Enable unstable FFI APIs]' \
+    '--unstable-fs[Enable unstable file system APIs]' \
+    '--unstable-http[Enable unstable HTTP APIs]' \
+    '--unstable-kv[Enable unstable Key-Value store APIs]' \
+    '--unstable-net[Enable unstable net APIs]' \
+    '--unstable-temporal[Enable unstable Temporal API]' \
+    '--unstable-unsafe-proto[Enable unsafe __proto__ support. This is a security risk.]' \
+    '--unstable-webgpu[Enable unstable `WebGPU` API]' \
+    '--unstable-worker-options[Enable unstable Web Worker APIs]' \
+    '::files:' && ret=0
+
+  return ret
+}
+
+_deno_doc() {
+  local curcontext="$curcontext" state line
+  typeset -A opt_args
+  local ret=1
+
+  _arguments -s -S \
+    '--import-map[Load import map file from local file or remote URL. Docs\: https\://docs.deno.com/runtime/manual/basics/import_maps Specification\: https\://wicg.github.io/import-maps/ Examples\: https\://github.com/WICG/import-maps#the-import-map]:FILE:' \
+    {-q,--quiet}'[Suppress diagnostic output]' \
+    {-r,--reload}'[Reload source code cache (recompile TypeScript) --reload Reload everything]::CACHE_BLOCKLIST:' \
+    '--reload[Reload only standard modules]:https\://deno.land/std:' \
+    '--lock[Check the specified lock file.]::FILE:' \
+    '--no-lock[Disable auto discovery of the lock file.]' \
+    '--no-npm[Do not resolve npm modules]' \
+    '--no-remote[Do not resolve remote modules]' \
+    '--json[Output documentation in JSON format]' \
+    '--html[Output documentation in HTML format]' \
+    '--name[The name that will be displayed in the docs]:name:' \
+    '--output[Directory for HTML documentation output]:output:' \
+    '--private[Output private documentation]' \
+    '--filter[Dot separated path to symbol]:filter:' \
+    '--lint[Output documentation diagnostics.]' \
+    {-h,--help}'[Print help (see a summary with '\''-h'\'')]' \
+    '--unstable[Enable unstable features and APIs]' \
+    '--unstable-bare-node-builtins[Enable unstable bare node builtins feature]' \
+    '--unstable-byonm[Enable unstable '\''bring your own node_modules'\'' feature]' \
+    '--unstable-sloppy-imports[Enable unstable resolving of specifiers by extension probing, .js to .ts, and directory probing.]' \
+    '--unstable-broadcast-channel[Enable unstable `BroadcastChannel` API]' \
+    '--unstable-cron[Enable unstable Deno.cron API]' \
+    '--unstable-ffi[Enable unstable FFI APIs]' \
+    '--unstable-fs[Enable unstable file system APIs]' \
+    '--unstable-http[Enable unstable HTTP APIs]' \
+    '--unstable-kv[Enable unstable Key-Value store APIs]' \
+    '--unstable-net[Enable unstable net APIs]' \
+    '--unstable-temporal[Enable unstable Temporal API]' \
+    '--unstable-unsafe-proto[Enable unsafe __proto__ support. This is a security risk.]' \
+    '--unstable-webgpu[Enable unstable `WebGPU` API]' \
+    '--unstable-worker-options[Enable unstable Web Worker APIs]' \
+    '::source_file:' && ret=0
+
+  return ret
+}
+
+_deno_eval() {
+  local curcontext="$curcontext" state line
+  typeset -A opt_args
+  local ret=1
+
+  _arguments -s -S \
+    '--no-check[Skip type-checking. If the value of '\''--no-check=remote'\'' is supplied, diagnostic errors from remote modules will be ignored.]::NO_CHECK_TYPE:' \
+    '--import-map[Load import map file from local file or remote URL. Docs\: https\://docs.deno.com/runtime/manual/basics/import_maps Specification\: https\://wicg.github.io/import-maps/ Examples\: https\://github.com/WICG/import-maps#the-import-map]:FILE:' \
+    {-q,--quiet}'[Suppress diagnostic output]' \
+    '--no-remote[Do not resolve remote modules]' \
+    '--no-npm[Do not resolve npm modules]' \
+    '--node-modules-dir[Enables or disables the use of a local node_modules folder for npm packages]::node-modules-dir:' \
+    '--vendor[UNSTABLE\: Enables or disables the use of a local vendor folder for remote modules and node_modules folder for npm packages]::vendor:' \
+    {-c,--config}'[The configuration file can be used to configure different aspects of deno including TypeScript, linting, and code formatting. Typically the configuration file will be called `deno.json` or `deno.jsonc` and automatically detected; in that case this flag is not necessary. See https\://deno.land/manual@v1.42.1/getting_started/configuration_file]:FILE:' \
+    '--no-config[Disable automatic loading of the configuration file.]' \
+    {-r,--reload}'[Reload source code cache (recompile TypeScript) --reload Reload everything]::CACHE_BLOCKLIST:' \
+    '--reload[Reload only standard modules]:https\://deno.land/std:' \
+    '--lock[Check the specified lock file.]::FILE:' \
+    '--lock-write[Force overwriting the lock file.]' \
+    '--no-lock[Disable auto discovery of the lock file.]' \
+    '--cert[Load certificate authority from PEM encoded file]:FILE:' \
+    '--inspect[Activate inspector on host\:port (default\: 127.0.0.1\:9229)]::HOST_AND_PORT:' \
+    '--inspect-brk[Activate inspector on host\:port, wait for debugger to connect and break at the start of user script]::HOST_AND_PORT:' \
+    '--inspect-wait[Activate inspector on host\:port and wait for debugger to connect before running user code]::HOST_AND_PORT:' \
+    '--cached-only[Require that remote dependencies are already cached]' \
+    '--location[Value of '\''globalThis.location'\'' used by some web APIs]:HREF:' \
+    '--v8-flags[To see a list of all available flags use --v8-flags=--help. Any flags set with this flag are appended after the DENO_V8_FLAGS environmental variable]::v8-flags:' \
+    '--seed[Set the random number generator seed]:NUMBER:' \
+    '--check[Enable type-checking. This subcommand does not type-check by default. If the value of '\''--check=all'\'' is supplied, diagnostic errors from remote modules will be included.]::CHECK_TYPE:' \
+    '--ext[Set content type of the supplied file]:ext:' \
+    {-p,--print}'[print result to stdout]' \
+    '--env[UNSTABLE\: Load environment variables from local file. Only the first environment variable with a given key is used. Existing process environment variables are not overwritten.]::FILE:' \
+    {-h,--help}'[Print help (see a summary with '\''-h'\'')]' \
+    '--unstable[Enable unstable features and APIs]' \
+    '--unstable-bare-node-builtins[Enable unstable bare node builtins feature]' \
+    '--unstable-byonm[Enable unstable '\''bring your own node_modules'\'' feature]' \
+    '--unstable-sloppy-imports[Enable unstable resolving of specifiers by extension probing, .js to .ts, and directory probing.]' \
+    '--unstable-broadcast-channel[Enable unstable `BroadcastChannel` API]' \
+    '--unstable-cron[Enable unstable Deno.cron API]' \
+    '--unstable-ffi[Enable unstable FFI APIs]' \
+    '--unstable-fs[Enable unstable file system APIs]' \
+    '--unstable-http[Enable unstable HTTP APIs]' \
+    '--unstable-kv[Enable unstable Key-Value store APIs]' \
+    '--unstable-net[Enable unstable net APIs]' \
+    '--unstable-temporal[Enable unstable Temporal API]' \
+    '--unstable-unsafe-proto[Enable unsafe __proto__ support. This is a security risk.]' \
+    '--unstable-webgpu[Enable unstable `WebGPU` API]' \
+    '--unstable-worker-options[Enable unstable Web Worker APIs]' \
+    ':CODE_ARG:' && ret=0
+
+  return ret
+}
+
+_deno_fmt() {
+  local curcontext="$curcontext" state line
+  typeset -A opt_args
+  local ret=1
+
+  _arguments -s -S \
+    {-c,--config}'[The configuration file can be used to configure different aspects of deno including TypeScript, linting, and code formatting. Typically the configuration file will be called `deno.json` or `deno.jsonc` and automatically detected; in that case this flag is not necessary. See https\://deno.land/manual@v1.42.1/getting_started/configuration_file]:FILE:' \
+    '--no-config[Disable automatic loading of the configuration file.]' \
+    {-q,--quiet}'[Suppress diagnostic output]' \
+    '--check[Check if the source files are formatted]' \
+    '--ext[Set content type of the supplied file]:ext:' \
+    '--ignore[Ignore formatting particular source files]:ignore:' \
+    '--watch[Watch for file changes and restart process automatically. Only local files from entry point module graph are watched.]' \
+    '--watch-exclude[Exclude provided files/patterns from watch mode]::FILES:' \
+    '--no-clear-screen[Do not clear terminal screen when under watch mode]' \
+    '--use-tabs[Use tabs instead of spaces for indentation. Defaults to false.]::use-tabs:' \
+    '--line-width[Define maximum line width. Defaults to 80.]:line-width:' \
+    '--indent-width[Define indentation width. Defaults to 2.]:indent-width:' \
+    '--single-quote[Use single quotes. Defaults to false.]::single-quote:' \
+    '--prose-wrap[Define how prose should be wrapped. Defaults to always.]:prose-wrap:' \
+    '--no-semicolons[Don'\''t use semicolons except where necessary. Defaults to false.]::no-semicolons:' \
+    {-h,--help}'[Print help (see a summary with '\''-h'\'')]' \
+    '--unstable[Enable unstable features and APIs]' \
+    '--unstable-bare-node-builtins[Enable unstable bare node builtins feature]' \
+    '--unstable-byonm[Enable unstable '\''bring your own node_modules'\'' feature]' \
+    '--unstable-sloppy-imports[Enable unstable resolving of specifiers by extension probing, .js to .ts, and directory probing.]' \
+    '--unstable-broadcast-channel[Enable unstable `BroadcastChannel` API]' \
+    '--unstable-cron[Enable unstable Deno.cron API]' \
+    '--unstable-ffi[Enable unstable FFI APIs]' \
+    '--unstable-fs[Enable unstable file system APIs]' \
+    '--unstable-http[Enable unstable HTTP APIs]' \
+    '--unstable-kv[Enable unstable Key-Value store APIs]' \
+    '--unstable-net[Enable unstable net APIs]' \
+    '--unstable-temporal[Enable unstable Temporal API]' \
+    '--unstable-unsafe-proto[Enable unsafe __proto__ support. This is a security risk.]' \
+    '--unstable-webgpu[Enable unstable `WebGPU` API]' \
+    '--unstable-worker-options[Enable unstable Web Worker APIs]' \
+    '::files:' && ret=0
+
+  return ret
+}
+
+_deno_init() {
+  local curcontext="$curcontext" state line
+  typeset -A opt_args
+  local ret=1
+
+  _arguments -s -S \
+    {-q,--quiet}'[Suppress diagnostic output]' \
+    {-h,--help}'[Print help]' \
+    '--unstable[Enable unstable features and APIs]' \
+    '--unstable-bare-node-builtins[Enable unstable bare node builtins feature \[env\: DENO_UNSTABLE_BARE_NODE_BUILTINS=\]]' \
+    '--unstable-byonm[Enable unstable '\''bring your own node_modules'\'' feature \[env\: DENO_UNSTABLE_BYONM=\]]' \
+    '--unstable-sloppy-imports[Enable unstable resolving of specifiers by extension probing, .js to .ts, and directory probing. \[env\: DENO_UNSTABLE_SLOPPY_IMPORTS=\]]' \
+    '--unstable-broadcast-channel[Enable unstable `BroadcastChannel` API]' \
+    '--unstable-cron[Enable unstable Deno.cron API]' \
+    '--unstable-ffi[Enable unstable FFI APIs]' \
+    '--unstable-fs[Enable unstable file system APIs]' \
+    '--unstable-http[Enable unstable HTTP APIs]' \
+    '--unstable-kv[Enable unstable Key-Value store APIs]' \
+    '--unstable-net[Enable unstable net APIs]' \
+    '--unstable-temporal[Enable unstable Temporal API]' \
+    '--unstable-unsafe-proto[Enable unsafe __proto__ support. This is a security risk.]' \
+    '--unstable-webgpu[Enable unstable `WebGPU` API]' \
+    '--unstable-worker-options[Enable unstable Web Worker APIs]' \
+    '::dir:' && ret=0
+
+  return ret
+}
+
+_deno_info() {
+  local curcontext="$curcontext" state line
+  typeset -A opt_args
+  local ret=1
+
+  _arguments -s -S \
+    {-r,--reload}'[Reload source code cache (recompile TypeScript) --reload Reload everything]::CACHE_BLOCKLIST:' \
+    '--reload[Reload only standard modules]:https\://deno.land/std:' \
+    '--cert[Load certificate authority from PEM encoded file]:FILE:' \
+    {-q,--quiet}'[Suppress diagnostic output]' \
+    '--location[Show files used for origin bound APIs like the Web Storage API when running a script with '\''--location=<HREF>'\'']:HREF:' \
+    '--no-config[Disable automatic loading of the configuration file.]' \
+    '--no-remote[Do not resolve remote modules]' \
+    '--no-npm[Do not resolve npm modules]' \
+    '--lock[Check the specified lock file.]::FILE:' \
+    '--lock-write[Force overwriting the lock file.]' \
+    '--no-lock[Disable auto discovery of the lock file.]' \
+    {-c,--config}'[The configuration file can be used to configure different aspects of deno including TypeScript, linting, and code formatting. Typically the configuration file will be called `deno.json` or `deno.jsonc` and automatically detected; in that case this flag is not necessary. See https\://deno.land/manual@v1.42.1/getting_started/configuration_file]:FILE:' \
+    '--import-map[Load import map file from local file or remote URL. Docs\: https\://docs.deno.com/runtime/manual/basics/import_maps Specification\: https\://wicg.github.io/import-maps/ Examples\: https\://github.com/WICG/import-maps#the-import-map]:FILE:' \
+    '--node-modules-dir[Enables or disables the use of a local node_modules folder for npm packages]::node-modules-dir:' \
+    '--vendor[UNSTABLE\: Enables or disables the use of a local vendor folder for remote modules and node_modules folder for npm packages]::vendor:' \
+    '--json[UNSTABLE\: Outputs the information in JSON format]' \
+    {-h,--help}'[Print help (see a summary with '\''-h'\'')]' \
+    '--unstable[Enable unstable features and APIs]' \
+    '--unstable-bare-node-builtins[Enable unstable bare node builtins feature]' \
+    '--unstable-byonm[Enable unstable '\''bring your own node_modules'\'' feature]' \
+    '--unstable-sloppy-imports[Enable unstable resolving of specifiers by extension probing, .js to .ts, and directory probing.]' \
+    '--unstable-broadcast-channel[Enable unstable `BroadcastChannel` API]' \
+    '--unstable-cron[Enable unstable Deno.cron API]' \
+    '--unstable-ffi[Enable unstable FFI APIs]' \
+    '--unstable-fs[Enable unstable file system APIs]' \
+    '--unstable-http[Enable unstable HTTP APIs]' \
+    '--unstable-kv[Enable unstable Key-Value store APIs]' \
+    '--unstable-net[Enable unstable net APIs]' \
+    '--unstable-temporal[Enable unstable Temporal API]' \
+    '--unstable-unsafe-proto[Enable unsafe __proto__ support. This is a security risk.]' \
+    '--unstable-webgpu[Enable unstable `WebGPU` API]' \
+    '--unstable-worker-options[Enable unstable Web Worker APIs]' \
+    '::file:' && ret=0
+
+  return ret
+}
+
+_deno_install() {
+  local curcontext="$curcontext" state line
+  typeset -A opt_args
+  local ret=1
+
+  _arguments -s -S \
+    {-g,--global}'[Install a package or script as a globally available executable]' \
+    '--env[UNSTABLE\: Load environment variables from local file. Only the first environment variable with a given key is used. Existing process environment variables are not overwritten.]::FILE:' \
+    {-q,--quiet}'[Suppress diagnostic output]' \
+    '--no-check[Skip type-checking. If the value of '\''--no-check=remote'\'' is supplied, diagnostic errors from remote modules will be ignored.]::NO_CHECK_TYPE:' \
+    '--import-map[Load import map file from local file or remote URL. Docs\: https\://docs.deno.com/runtime/manual/basics/import_maps Specification\: https\://wicg.github.io/import-maps/ Examples\: https\://github.com/WICG/import-maps#the-import-map]:FILE:' \
+    '--no-remote[Do not resolve remote modules]' \
+    '--no-npm[Do not resolve npm modules]' \
+    '--node-modules-dir[Enables or disables the use of a local node_modules folder for npm packages]::node-modules-dir:' \
+    '--vendor[UNSTABLE\: Enables or disables the use of a local vendor folder for remote modules and node_modules folder for npm packages]::vendor:' \
+    {-c,--config}'[The configuration file can be used to configure different aspects of deno including TypeScript, linting, and code formatting. Typically the configuration file will be called `deno.json` or `deno.jsonc` and automatically detected; in that case this flag is not necessary. See https\://deno.land/manual@v1.42.1/getting_started/configuration_file]:FILE:' \
+    '--no-config[Disable automatic loading of the configuration file.]' \
+    {-r,--reload}'[Reload source code cache (recompile TypeScript) --reload Reload everything]::CACHE_BLOCKLIST:' \
+    '--reload[Reload only standard modules]:https\://deno.land/std:' \
+    '--lock[Check the specified lock file.]::FILE:' \
+    '--lock-write[Force overwriting the lock file.]' \
+    '--no-lock[Disable auto discovery of the lock file.]' \
+    '--cert[Load certificate authority from PEM encoded file]:FILE:' \
+    '--allow-read[Allow file system read access. Optionally specify allowed paths. Docs\: https\://deno.land/manual@v1.42.1/basics/permissions Examples\:]::PATH:' \
+    '--deny-read[Deny file system read access. Optionally specify denied paths. Docs\: https\://deno.land/manual@v1.42.1/basics/permissions Examples\:]::PATH:' \
+    '--allow-write[Allow file system write access. Optionally specify allowed paths. Docs\: https\://deno.land/manual@v1.42.1/basics/permissions Examples\:]::PATH:' \
+    '--deny-write[Deny file system write access. Optionally specify denied paths. Docs\: https\://deno.land/manual@v1.42.1/basics/permissions Examples\:]::PATH:' \
+    '--allow-net[Allow network access. Optionally specify allowed IP addresses and host names, with ports as necessary. Docs\: https\://deno.land/manual@v1.42.1/basics/permissions Examples\:]::IP_OR_HOSTNAME:' \
+    '--deny-net[Deny network access. Optionally specify denied IP addresses and host names, with ports as necessary. Docs\: https\://deno.land/manual@v1.42.1/basics/permissions Examples\:]::IP_OR_HOSTNAME:' \
+    '--unsafely-ignore-certificate-errors[DANGER\: Disables verification of TLS certificates]::HOSTNAMES:' \
+    '--allow-env[Allow access to system environment information. Optionally specify accessible environment variables. Docs\: https\://deno.land/manual@v1.42.1/basics/permissions Examples\:]::VARIABLE_NAME:' \
+    '--deny-env[Deny access to system environment information. Optionally specify accessible environment variables. Docs\: https\://deno.land/manual@v1.42.1/basics/permissions Examples\:]::VARIABLE_NAME:' \
+    '--allow-sys[Allow access to OS information. Optionally allow specific APIs by function name. Docs\: https\://deno.land/manual@v1.42.1/basics/permissions Examples\:]::API_NAME:' \
+    '--deny-sys[Deny access to OS information. Optionally deny specific APIs by function name. Docs\: https\://deno.land/manual@v1.42.1/basics/permissions Examples\:]::API_NAME:' \
+    '--allow-run[Allow running subprocesses. Optionally specify allowed runnable program names. Docs\: https\://deno.land/manual@v1.42.1/basics/permissions Examples\:]::PROGRAM_NAME:' \
+    '--deny-run[Deny running subprocesses. Optionally specify denied runnable program names. Docs\: https\://deno.land/manual@v1.42.1/basics/permissions Examples\:]::PROGRAM_NAME:' \
+    '--allow-ffi[(Unstable) Allow loading dynamic libraries. Optionally specify allowed directories or files. Docs\: https\://deno.land/manual@v1.42.1/basics/permissions Examples\:]::PATH:' \
+    '--deny-ffi[(Unstable) Deny loading dynamic libraries. Optionally specify denied directories or files. Docs\: https\://deno.land/manual@v1.42.1/basics/permissions Examples\:]::PATH:' \
+    '--allow-hrtime[Allow high-resolution time measurement. Note\: this can enable timing attacks and fingerprinting. Docs\: https\://deno.land/manual@v1.42.1/basics/permissions]' \
+    '--deny-hrtime[Deny high-resolution time measurement. Note\: this can prevent timing attacks and fingerprinting. Docs\: https\://deno.land/manual@v1.42.1/basics/permissions]' \
+    {-A,--allow-all}'[Allow all permissions. Learn more about permissions in Deno\: https\://deno.land/manual@v1.42.1/basics/permissions]' \
+    '--no-prompt[Always throw if required permission wasn'\''t passed]' \
+    '--inspect[Activate inspector on host\:port (default\: 127.0.0.1\:9229)]::HOST_AND_PORT:' \
+    '--inspect-brk[Activate inspector on host\:port, wait for debugger to connect and break at the start of user script]::HOST_AND_PORT:' \
+    '--inspect-wait[Activate inspector on host\:port and wait for debugger to connect before running user code]::HOST_AND_PORT:' \
+    '--cached-only[Require that remote dependencies are already cached]' \
+    '--location[Value of '\''globalThis.location'\'' used by some web APIs]:HREF:' \
+    '--v8-flags[To see a list of all available flags use --v8-flags=--help. Any flags set with this flag are appended after the DENO_V8_FLAGS environmental variable]::v8-flags:' \
+    '--seed[Set the random number generator seed]:NUMBER:' \
+    '--check[Set type-checking behavior. This subcommand type-checks local modules by default, so adding --check is redundant. If the value of '\''--check=all'\'' is supplied, diagnostic errors from remote modules will be included.]::CHECK_TYPE:' \
+    {-n,--name}'[Executable file name]:name:' \
+    '--root[Installation root]:root:' \
+    {-f,--force}'[Forcefully overwrite existing installation]' \
+    {-h,--help}'[Print help (see a summary with '\''-h'\'')]' \
+    '--unstable[Enable unstable features and APIs]' \
+    '--unstable-bare-node-builtins[Enable unstable bare node builtins feature]' \
+    '--unstable-byonm[Enable unstable '\''bring your own node_modules'\'' feature]' \
+    '--unstable-sloppy-imports[Enable unstable resolving of specifiers by extension probing, .js to .ts, and directory probing.]' \
+    '--unstable-broadcast-channel[Enable unstable `BroadcastChannel` API]' \
+    '--unstable-cron[Enable unstable Deno.cron API]' \
+    '--unstable-ffi[Enable unstable FFI APIs]' \
+    '--unstable-fs[Enable unstable file system APIs]' \
+    '--unstable-http[Enable unstable HTTP APIs]' \
+    '--unstable-kv[Enable unstable Key-Value store APIs]' \
+    '--unstable-net[Enable unstable net APIs]' \
+    '--unstable-temporal[Enable unstable Temporal API]' \
+    '--unstable-unsafe-proto[Enable unsafe __proto__ support. This is a security risk.]' \
+    '--unstable-webgpu[Enable unstable `WebGPU` API]' \
+    '--unstable-worker-options[Enable unstable Web Worker APIs]' \
+    ':cmd:' && ret=0
+
+  return ret
+}
+
+_deno_jupyter() {
+  local curcontext="$curcontext" state line
+  typeset -A opt_args
+  local ret=1
+
+  _arguments -s -S \
+    '--install[Installs kernelspec, requires '\''jupyter'\'' command to be available.]' \
+    '--kernel[Start the kernel]' \
+    {-q,--quiet}'[Suppress diagnostic output]' \
+    '--conn[Path to JSON file describing connection parameters, provided by Jupyter]:conn:' \
+    {-h,--help}'[Print help]' \
+    '--unstable[Enable unstable features and APIs]' \
+    '--unstable-bare-node-builtins[Enable unstable bare node builtins feature \[env\: DENO_UNSTABLE_BARE_NODE_BUILTINS=\]]' \
+    '--unstable-byonm[Enable unstable '\''bring your own node_modules'\'' feature \[env\: DENO_UNSTABLE_BYONM=\]]' \
+    '--unstable-sloppy-imports[Enable unstable resolving of specifiers by extension probing, .js to .ts, and directory probing. \[env\: DENO_UNSTABLE_SLOPPY_IMPORTS=\]]' \
+    '--unstable-broadcast-channel[Enable unstable `BroadcastChannel` API]' \
+    '--unstable-cron[Enable unstable Deno.cron API]' \
+    '--unstable-ffi[Enable unstable FFI APIs]' \
+    '--unstable-fs[Enable unstable file system APIs]' \
+    '--unstable-http[Enable unstable HTTP APIs]' \
+    '--unstable-kv[Enable unstable Key-Value store APIs]' \
+    '--unstable-net[Enable unstable net APIs]' \
+    '--unstable-temporal[Enable unstable Temporal API]' \
+    '--unstable-unsafe-proto[Enable unsafe __proto__ support. This is a security risk.]' \
+    '--unstable-webgpu[Enable unstable `WebGPU` API]' \
+    '--unstable-worker-options[Enable unstable Web Worker APIs]' && ret=0
+
+  return ret
+}
+
+_deno_uninstall() {
+  local curcontext="$curcontext" state line
+  typeset -A opt_args
+  local ret=1
+
+  _arguments -s -S \
+    '--root[Installation root]:root:' \
+    {-g,--global}'[Remove globally installed package or module]' \
+    {-q,--quiet}'[Suppress diagnostic output]' \
+    {-h,--help}'[Print help (see a summary with '\''-h'\'')]' \
+    '--unstable[Enable unstable features and APIs]' \
+    '--unstable-bare-node-builtins[Enable unstable bare node builtins feature]' \
+    '--unstable-byonm[Enable unstable '\''bring your own node_modules'\'' feature]' \
+    '--unstable-sloppy-imports[Enable unstable resolving of specifiers by extension probing, .js to .ts, and directory probing.]' \
+    '--unstable-broadcast-channel[Enable unstable `BroadcastChannel` API]' \
+    '--unstable-cron[Enable unstable Deno.cron API]' \
+    '--unstable-ffi[Enable unstable FFI APIs]' \
+    '--unstable-fs[Enable unstable file system APIs]' \
+    '--unstable-http[Enable unstable HTTP APIs]' \
+    '--unstable-kv[Enable unstable Key-Value store APIs]' \
+    '--unstable-net[Enable unstable net APIs]' \
+    '--unstable-temporal[Enable unstable Temporal API]' \
+    '--unstable-unsafe-proto[Enable unsafe __proto__ support. This is a security risk.]' \
+    '--unstable-webgpu[Enable unstable `WebGPU` API]' \
+    '--unstable-worker-options[Enable unstable Web Worker APIs]' \
+    ':name:' && ret=0
+
+  return ret
+}
+
+_deno_lsp() {
+  local curcontext="$curcontext" state line
+  typeset -A opt_args
+  local ret=1
+
+  _arguments -s -S \
+    {-q,--quiet}'[Suppress diagnostic output]' \
+    {-h,--help}'[Print help (see a summary with '\''-h'\'')]' \
+    '--unstable[Enable unstable features and APIs]' \
+    '--unstable-bare-node-builtins[Enable unstable bare node builtins feature]' \
+    '--unstable-byonm[Enable unstable '\''bring your own node_modules'\'' feature]' \
+    '--unstable-sloppy-imports[Enable unstable resolving of specifiers by extension probing, .js to .ts, and directory probing.]' \
+    '--unstable-broadcast-channel[Enable unstable `BroadcastChannel` API]' \
+    '--unstable-cron[Enable unstable Deno.cron API]' \
+    '--unstable-ffi[Enable unstable FFI APIs]' \
+    '--unstable-fs[Enable unstable file system APIs]' \
+    '--unstable-http[Enable unstable HTTP APIs]' \
+    '--unstable-kv[Enable unstable Key-Value store APIs]' \
+    '--unstable-net[Enable unstable net APIs]' \
+    '--unstable-temporal[Enable unstable Temporal API]' \
+    '--unstable-unsafe-proto[Enable unsafe __proto__ support. This is a security risk.]' \
+    '--unstable-webgpu[Enable unstable `WebGPU` API]' \
+    '--unstable-worker-options[Enable unstable Web Worker APIs]' && ret=0
+
+  return ret
+}
+
+_deno_lint() {
+  local curcontext="$curcontext" state line
+  typeset -A opt_args
+  local ret=1
+
+  _arguments -s -S \
+    '--fix[Fix any linting errors for rules that support it]' \
+    {-q,--quiet}'[Suppress diagnostic output]' \
+    '--rules[List available rules]' \
+    '--rules-tags[Use set of rules with a tag]:rules-tags:' \
+    '--rules-include[Include lint rules]:rules-include:' \
+    '--rules-exclude[Exclude lint rules]:rules-exclude:' \
+    '--no-config[Disable automatic loading of the configuration file.]' \
+    {-c,--config}'[The configuration file can be used to configure different aspects of deno including TypeScript, linting, and code formatting. Typically the configuration file will be called `deno.json` or `deno.jsonc` and automatically detected; in that case this flag is not necessary. See https\://deno.land/manual@v1.42.1/getting_started/configuration_file]:FILE:' \
+    '--ignore[Ignore linting particular source files]:ignore:' \
+    '--json[Output lint result in JSON format]' \
+    '--compact[Output lint result in compact format]' \
+    '--watch[Watch for file changes and restart process automatically. Only local files from entry point module graph are watched.]' \
+    '--watch-exclude[Exclude provided files/patterns from watch mode]::FILES:' \
+    '--no-clear-screen[Do not clear terminal screen when under watch mode]' \
+    {-h,--help}'[Print help (see a summary with '\''-h'\'')]' \
+    '--unstable[Enable unstable features and APIs]' \
+    '--unstable-bare-node-builtins[Enable unstable bare node builtins feature]' \
+    '--unstable-byonm[Enable unstable '\''bring your own node_modules'\'' feature]' \
+    '--unstable-sloppy-imports[Enable unstable resolving of specifiers by extension probing, .js to .ts, and directory probing.]' \
+    '--unstable-broadcast-channel[Enable unstable `BroadcastChannel` API]' \
+    '--unstable-cron[Enable unstable Deno.cron API]' \
+    '--unstable-ffi[Enable unstable FFI APIs]' \
+    '--unstable-fs[Enable unstable file system APIs]' \
+    '--unstable-http[Enable unstable HTTP APIs]' \
+    '--unstable-kv[Enable unstable Key-Value store APIs]' \
+    '--unstable-net[Enable unstable net APIs]' \
+    '--unstable-temporal[Enable unstable Temporal API]' \
+    '--unstable-unsafe-proto[Enable unsafe __proto__ support. This is a security risk.]' \
+    '--unstable-webgpu[Enable unstable `WebGPU` API]' \
+    '--unstable-worker-options[Enable unstable Web Worker APIs]' \
+    '::files:' && ret=0
+
+  return ret
+}
+
+_deno_repl() {
+  local curcontext="$curcontext" state line
+  typeset -A opt_args
+  local ret=1
+
+  _arguments -s -S \
+    '--env[UNSTABLE\: Load environment variables from local file. Only the first environment variable with a given key is used. Existing process environment variables are not overwritten.]::FILE:' \
+    '--no-check[Skip type-checking. If the value of '\''--no-check=remote'\'' is supplied, diagnostic errors from remote modules will be ignored.]::NO_CHECK_TYPE:' \
+    {-q,--quiet}'[Suppress diagnostic output]' \
+    '--import-map[Load import map file from local file or remote URL. Docs\: https\://docs.deno.com/runtime/manual/basics/import_maps Specification\: https\://wicg.github.io/import-maps/ Examples\: https\://github.com/WICG/import-maps#the-import-map]:FILE:' \
+    '--no-remote[Do not resolve remote modules]' \
+    '--no-npm[Do not resolve npm modules]' \
+    '--node-modules-dir[Enables or disables the use of a local node_modules folder for npm packages]::node-modules-dir:' \
+    '--vendor[UNSTABLE\: Enables or disables the use of a local vendor folder for remote modules and node_modules folder for npm packages]::vendor:' \
+    {-c,--config}'[The configuration file can be used to configure different aspects of deno including TypeScript, linting, and code formatting. Typically the configuration file will be called `deno.json` or `deno.jsonc` and automatically detected; in that case this flag is not necessary. See https\://deno.land/manual@v1.42.1/getting_started/configuration_file]:FILE:' \
+    '--no-config[Disable automatic loading of the configuration file.]' \
+    {-r,--reload}'[Reload source code cache (recompile TypeScript) --reload Reload everything]::CACHE_BLOCKLIST:' \
+    '--reload[Reload only standard modules]:https\://deno.land/std:' \
+    '--lock[Check the specified lock file.]::FILE:' \
+    '--lock-write[Force overwriting the lock file.]' \
+    '--no-lock[Disable auto discovery of the lock file.]' \
+    '--cert[Load certificate authority from PEM encoded file]:FILE:' \
+    '--allow-read[Allow file system read access. Optionally specify allowed paths. Docs\: https\://deno.land/manual@v1.42.1/basics/permissions Examples\:]::PATH:' \
+    '--deny-read[Deny file system read access. Optionally specify denied paths. Docs\: https\://deno.land/manual@v1.42.1/basics/permissions Examples\:]::PATH:' \
+    '--allow-write[Allow file system write access. Optionally specify allowed paths. Docs\: https\://deno.land/manual@v1.42.1/basics/permissions Examples\:]::PATH:' \
+    '--deny-write[Deny file system write access. Optionally specify denied paths. Docs\: https\://deno.land/manual@v1.42.1/basics/permissions Examples\:]::PATH:' \
+    '--allow-net[Allow network access. Optionally specify allowed IP addresses and host names, with ports as necessary. Docs\: https\://deno.land/manual@v1.42.1/basics/permissions Examples\:]::IP_OR_HOSTNAME:' \
+    '--deny-net[Deny network access. Optionally specify denied IP addresses and host names, with ports as necessary. Docs\: https\://deno.land/manual@v1.42.1/basics/permissions Examples\:]::IP_OR_HOSTNAME:' \
+    '--unsafely-ignore-certificate-errors[DANGER\: Disables verification of TLS certificates]::HOSTNAMES:' \
+    '--allow-env[Allow access to system environment information. Optionally specify accessible environment variables. Docs\: https\://deno.land/manual@v1.42.1/basics/permissions Examples\:]::VARIABLE_NAME:' \
+    '--deny-env[Deny access to system environment information. Optionally specify accessible environment variables. Docs\: https\://deno.land/manual@v1.42.1/basics/permissions Examples\:]::VARIABLE_NAME:' \
+    '--allow-sys[Allow access to OS information. Optionally allow specific APIs by function name. Docs\: https\://deno.land/manual@v1.42.1/basics/permissions Examples\:]::API_NAME:' \
+    '--deny-sys[Deny access to OS information. Optionally deny specific APIs by function name. Docs\: https\://deno.land/manual@v1.42.1/basics/permissions Examples\:]::API_NAME:' \
+    '--allow-run[Allow running subprocesses. Optionally specify allowed runnable program names. Docs\: https\://deno.land/manual@v1.42.1/basics/permissions Examples\:]::PROGRAM_NAME:' \
+    '--deny-run[Deny running subprocesses. Optionally specify denied runnable program names. Docs\: https\://deno.land/manual@v1.42.1/basics/permissions Examples\:]::PROGRAM_NAME:' \
+    '--allow-ffi[(Unstable) Allow loading dynamic libraries. Optionally specify allowed directories or files. Docs\: https\://deno.land/manual@v1.42.1/basics/permissions Examples\:]::PATH:' \
+    '--deny-ffi[(Unstable) Deny loading dynamic libraries. Optionally specify denied directories or files. Docs\: https\://deno.land/manual@v1.42.1/basics/permissions Examples\:]::PATH:' \
+    '--allow-hrtime[Allow high-resolution time measurement. Note\: this can enable timing attacks and fingerprinting. Docs\: https\://deno.land/manual@v1.42.1/basics/permissions]' \
+    '--deny-hrtime[Deny high-resolution time measurement. Note\: this can prevent timing attacks and fingerprinting. Docs\: https\://deno.land/manual@v1.42.1/basics/permissions]' \
+    {-A,--allow-all}'[Allow all permissions. Learn more about permissions in Deno\: https\://deno.land/manual@v1.42.1/basics/permissions]' \
+    '--no-prompt[Always throw if required permission wasn'\''t passed]' \
+    '--inspect[Activate inspector on host\:port (default\: 127.0.0.1\:9229)]::HOST_AND_PORT:' \
+    '--inspect-brk[Activate inspector on host\:port, wait for debugger to connect and break at the start of user script]::HOST_AND_PORT:' \
+    '--inspect-wait[Activate inspector on host\:port and wait for debugger to connect before running user code]::HOST_AND_PORT:' \
+    '--cached-only[Require that remote dependencies are already cached]' \
+    '--location[Value of '\''globalThis.location'\'' used by some web APIs]:HREF:' \
+    '--v8-flags[To see a list of all available flags use --v8-flags=--help. Any flags set with this flag are appended after the DENO_V8_FLAGS environmental variable]::v8-flags:' \
+    '--seed[Set the random number generator seed]:NUMBER:' \
+    '--check[Enable type-checking. This subcommand does not type-check by default. If the value of '\''--check=all'\'' is supplied, diagnostic errors from remote modules will be included.]::CHECK_TYPE:' \
+    '--eval-file[Evaluates the provided file(s) as scripts when the REPL starts. Accepts file paths and URLs.]:eval-file:' \
+    '--eval[Evaluates the provided code when the REPL starts.]:code:' \
+    {-h,--help}'[Print help (see a summary with '\''-h'\'')]' \
+    '--unstable[Enable unstable features and APIs]' \
+    '--unstable-bare-node-builtins[Enable unstable bare node builtins feature]' \
+    '--unstable-byonm[Enable unstable '\''bring your own node_modules'\'' feature]' \
+    '--unstable-sloppy-imports[Enable unstable resolving of specifiers by extension probing, .js to .ts, and directory probing.]' \
+    '--unstable-broadcast-channel[Enable unstable `BroadcastChannel` API]' \
+    '--unstable-cron[Enable unstable Deno.cron API]' \
+    '--unstable-ffi[Enable unstable FFI APIs]' \
+    '--unstable-fs[Enable unstable file system APIs]' \
+    '--unstable-http[Enable unstable HTTP APIs]' \
+    '--unstable-kv[Enable unstable Key-Value store APIs]' \
+    '--unstable-net[Enable unstable net APIs]' \
+    '--unstable-temporal[Enable unstable Temporal API]' \
+    '--unstable-unsafe-proto[Enable unsafe __proto__ support. This is a security risk.]' \
+    '--unstable-webgpu[Enable unstable `WebGPU` API]' \
+    '--unstable-worker-options[Enable unstable Web Worker APIs]' && ret=0
+
+  return ret
+}
+
+_deno_task() {
+  local curcontext="$curcontext" state line
+  typeset -A opt_args
+  local ret=1
+
+  _arguments -s -S \
+    {-c,--config}'[The configuration file can be used to configure different aspects of deno including TypeScript, linting, and code formatting. Typically the configuration file will be called `deno.json` or `deno.jsonc` and automatically detected; in that case this flag is not necessary. See https\://deno.land/manual@v1.42.1/getting_started/configuration_file]:FILE:' \
+    '--cwd[Specify the directory to run the task in]:DIR:' \
+    {-q,--quiet}'[Suppress diagnostic output]' \
+    {-h,--help}'[Print help (see a summary with '\''-h'\'')]' \
+    '--unstable[Enable unstable features and APIs]' \
+    '--unstable-bare-node-builtins[Enable unstable bare node builtins feature]' \
+    '--unstable-byonm[Enable unstable '\''bring your own node_modules'\'' feature]' \
+    '--unstable-sloppy-imports[Enable unstable resolving of specifiers by extension probing, .js to .ts, and directory probing.]' \
+    '--unstable-broadcast-channel[Enable unstable `BroadcastChannel` API]' \
+    '--unstable-cron[Enable unstable Deno.cron API]' \
+    '--unstable-ffi[Enable unstable FFI APIs]' \
+    '--unstable-fs[Enable unstable file system APIs]' \
+    '--unstable-http[Enable unstable HTTP APIs]' \
+    '--unstable-kv[Enable unstable Key-Value store APIs]' \
+    '--unstable-net[Enable unstable net APIs]' \
+    '--unstable-temporal[Enable unstable Temporal API]' \
+    '--unstable-unsafe-proto[Enable unsafe __proto__ support. This is a security risk.]' \
+    '--unstable-webgpu[Enable unstable `WebGPU` API]' \
+    '--unstable-worker-options[Enable unstable Web Worker APIs]' && ret=0
+
+  return ret
+}
+
+_deno_test() {
+  local curcontext="$curcontext" state line
+  typeset -A opt_args
+  local ret=1
+
+  _arguments -s -S \
+    '--no-check[Skip type-checking. If the value of '\''--no-check=remote'\'' is supplied, diagnostic errors from remote modules will be ignored.]::NO_CHECK_TYPE:' \
+    '--import-map[Load import map file from local file or remote URL. Docs\: https\://docs.deno.com/runtime/manual/basics/import_maps Specification\: https\://wicg.github.io/import-maps/ Examples\: https\://github.com/WICG/import-maps#the-import-map]:FILE:' \
+    {-q,--quiet}'[Suppress diagnostic output]' \
+    '--no-remote[Do not resolve remote modules]' \
+    '--no-npm[Do not resolve npm modules]' \
+    '--node-modules-dir[Enables or disables the use of a local node_modules folder for npm packages]::node-modules-dir:' \
+    '--vendor[UNSTABLE\: Enables or disables the use of a local vendor folder for remote modules and node_modules folder for npm packages]::vendor:' \
+    {-c,--config}'[The configuration file can be used to configure different aspects of deno including TypeScript, linting, and code formatting. Typically the configuration file will be called `deno.json` or `deno.jsonc` and automatically detected; in that case this flag is not necessary. See https\://deno.land/manual@v1.42.1/getting_started/configuration_file]:FILE:' \
+    '--no-config[Disable automatic loading of the configuration file.]' \
+    {-r,--reload}'[Reload source code cache (recompile TypeScript) --reload Reload everything]::CACHE_BLOCKLIST:' \
+    '--reload[Reload only standard modules]:https\://deno.land/std:' \
+    '--lock[Check the specified lock file.]::FILE:' \
+    '--lock-write[Force overwriting the lock file.]' \
+    '--no-lock[Disable auto discovery of the lock file.]' \
+    '--cert[Load certificate authority from PEM encoded file]:FILE:' \
+    '--allow-read[Allow file system read access. Optionally specify allowed paths. Docs\: https\://deno.land/manual@v1.42.1/basics/permissions Examples\:]::PATH:' \
+    '--deny-read[Deny file system read access. Optionally specify denied paths. Docs\: https\://deno.land/manual@v1.42.1/basics/permissions Examples\:]::PATH:' \
+    '--allow-write[Allow file system write access. Optionally specify allowed paths. Docs\: https\://deno.land/manual@v1.42.1/basics/permissions Examples\:]::PATH:' \
+    '--deny-write[Deny file system write access. Optionally specify denied paths. Docs\: https\://deno.land/manual@v1.42.1/basics/permissions Examples\:]::PATH:' \
+    '--allow-net[Allow network access. Optionally specify allowed IP addresses and host names, with ports as necessary. Docs\: https\://deno.land/manual@v1.42.1/basics/permissions Examples\:]::IP_OR_HOSTNAME:' \
+    '--deny-net[Deny network access. Optionally specify denied IP addresses and host names, with ports as necessary. Docs\: https\://deno.land/manual@v1.42.1/basics/permissions Examples\:]::IP_OR_HOSTNAME:' \
+    '--unsafely-ignore-certificate-errors[DANGER\: Disables verification of TLS certificates]::HOSTNAMES:' \
+    '--allow-env[Allow access to system environment information. Optionally specify accessible environment variables. Docs\: https\://deno.land/manual@v1.42.1/basics/permissions Examples\:]::VARIABLE_NAME:' \
+    '--deny-env[Deny access to system environment information. Optionally specify accessible environment variables. Docs\: https\://deno.land/manual@v1.42.1/basics/permissions Examples\:]::VARIABLE_NAME:' \
+    '--allow-sys[Allow access to OS information. Optionally allow specific APIs by function name. Docs\: https\://deno.land/manual@v1.42.1/basics/permissions Examples\:]::API_NAME:' \
+    '--deny-sys[Deny access to OS information. Optionally deny specific APIs by function name. Docs\: https\://deno.land/manual@v1.42.1/basics/permissions Examples\:]::API_NAME:' \
+    '--allow-run[Allow running subprocesses. Optionally specify allowed runnable program names. Docs\: https\://deno.land/manual@v1.42.1/basics/permissions Examples\:]::PROGRAM_NAME:' \
+    '--deny-run[Deny running subprocesses. Optionally specify denied runnable program names. Docs\: https\://deno.land/manual@v1.42.1/basics/permissions Examples\:]::PROGRAM_NAME:' \
+    '--allow-ffi[(Unstable) Allow loading dynamic libraries. Optionally specify allowed directories or files. Docs\: https\://deno.land/manual@v1.42.1/basics/permissions Examples\:]::PATH:' \
+    '--deny-ffi[(Unstable) Deny loading dynamic libraries. Optionally specify denied directories or files. Docs\: https\://deno.land/manual@v1.42.1/basics/permissions Examples\:]::PATH:' \
+    '--allow-hrtime[Allow high-resolution time measurement. Note\: this can enable timing attacks and fingerprinting. Docs\: https\://deno.land/manual@v1.42.1/basics/permissions]' \
+    '--deny-hrtime[Deny high-resolution time measurement. Note\: this can prevent timing attacks and fingerprinting. Docs\: https\://deno.land/manual@v1.42.1/basics/permissions]' \
+    {-A,--allow-all}'[Allow all permissions. Learn more about permissions in Deno\: https\://deno.land/manual@v1.42.1/basics/permissions]' \
+    '--no-prompt[Always throw if required permission wasn'\''t passed]' \
+    '--inspect[Activate inspector on host\:port (default\: 127.0.0.1\:9229)]::HOST_AND_PORT:' \
+    '--inspect-brk[Activate inspector on host\:port, wait for debugger to connect and break at the start of user script]::HOST_AND_PORT:' \
+    '--inspect-wait[Activate inspector on host\:port and wait for debugger to connect before running user code]::HOST_AND_PORT:' \
+    '--cached-only[Require that remote dependencies are already cached]' \
+    '--location[Value of '\''globalThis.location'\'' used by some web APIs]:HREF:' \
+    '--v8-flags[To see a list of all available flags use --v8-flags=--help. Any flags set with this flag are appended after the DENO_V8_FLAGS environmental variable]::v8-flags:' \
+    '--seed[Set the random number generator seed]:NUMBER:' \
+    '--check[Set type-checking behavior. This subcommand type-checks local modules by default, so adding --check is redundant. If the value of '\''--check=all'\'' is supplied, diagnostic errors from remote modules will be included.]::CHECK_TYPE:' \
+    '--ignore[Ignore files]:ignore:' \
+    '--no-run[Cache test modules, but don'\''t run tests]' \
+    '--trace-leaks[Enable tracing of leaks. Useful when debugging leaking ops in test, but impacts test execution time.]' \
+    '--doc[Type-check code blocks in JSDoc and Markdown]' \
+    '--fail-fast[Stop after N errors. Defaults to stopping after first failure.]::N:' \
+    '--allow-none[Don'\''t return error code if no test files are found]' \
+    '--filter[Run tests with this string or pattern in the test name]:filter:' \
+    '--shuffle[Shuffle the order in which the tests are run]::NUMBER:' \
+    '--coverage[Collect coverage profile data into DIR. If DIR is not specified, it uses '\''coverage/'\''.]::DIR:' \
+    '--parallel[Run test modules in parallel. Parallelism defaults to the number of available CPUs or the value in the DENO_JOBS environment variable.]' \
+    '--watch[Watch for file changes and restart process automatically. Only local files from entry point module graph are watched.]' \
+    '--watch-exclude[Exclude provided files/patterns from watch mode]::FILES:' \
+    '--no-clear-screen[Do not clear terminal screen when under watch mode]' \
+    '--junit-path[Write a JUnit XML test report to PATH. Use '\''-'\'' to write to stdout which is the default when PATH is not provided.]:PATH:' \
+    '--reporter[Select reporter to use. Default to '\''pretty'\''.]:reporter:' \
+    '--env[UNSTABLE\: Load environment variables from local file. Only the first environment variable with a given key is used. Existing process environment variables are not overwritten.]::FILE:' \
+    {-h,--help}'[Print help (see a summary with '\''-h'\'')]' \
+    '--unstable[Enable unstable features and APIs]' \
+    '--unstable-bare-node-builtins[Enable unstable bare node builtins feature]' \
+    '--unstable-byonm[Enable unstable '\''bring your own node_modules'\'' feature]' \
+    '--unstable-sloppy-imports[Enable unstable resolving of specifiers by extension probing, .js to .ts, and directory probing.]' \
+    '--unstable-broadcast-channel[Enable unstable `BroadcastChannel` API]' \
+    '--unstable-cron[Enable unstable Deno.cron API]' \
+    '--unstable-ffi[Enable unstable FFI APIs]' \
+    '--unstable-fs[Enable unstable file system APIs]' \
+    '--unstable-http[Enable unstable HTTP APIs]' \
+    '--unstable-kv[Enable unstable Key-Value store APIs]' \
+    '--unstable-net[Enable unstable net APIs]' \
+    '--unstable-temporal[Enable unstable Temporal API]' \
+    '--unstable-unsafe-proto[Enable unsafe __proto__ support. This is a security risk.]' \
+    '--unstable-webgpu[Enable unstable `WebGPU` API]' \
+    '--unstable-worker-options[Enable unstable Web Worker APIs]' \
+    '::files:' \
+    '::SCRIPT_ARG:' && ret=0
+
+  return ret
+}
+
+_deno_types() {
+  local curcontext="$curcontext" state line
+  typeset -A opt_args
+  local ret=1
+
+  _arguments -s -S \
+    {-q,--quiet}'[Suppress diagnostic output]' \
+    {-h,--help}'[Print help (see a summary with '\''-h'\'')]' \
+    '--unstable[Enable unstable features and APIs]' \
+    '--unstable-bare-node-builtins[Enable unstable bare node builtins feature]' \
+    '--unstable-byonm[Enable unstable '\''bring your own node_modules'\'' feature]' \
+    '--unstable-sloppy-imports[Enable unstable resolving of specifiers by extension probing, .js to .ts, and directory probing.]' \
+    '--unstable-broadcast-channel[Enable unstable `BroadcastChannel` API]' \
+    '--unstable-cron[Enable unstable Deno.cron API]' \
+    '--unstable-ffi[Enable unstable FFI APIs]' \
+    '--unstable-fs[Enable unstable file system APIs]' \
+    '--unstable-http[Enable unstable HTTP APIs]' \
+    '--unstable-kv[Enable unstable Key-Value store APIs]' \
+    '--unstable-net[Enable unstable net APIs]' \
+    '--unstable-temporal[Enable unstable Temporal API]' \
+    '--unstable-unsafe-proto[Enable unsafe __proto__ support. This is a security risk.]' \
+    '--unstable-webgpu[Enable unstable `WebGPU` API]' \
+    '--unstable-worker-options[Enable unstable Web Worker APIs]' && ret=0
+
+  return ret
+}
+
+_deno_upgrade() {
+  local curcontext="$curcontext" state line
+  typeset -A opt_args
+  local ret=1
+
+  _arguments -s -S \
+    '--version[The version to upgrade to]:version:' \
+    '--output[The path to output the updated version to]:output:' \
+    {-q,--quiet}'[Suppress diagnostic output]' \
+    '--dry-run[Perform all checks without replacing old exe]' \
+    {-f,--force}'[Replace current exe even if not out-of-date]' \
+    '--canary[Upgrade to canary builds]' \
+    '--cert[Load certificate authority from PEM encoded file]:FILE:' \
+    {-h,--help}'[Print help (see a summary with '\''-h'\'')]' \
+    '--unstable[Enable unstable features and APIs]' \
+    '--unstable-bare-node-builtins[Enable unstable bare node builtins feature]' \
+    '--unstable-byonm[Enable unstable '\''bring your own node_modules'\'' feature]' \
+    '--unstable-sloppy-imports[Enable unstable resolving of specifiers by extension probing, .js to .ts, and directory probing.]' \
+    '--unstable-broadcast-channel[Enable unstable `BroadcastChannel` API]' \
+    '--unstable-cron[Enable unstable Deno.cron API]' \
+    '--unstable-ffi[Enable unstable FFI APIs]' \
+    '--unstable-fs[Enable unstable file system APIs]' \
+    '--unstable-http[Enable unstable HTTP APIs]' \
+    '--unstable-kv[Enable unstable Key-Value store APIs]' \
+    '--unstable-net[Enable unstable net APIs]' \
+    '--unstable-temporal[Enable unstable Temporal API]' \
+    '--unstable-unsafe-proto[Enable unsafe __proto__ support. This is a security risk.]' \
+    '--unstable-webgpu[Enable unstable `WebGPU` API]' \
+    '--unstable-worker-options[Enable unstable Web Worker APIs]' && ret=0
+
+  return ret
+}
+
+_deno_vendor() {
+  local curcontext="$curcontext" state line
+  typeset -A opt_args
+  local ret=1
+
+  _arguments -s -S \
+    '--output[The directory to output the vendored modules to]:output:' \
+    {-f,--force}'[Forcefully overwrite conflicting files in existing output directory]' \
+    {-q,--quiet}'[Suppress diagnostic output]' \
+    '--no-config[Disable automatic loading of the configuration file.]' \
+    {-c,--config}'[The configuration file can be used to configure different aspects of deno including TypeScript, linting, and code formatting. Typically the configuration file will be called `deno.json` or `deno.jsonc` and automatically detected; in that case this flag is not necessary. See https\://deno.land/manual@v1.42.1/getting_started/configuration_file]:FILE:' \
+    '--import-map[Load import map file from local file or remote URL. Docs\: https\://docs.deno.com/runtime/manual/basics/import_maps Specification\: https\://wicg.github.io/import-maps/ Examples\: https\://github.com/WICG/import-maps#the-import-map]:FILE:' \
+    '--lock[Check the specified lock file.]::FILE:' \
+    '--node-modules-dir[Enables or disables the use of a local node_modules folder for npm packages]::node-modules-dir:' \
+    '--vendor[UNSTABLE\: Enables or disables the use of a local vendor folder for remote modules and node_modules folder for npm packages]::vendor:' \
+    {-r,--reload}'[Reload source code cache (recompile TypeScript) --reload Reload everything]::CACHE_BLOCKLIST:' \
+    '--reload[Reload only standard modules]:https\://deno.land/std:' \
+    '--cert[Load certificate authority from PEM encoded file]:FILE:' \
+    {-h,--help}'[Print help (see a summary with '\''-h'\'')]' \
+    '--unstable[Enable unstable features and APIs]' \
+    '--unstable-bare-node-builtins[Enable unstable bare node builtins feature]' \
+    '--unstable-byonm[Enable unstable '\''bring your own node_modules'\'' feature]' \
+    '--unstable-sloppy-imports[Enable unstable resolving of specifiers by extension probing, .js to .ts, and directory probing.]' \
+    '--unstable-broadcast-channel[Enable unstable `BroadcastChannel` API]' \
+    '--unstable-cron[Enable unstable Deno.cron API]' \
+    '--unstable-ffi[Enable unstable FFI APIs]' \
+    '--unstable-fs[Enable unstable file system APIs]' \
+    '--unstable-http[Enable unstable HTTP APIs]' \
+    '--unstable-kv[Enable unstable Key-Value store APIs]' \
+    '--unstable-net[Enable unstable net APIs]' \
+    '--unstable-temporal[Enable unstable Temporal API]' \
+    '--unstable-unsafe-proto[Enable unsafe __proto__ support. This is a security risk.]' \
+    '--unstable-webgpu[Enable unstable `WebGPU` API]' \
+    '--unstable-worker-options[Enable unstable Web Worker APIs]' \
+    ':specifiers:' && ret=0
+
+  return ret
+}
+
+_deno_help() {
+  # state=failed: факты не собраны, спеки не выдумываются
+  return 1
+}
+

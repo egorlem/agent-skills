@@ -1,0 +1,38 @@
+##### node: pi
+===== block 1/1 | rc=0 | stdout=412 stderr=0 | sources: pi --help =====
+
+AI coding assistant
+
+Usage:
+  pi [command]
+
+Commands:
+  auth    Log in or out, print credentials, or check provider readiness
+  config  Open TUI to enable/disable package resources (Tab switches scope)
+
+##### node: pi.auth
+===== block 1/1 | rc=0 | stdout=238 stderr=0 | sources: pi auth --help =====
+
+Usage:
+  pi auth <command>
+
+Commands:
+  login  Sign in with an account in the browser, or save an API key, then exit
+
+##### node: pi.auth.login
+===== block 1/1 | rc=0 | stdout=196 stderr=0 | sources: pi auth login --help =====
+
+Usage:
+  pi auth login [options]
+
+Options:
+  --api-key <KEY>  Save an API key instead of signing in with an account
+
+##### node: pi.config
+===== block 1/1 | rc=0 | stdout=184 stderr=0 | sources: pi config --help =====
+
+Usage:
+  pi config [options]
+
+Options:
+  -l, --local  Edit project overrides (.pi/settings.json)

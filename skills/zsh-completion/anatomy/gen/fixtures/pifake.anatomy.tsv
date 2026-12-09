@@ -1,0 +1,7 @@
+path	kind	names	arity	meta	values	desc	section	source	attrs	state
+pi	cmd	pi	-	-	-	AI coding assistant	-	pifake.merged.txt:7	-	done
+pi.auth	cmd	auth	-	-	-	Log in or out, print credentials, or check provider readiness	Commands:	pifake.merged.txt:10	-	done
+pi.auth.login	cmd	login	-	-	-	Sign in with an account in the browser, or save an API key, then exit	Commands:	pifake.merged.txt:20	-	done
+pi.auth.login	opt	--api-key	req	KEY	-	Save an API key instead of signing in with an account	Options:	pifake.merged.txt:29	-	-
+pi.config	cmd	config	-	-	-	Open TUI to enable/disable package resources (Tab switches scope)	Commands:	pifake.merged.txt:11	-	done
+pi.config	opt	-l,--local	none	-	-	Edit project overrides (.pi/settings.json)	Options:	pifake.merged.txt:38	-	-

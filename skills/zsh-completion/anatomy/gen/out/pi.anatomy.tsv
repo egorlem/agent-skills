@@ -1,0 +1,104 @@
+path	kind	names	arity	meta	values	desc	section	source	attrs	state
+pi	cmd	pi	-	-	-	AI coding assistant with read, bash, edit, write tools	-	merged.pi.txt:9	-	done
+pi.auth	cmd	auth	-	-	-	Log in or out, print credentials, or check provider readiness	-	merged.pi.txt:21	-	done
+pi.config	cmd	config	-	-	-	Open TUI to enable/disable package resources (Tab switches scope)	-	merged.pi.txt:20	-	done
+pi.install	cmd	install	-	-	-	Install extension source and add to settings	-	merged.pi.txt:15	-	done
+pi.list	cmd	list	-	-	-	List installed extensions from settings	-	merged.pi.txt:19	-	done
+pi.mcp	cmd	mcp	-	-	-	Manage MCP servers	-	merged.pi.txt:22	-	done
+pi.remove	cmd	remove	-	-	-	Remove extension source from settings	-	merged.pi.txt:16	-	done
+pi.uninstall	cmd	uninstall	-	-	-	Alias for remove	-	merged.pi.txt:17	alias_of:pi.remove	done
+pi.update	cmd	update	-	-	-	Update pi, extensions, or model catalogs	-	merged.pi.txt:18	-	done
+pi.auth.check	cmd	check	-	-	-	Print ready, not_ready, or invalid; exit with 0, 1, or 2	-	merged.pi.txt:234	-	skipped
+pi.auth.login	cmd	login	-	-	-	Sign in with an account in the browser, or save an API key, then exit	-	merged.pi.txt:230	-	skipped
+pi.auth.logout	cmd	logout	-	-	-	Remove the stored credentials; environment variables and models.json stay	-	merged.pi.txt:231	-	skipped
+pi.auth.print-api-key	cmd	print-api-key	-	-	-	Print the resolved API key	-	merged.pi.txt:232	-	skipped
+pi.auth.print-bearer-token	cmd	print-bearer-token	-	-	-	Print a resolved OAuth bearer token (refreshes if expired)	-	merged.pi.txt:233	-	skipped
+pi.mcp.add	cmd	add	-	-	-	Add or replace a server in mcp.json	-	merged.pi.txt:317	-	skipped
+pi.mcp.list	cmd	list	-	-	-	Show state, tools, and errors (exits 1 on failure)	-	merged.pi.txt:319	-	skipped
+pi.mcp.login	cmd	login	-	-	-	Sign in through the browser	-	merged.pi.txt:320	-	skipped
+pi.mcp.logout	cmd	logout	-	-	-	Delete the stored OAuth credentials	-	merged.pi.txt:321	-	skipped
+pi.mcp.remove	cmd	remove	-	-	-	Remove a server from mcp.json	-	merged.pi.txt:318	-	skipped
+pi	opt	--provider	req	name	-	Provider to search for --model (requires --model)	Options:	merged.pi.txt:26	-	-
+pi	opt	--model	req	pattern	-	Model pattern or ID (supports "provider/id" and optional ":<thinking>")	Options:	merged.pi.txt:27	-	-
+pi	opt	--api-key	req	key	-	API key (defaults to env vars)	Options:	merged.pi.txt:28	-	-
+pi	opt	--system-prompt	req	text	-	System prompt (default: coding assistant prompt)	Options:	merged.pi.txt:29	-	-
+pi	opt	--append-system-prompt	req	text	-	Append text or file contents to the system prompt (can be used multiple times)	Options:	merged.pi.txt:30	repeatable	-
+pi	opt	--mode	req	mode	-	Output mode: text (default), json, or rpc	Options:	merged.pi.txt:31	-	-
+pi	opt	--print,-p	none	-	-	Non-interactive mode: process prompt and exit	Options:	merged.pi.txt:32	-	-
+pi	opt	--continue,-c	none	-	-	Continue the most recent session for the current directory	Options:	merged.pi.txt:33	-	-
+pi	opt	--resume,-r	none	-	-	Pick a session to resume	Options:	merged.pi.txt:34	-	-
+pi	opt	--session	req	path|id	-	Open a session by file path or full/partial ID	Options:	merged.pi.txt:35	-	-
+pi	opt	--session-id	req	id	-	Use the current directory's existing session with the ID, creating it otherwise	Options:	merged.pi.txt:36	-	-
+pi	opt	--fork	req	path|id	-	Fork a session by file path or full/partial ID into the current directory	Options:	merged.pi.txt:37	-	-
+pi	opt	--session-dir	req	dir	-	Directory for session storage and lookup (overrides PI_CODING_AGENT_SESSION_DIR and the sessionDir setting)	Options:	merged.pi.txt:38	-	-
+pi	opt	--agent-dir	req	dir	-	Config directory for settings, auth, and resources (overrides PI_CODING_AGENT_DIR)	Options:	merged.pi.txt:39	-	-
+pi	opt	--no-session	none	-	-	Don't save session (ephemeral)	Options:	merged.pi.txt:40	-	-
+pi	opt	--name,-n	req	name	-	Set session display name	Options:	merged.pi.txt:41	-	-
+pi	opt	--models	req	patterns	-	Comma-separated model patterns for Ctrl+P cycling Supports globs (anthropic/*, *sonnet*) and fuzzy matching	Options:	merged.pi.txt:42	-	-
+pi	opt	--no-tools,-nt	none	-	-	Disable all tools by default (built-in and extension)	Options:	merged.pi.txt:44	-	-
+pi	opt	--no-builtin-tools,-nbt	none	-	-	Disable built-in tools by default but keep extension/custom tools enabled	Options:	merged.pi.txt:45	-	-
+pi	opt	--tools,-t	req	tools	-	Comma-separated allowlist of tool names or patterns (*) to enable Keeps MCP tools unless an entry starts with mcp__ Only +name/-name entries add to or remove from the defaults	Options:	merged.pi.txt:46	-	-
+pi	opt	--exclude-tools,-xt	req	tools	-	Comma-separated denylist of tool names or patterns (*) to disable Applies to all tools, MCP tools included	Options:	merged.pi.txt:49	-	-
+pi	opt	--thinking	req	level	-	Set thinking level: off, minimal, low, medium, high, xhigh, max	Options:	merged.pi.txt:51	-	-
+pi	opt	--extension,-e	req	path	-	Load an extension file or builtin:<name> (can be used multiple times)	Options:	merged.pi.txt:52	repeatable	-
+pi	opt	--no-extensions,-ne	none	-	-	Disable extension discovery and built-in extensions (explicit -e paths still work)	Options:	merged.pi.txt:53	-	-
+pi	opt	--no-mcp	none	-	-	Disable built-in MCP support: no servers connect and no MCP tools	Options:	merged.pi.txt:54	-	-
+pi	opt	--skill	req	path	-	Load a skill file or directory (can be used multiple times)	Options:	merged.pi.txt:55	repeatable	-
+pi	opt	--no-skills,-ns	none	-	-	Disable skills discovery and loading	Options:	merged.pi.txt:56	-	-
+pi	opt	--prompt-template	req	path	-	Load a prompt template file or directory (can be used multiple times)	Options:	merged.pi.txt:57	repeatable	-
+pi	opt	--no-prompt-templates,-np	none	-	-	Disable prompt template discovery and loading	Options:	merged.pi.txt:58	-	-
+pi	opt	--theme	req	path	-	Load a theme file or directory (can be used multiple times)	Options:	merged.pi.txt:59	repeatable	-
+pi	opt	--use-theme	opt	name	-	Set the initial interactive theme for this run	Options:	merged.pi.txt:60	-	-
+pi	opt	--no-themes	none	-	-	Disable theme discovery and loading	Options:	merged.pi.txt:61	-	-
+pi	opt	--no-context-files,-nc	none	-	-	Disable AGENTS.md and CLAUDE.md discovery and loading	Options:	merged.pi.txt:62	-	-
+pi	opt	--export	req	file	-	Export session file to HTML and exit	Options:	merged.pi.txt:63	-	-
+pi	opt	--list-models	opt	search	-	List available models (with optional fuzzy search)	Options:	merged.pi.txt:64	-	-
+pi	opt	--verbose	none	-	-	Force verbose startup (overrides quietStartup setting)	Options:	merged.pi.txt:65	-	-
+pi	opt	--tui-mode	req	mode	-	TUI mode: fullscreen (default) or regular	Options:	merged.pi.txt:66	-	-
+pi	opt	--approve,-a	none	-	-	Trust project-local files for this run	Options:	merged.pi.txt:67	-	-
+pi	opt	--no-approve,-na	none	-	-	Ignore project-local files for this run	Options:	merged.pi.txt:68	-	-
+pi	opt	--offline	none	-	-	Disable startup network operations (same as PI_OFFLINE=1)	Options:	merged.pi.txt:69	-	-
+pi	opt	--help,-h	none	-	-	Show this help	Options:	merged.pi.txt:71	-	-
+pi	opt	--version,-v	none	-	-	Show version number	Options:	merged.pi.txt:72	-	-
+pi.auth	opt	--provider	req	provider	-	Resolve credentials for a provider	Options for print-api-key, print-bearer-token, and check (at least one is required):	merged.pi.txt:237	-	-
+pi.auth	opt	--model	req	model	-	Resolve credentials from a model	Options for print-api-key, print-bearer-token, and check (at least one is required):	merged.pi.txt:238	-	-
+pi.auth	opt	--api-key	none	-	-	Save an API key instead of signing in with an account	Options for login:	merged.pi.txt:241	-	-
+pi.auth	opt	--no-browser	none	-	-	Do not open a browser; use another sign-in method, e.g. device code	Options for login:	merged.pi.txt:242	-	-
+pi.auth	opt	--min-expiry	req	duration	-	Minimum remaining token lifetime for print-bearer-token e.g. 30m or 1h	Other options:	merged.pi.txt:245	-	-
+pi.auth	opt	--json	none	-	-	Print the check result as JSON	Other options:	merged.pi.txt:246	-	-
+pi.auth	opt	--credentials	none	-	-	Emit the credential from check, or include it in JSON output	Other options:	merged.pi.txt:247	-	-
+pi.auth	opt	--no-refresh	none	-	-	Do not refresh expired OAuth credentials during check	Other options:	merged.pi.txt:248	-	-
+pi.config	opt	-l,--local	none	-	-	Edit project overrides (.pi/settings.json)	Options:	merged.pi.txt:262	-	-
+pi.config	opt	-a,--approve	none	-	-	Trust project-local files for this command with -l	Options:	merged.pi.txt:263	-	-
+pi.config	opt	-na,--no-approve	none	-	-	Ignore project-local files for this command with -l	Options:	merged.pi.txt:264	-	-
+pi.install	opt	-l,--local	none	-	-	Install project-locally (.pi/settings.json)	Options:	merged.pi.txt:276	-	-
+pi.install	opt	-a,--approve	none	-	-	Trust project-local files for this command	Options:	merged.pi.txt:277	-	-
+pi.install	opt	-na,--no-approve	none	-	-	Ignore project-local files for this command	Options:	merged.pi.txt:278	-	-
+pi.list	opt	-a,--approve	none	-	-	Trust project-local files for this command	Options:	merged.pi.txt:298	-	-
+pi.list	opt	-na,--no-approve	none	-	-	Ignore project-local files for this command	Options:	merged.pi.txt:299	-	-
+pi.mcp	opt	-l,--local	none	-	-	Use .pi/mcp.json in the current project instead of the global file	Options for add, remove, login, and logout:	merged.pi.txt:324	-	-
+pi.mcp	opt	--url	req	url	-	Streamable HTTP server URL (instead of a command)	Options for add:	merged.pi.txt:327	-	-
+pi.mcp	opt	--env	req	KEY=VALUE	-	Environment variable for a stdio server (repeatable)	Options for add:	merged.pi.txt:328	-	-
+pi.mcp	opt	--cwd	req	dir	-	Working directory for a stdio server	Options for add:	merged.pi.txt:329	-	-
+pi.mcp	opt	--header	req	KEY=VALUE	-	HTTP header (repeatable)	Options for add:	merged.pi.txt:330	-	-
+pi.mcp	opt	--bearer-token-env-var	req	NAME	-	Send "Authorization: Bearer ${NAME}"	Options for add:	merged.pi.txt:331	-	-
+pi.mcp	opt	--oauth-client-id	req	id	-	Pre-registered OAuth client id	Options for add:	merged.pi.txt:333	-	-
+pi.mcp	opt	--oauth-client-secret	req	secret	-	OAuth client secret (may be ${NAME} or !command)	Options for add:	merged.pi.txt:334	-	-
+pi.mcp	opt	--oauth-callback-port	req	port	-	Fixed OAuth callback port	Options for add:	merged.pi.txt:336	-	-
+pi.mcp	opt	--oauth-client-name	req	name	-	Client name sent when registering with the OAuth server	Options for add:	merged.pi.txt:338	-	-
+pi.mcp	opt	--oauth-client-registration	req	mode	-	auto (default), cimd, or dcr	Options for add:	merged.pi.txt:340	-	-
+pi.mcp	opt	--exposure	req	mode	-	codemode (default), deferred, direct, or hidden	Options for add:	merged.pi.txt:342	-	-
+pi.mcp	opt	--description	req	text	-	What the server offers, shown in the system prompt	Options for add:	merged.pi.txt:343	-	-
+pi.mcp	opt	--json	none	-	-	Print the list as JSON	Other options:	merged.pi.txt:346	-	-
+pi.mcp	opt	--timeout	req	seconds	-	Time limit for the whole sign-in (default: 300)	Other options:	merged.pi.txt:347	-	-
+pi.remove	opt	-l,--local	none	-	-	Remove from project settings (.pi/settings.json)	Options:	merged.pi.txt:360	-	-
+pi.remove	opt	-a,--approve	none	-	-	Trust project-local files for this command	Options:	merged.pi.txt:361	-	-
+pi.remove	opt	-na,--no-approve	none	-	-	Ignore project-local files for this command	Options:	merged.pi.txt:362	-	-
+pi.update	opt	--self	none	-	-	Update pi only (default when no target is given)	Options:	merged.pi.txt:383	-	-
+pi.update	opt	--extensions	none	-	-	Update installed packages only	Options:	merged.pi.txt:384	-	-
+pi.update	opt	--models	none	-	-	Refresh model catalogs only	Options:	merged.pi.txt:385	-	-
+pi.update	opt	--all	none	-	-	Update pi and installed packages	Options:	merged.pi.txt:386	-	-
+pi.update	opt	--extension	req	source	-	Update one package only	Options:	merged.pi.txt:387	-	-
+pi.update	opt	-a,--approve	none	-	-	Trust project-local files for this command	Options:	merged.pi.txt:388	-	-
+pi.update	opt	-na,--no-approve	none	-	-	Ignore project-local files for this command	Options:	merged.pi.txt:389	-	-
+pi.update	opt	--force	none	-	-	Reinstall pi even if the current version is latest	Options:	merged.pi.txt:390	-	-

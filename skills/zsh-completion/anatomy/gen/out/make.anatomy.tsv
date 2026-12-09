@@ -1,0 +1,31 @@
+path	kind	names	arity	meta	values	desc	section	source	attrs	state
+make	cmd	make	-	-	-	-	-	merged.make.txt:7	-	done
+make	opt	-b,-m	none	-	-	Ignored for compatibility.	Options:	merged.make.txt:11	-	-
+make	opt	-B,--always-make	none	-	-	Unconditionally make all targets.	Options:	merged.make.txt:12	-	-
+make	opt	-C,--directory=DIRECTORY	req	DIRECTORY	-	Change to DIRECTORY before doing anything.	Options:	merged.make.txt:13	-	-
+make	opt	-d	none	-	-	Print lots of debugging information.	Options:	merged.make.txt:15	-	-
+make	opt	--debug	opt	FLAGS	-	Print various types of debugging information.	Options:	merged.make.txt:16	-	-
+make	opt	-e,--environment-overrides	none	-	-	Environment variables override makefiles.	Options:	merged.make.txt:17	-	-
+make	opt	-f,--file,--makefile=FILE	req	FILE	-	Read FILE as a makefile.	Options:	merged.make.txt:19	-	-
+make	opt	-h,--help	none	-	-	Print this message and exit.	Options:	merged.make.txt:21	-	-
+make	opt	-i,--ignore-errors	none	-	-	Ignore errors from commands.	Options:	merged.make.txt:22	-	-
+make	opt	-I,--include-dir=DIRECTORY	req	DIRECTORY	-	Search DIRECTORY for included makefiles.	Options:	merged.make.txt:23	-	-
+make	opt	-j,--jobs[=N]	opt	N	-	Allow N jobs at once; infinite jobs with no arg.	Options:	merged.make.txt:25	-	-
+make	opt	-k,--keep-going	none	-	-	Keep going when some targets can't be made.	Options:	merged.make.txt:26	-	-
+make	opt	-l,--load-average,--max-load[=N]	opt	N	-	Don't start multiple jobs unless load is below N.	Options:	merged.make.txt:27	-	-
+make	opt	-L,--check-symlink-times	none	-	-	Use the latest mtime between symlinks and target.	Options:	merged.make.txt:29	-	-
+make	opt	-n,--just-print,--dry-run,--recon	none	-	-	Don't actually run any commands; just print them.	Options:	merged.make.txt:30	-	-
+make	opt	-o,--old-file,--assume-old=FILE	req	FILE	-	Consider FILE to be very old and don't remake it.	Options:	merged.make.txt:32	-	-
+make	opt	-p,--print-data-base	none	-	-	Print make's internal database.	Options:	merged.make.txt:34	-	-
+make	opt	-q,--question	none	-	-	Run no commands; exit status says if up to date.	Options:	merged.make.txt:35	-	-
+make	opt	-r,--no-builtin-rules	none	-	-	Disable the built-in implicit rules.	Options:	merged.make.txt:36	-	-
+make	opt	-R,--no-builtin-variables	none	-	-	Disable the built-in variable settings.	Options:	merged.make.txt:37	-	-
+make	opt	-s,--silent,--quiet	none	-	-	Don't echo commands.	Options:	merged.make.txt:38	-	-
+make	opt	-S,--no-keep-going,--stop	none	-	-	Turns off -k.	Options:	merged.make.txt:39	-	-
+make	opt	-t,--touch	none	-	-	Touch targets instead of remaking them.	Options:	merged.make.txt:41	-	-
+make	opt	-v,--version	none	-	-	Print the version number of make and exit.	Options:	merged.make.txt:42	-	-
+make	opt	-w,--print-directory	none	-	-	Print the current directory.	Options:	merged.make.txt:43	-	-
+make	opt	--no-print-directory	none	-	-	Turn off -w, even if it was turned on implicitly.	Options:	merged.make.txt:44	-	-
+make	opt	-W,--what-if,--new-file,--assume-new=FILE	req	FILE	-	Consider FILE to be infinitely new.	Options:	merged.make.txt:45	-	-
+make	opt	--warn-undefined-variables	none	-	-	Warn when an undefined variable is referenced.	Options:	merged.make.txt:47	-	-
+make	opt	-N,--NeXT-option=OPTION	req	OPTION	-	Turn on value of NeXT OPTION.	Options:	merged.make.txt:48	-	-

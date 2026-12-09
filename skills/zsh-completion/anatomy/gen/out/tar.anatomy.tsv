@@ -1,0 +1,19 @@
+path	kind	names	arity	meta	values	desc	section	source	attrs	state
+tar	cmd	tar	-	-	-	-	-	merged.tar.txt:7	-	done
+tar	opt	-c	none	-	-	Create -r Add/Replace -t List -u Update -x Extract	First option must be a mode specifier:	merged.tar.txt:11	-	-
+tar	opt	-b	req	#	-	Use # 512-byte records per I/O block	Common Options:	merged.tar.txt:13	-	-
+tar	opt	-f	req	filename	-	Location of archive	Common Options:	merged.tar.txt:14	-	-
+tar	opt	-v	none	-	-	Verbose	Common Options:	merged.tar.txt:15	-	-
+tar	opt	-w	none	-	-	Interactive	Common Options:	merged.tar.txt:16	-	-
+tar	arg	file	req	file	-	add these items to archive	Common Options:	merged.tar.txt:18	-	-
+tar	arg	dir	req	dir	-	add these items to archive	Common Options:	merged.tar.txt:18	-	-
+tar	opt	-z,-j,-J,--lzma	none	-	-	Compress archive with gzip/bzip2/xz/lzma	Common Options:	merged.tar.txt:19	-	-
+tar	opt	--format	req	ustar|pax|cpio|shar	ustar,pax,cpio,shar	Select archive format	Common Options:	merged.tar.txt:20	-	-
+tar	opt	--exclude	req	pattern	-	Skip files that match pattern	Common Options:	merged.tar.txt:21	-	-
+tar	opt	-C	req	dir	-	Change to <dir> before processing remaining files	Common Options:	merged.tar.txt:22	-	-
+tar	arg	archive	req	archive	-	Add entries from <archive> to output	Common Options:	merged.tar.txt:23	-	-
+tar	arg	patterns	req	patterns	-	If specified, list only entries that match	Common Options:	merged.tar.txt:25	-	-
+tar	opt	-k	none	-	-	Keep (don't overwrite) existing files	Common Options:	merged.tar.txt:28	-	-
+tar	opt	-m	none	-	-	Don't restore modification times	Common Options:	merged.tar.txt:29	-	-
+tar	opt	-O	none	-	-	Write entries to stdout, don't restore to disk	Common Options:	merged.tar.txt:30	-	-
+tar	opt	-p	none	-	-	Restore permissions (including ACLs, owner, file flags)	Common Options:	merged.tar.txt:31	-	-
