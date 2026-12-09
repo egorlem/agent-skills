@@ -181,6 +181,8 @@ globality is the `section` (`Global Flags:`), repeatability is
   answer, not help. The single exception: the `cmd` row of a `failed` node;
 - more than one row for a `failed` node: no `opt`/`arg` rows under it;
 - silently dropping a command that a block lists (see Depth);
+- creating helper scripts, parsers, or any file other than
+  `out/<cmd>.anatomy.tsv`;
 - duplicates of `path`+`kind`+`names`;
 - invented `values` or `desc`;
 - `attrs=global`, `arity=multi`;
@@ -219,8 +221,18 @@ Exit codes: `0` clean, `1` problems printed, `2` missing files or bad usage.
 A red gate means no code generation: a half-empty completion that looks
 working is worse than none.
 
-## Parsing is your job
+## You write the table
 
-Every CLI formats help differently; the scripts deliberately do not parse it.
-Use any tool you like (grep, awk, a throwaway parser) — the only constraint is
-that the result passes `check` and every row cites a real line.
+The table is written by you, by hand, into `out/<cmd>.anatomy.tsv` with your
+file-writing tool. No helper scripts, no throwaway parsers, no generated files.
+Two attempts at a generic parser failed the same way: hardcoded line numbers,
+per-command special cases, and a 1084-row table built from a 47-line help.
+
+Reading aids are allowed: `sed -n '100,140p'`, `grep -n`, `awk` to see a range
+of lines or to find a line number. Writing is not: no redirection into `out/`,
+no script that emits rows. If a helper ever needs `if $cmd == X` or a table of
+«node → line», the helper is wrong — delete it and write the rows yourself.
+
+If the table feels too large to write by hand, the scope is wrong, not the
+process: take depth 1 with `state=skipped` for the rest (see Depth) instead of
+building a generator.
