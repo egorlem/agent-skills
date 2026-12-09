@@ -234,5 +234,4 @@ no script that emits rows. If a helper ever needs `if $cmd == X` or a table of
 «node → line», the helper is wrong — delete it and write the rows yourself.
 
 If the table feels too large to write by hand, the scope is wrong, not the
-process: take depth 1 with `state=skipped` for the rest (see Depth) instead of
-building a generator.
+process: take depth 1 with `state=skipped` for the rest (see Depth).
