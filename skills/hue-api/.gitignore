@@ -1,0 +1,16 @@
+# секреты и окружение
+.env
+env
+*.local
+
+# собранные бинарники
+scripts/hue_stream
+
+# python
+__pycache__/
+*.pyc
+
+# редакторы
+.idea/
+.vscode/
+*.swp

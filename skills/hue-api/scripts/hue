@@ -1,0 +1,361 @@
+#!/usr/bin/env bash
+# hue — минимальный CLI к локальному API бриджа Philips Hue.
+#
+# Требует окружение:
+#   HUE_BRIDGE      IP бриджа (кроме команды discover)
+#   HUE_KEY         app key (для get/put/areas/stream)
+#   HUE_CLIENTKEY   clientkey (только для stream)
+#   HUE_AREA        id зоны развлечений по умолчанию (опционально)
+#   HUE_BRIDGE_ID   bridgeid, если известен: включает проверку сертификата без
+#                   «доверия на первый взгляд» (иначе берётся из /api/0/config)
+#   HUE_INSECURE=1  отключить проверку сертификата (только для отладки!)
+#
+# HTTPS: клиент валидирует сертификат бриджа по корневым сертификатам Hue
+# (assets/hue-bridge-roots.pem) и проверяет, что Subject CN сертификата равен
+# bridgeid. Так как curl не умеет подменять проверку имени, используется трюк
+# `--resolve <bridgeid>:443:<ip>` и URL с bridgeid вместо IP.
+# Внимание: HTTP для API не используется намеренно (официально его убирают, и
+# фолбэк на HTTP — дыра: поддельный бридж «скажет», что HTTPS не поддерживает).
+#
+# Примеры:
+#   scripts/hue discover
+#   scripts/hue info
+#   scripts/hue appid
+#   scripts/hue pair
+#   scripts/hue pair aura#desktop 120
+#   scripts/hue get light
+#   scripts/hue put light <id> '{"on":{"on":true},"dimming":{"brightness":40}}'
+#   scripts/hue color 255 64 0 --light <id>   # поставить цвет (RGB → xy)
+#   scripts/hue areas
+#   scripts/hue stream 10 25 0.55        # area из HUE_AREA
+#   scripts/hue stream <area-id> 5 25 0.55
+
+set -euo pipefail
+
+SCRIPT_DIR=$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")" && pwd)
+CA_PATH="$SCRIPT_DIR/../assets/hue-bridge-roots.pem"
+
+HUE_BRIDGE="${HUE_BRIDGE:-}"
+HUE_BRIDGE_ID="${HUE_BRIDGE_ID:-}"
+HUE_KEY="${HUE_KEY:-}"
+HUE_CLIENTKEY="${HUE_CLIENTKEY:-}"
+HUE_AREA="${HUE_AREA:-}"
+HUE_INSECURE="${HUE_INSECURE:-}"
+
+__die() {
+  printf 'hue: %s\n' "$1" >&2
+  exit 1
+}
+
+__needBridge() {
+  [[ -n "$HUE_BRIDGE" ]] || __die "не задан HUE_BRIDGE"
+}
+
+__needKey() {
+  __needBridge
+  [[ -n "$HUE_KEY" ]] || __die "не задан HUE_KEY"
+}
+
+# Убеждается, что bridgeid известен. Если он не задан — читает из /api/0/config
+# (без проверки сертификата: проверить нечем, пока не знаем CN). Предупреждение
+# печатается один раз, значение кешируется в HUE_BRIDGE_ID.
+__ensureBridgeId() {
+  [[ -n "$HUE_BRIDGE_ID" ]] && return 0
+
+  local payload
+  payload=$(curl -sk --max-time 5 "https://$HUE_BRIDGE/api/0/config" || true)
+  [[ -n "$payload" ]] || __die "бридж $HUE_BRIDGE не ответил"
+
+  HUE_BRIDGE_ID=$(printf '%s' "$payload" | jq -r '.bridgeid // empty' 2>/dev/null)
+  [[ -n "$HUE_BRIDGE_ID" ]] || __die "не удалось прочитать bridgeid у $HUE_BRIDGE"
+
+  printf 'bridgeid взят из /api/0/config без проверки сертификата: %s\n' "$HUE_BRIDGE_ID" >&2
+  printf 'чтобы проверять сертификат с первого запроса, задайте HUE_BRIDGE_ID\n' >&2
+}
+
+# __curl <path> [дополнительные аргументы curl...]
+__curl() {
+  local path="$1"
+  shift
+
+  local -a args=(-s --max-time 8)
+  if [[ -n "$HUE_INSECURE" ]]; then
+    args+=(-k "https://$HUE_BRIDGE$path")
+  else
+    __ensureBridgeId
+    args+=(--cacert "$CA_PATH" --resolve "$HUE_BRIDGE_ID:443:$HUE_BRIDGE" "https://$HUE_BRIDGE_ID$path")
+  fi
+
+  curl "${args[@]}" "$@"
+}
+
+# Печатает JSON тела и завершается ошибкой, если в теле есть errors[].
+__api() {
+  local method="$1"
+  local path="$2"
+  local body="${3:-}"
+  local payload
+  local -a args=(-X "$method" -H "hue-application-key: $HUE_KEY")
+  if [[ -n "$body" ]]; then
+    args+=(-H 'Content-Type: application/json' -d "$body")
+  fi
+
+  payload=$(__curl "$path" "${args[@]}") || __die "запрос не удался: $method $path"
+  printf '%s\n' "$payload" | jq .
+  [[ "$(printf '%s' "$payload" | jq -r '.errors | length // 0' 2>/dev/null || echo 0)" == "0" ]] || exit 1
+}
+
+# Проверяет, что по адресу действительно бридж: GET /api/0/config без авторизации.
+# Печатает компактную строку и возвращает 0, если это бридж.
+__probeBridge() {
+  local ip="$1"
+  local payload
+  payload=$(curl -sk --max-time 5 "https://$ip/api/0/config" || true)
+  [[ -n "$payload" ]] || return 1
+  [[ "$(printf '%s' "$payload" | jq -r '.bridgeid // empty' 2>/dev/null)" != "" ]] || return 1
+  printf '%s\t%s\t%s\t%s\n' \
+    "$ip" \
+    "$(printf '%s' "$payload" | jq -r '.name // "-"')" \
+    "$(printf '%s' "$payload" | jq -r '.modelid // "-"')" \
+    "$(printf '%s' "$payload" | jq -r '.bridgeid // "-"')"
+}
+
+cmdDiscover() {
+  local ip found=0
+  printf 'IP\tимя\tмодель\tbridgeid\n' >&2
+
+  if command -v avahi-browse >/dev/null 2>&1; then
+    while read -r ip; do
+      [[ -n "$ip" ]] || continue
+      if __probeBridge "$ip"; then
+        found=1
+      fi
+    done < <(avahi-browse -rt _hue._tcp 2>/dev/null | awk -F'[][]' '/address = /{print $2}' | sort -u)
+  fi
+
+  if ((found == 0)); then
+    printf 'mDNS не дал результата, спрашиваю discovery.meethue.com (лимит 1 запрос / 15 мин)\n' >&2
+    for ip in $(curl -s --max-time 8 https://discovery.meethue.com 2>/dev/null |
+      jq -r '.[].internalipaddress' 2>/dev/null); do
+      if __probeBridge "$ip"; then
+        found=1
+      fi
+    done
+  fi
+
+  ((found == 1)) || __die "бридж не найден: проверьте, что вы в той же подсети, или укажите IP вручную"
+}
+
+# Сведения о бридже: модель, прошивка, версия API. Ключ не нужен.
+# V2 доступен начиная с прошивки 1955082050 (production).
+cmdInfo() {
+  __needBridge
+  local payload
+  payload=$(__curl /api/0/config) || __die "бридж $HUE_BRIDGE не ответил"
+  printf '%s\n' "$payload" | jq -r '
+    "модель:   \(.modelid)",
+    "имя:      \(.name)",
+    "bridgeid: \(.bridgeid)",
+    "прошивка: \(.swversion)",
+    "API:      \(.apiversion)"'
+}
+
+# Application id (не секрет): GET /auth/v1 с app key, id приходит в заголовке
+# hue-application-id. Официально именно он используется как PSK identity в DTLS.
+__appId() {
+  __curl /auth/v1 -H "hue-application-key: $HUE_KEY" -D - -o /dev/null 2>/dev/null |
+    awk -F': ' 'tolower($1)=="hue-application-id"{gsub("\r","");print $2}' | head -1
+}
+
+cmdAppId() {
+  __needKey
+  local id
+  id=$(__appId)
+  [[ -n "$id" ]] || __die "не удалось получить hue-application-id"
+  printf '%s\n' "$id"
+}
+
+# Создаёт ключ: опрос POST /api раз в секунду, пока не нажмут кнопку на бридже.
+# devicetype = <domain>#<app-name>; <domain> попадёт в аккаунт Hue как имя интеграции.
+#   hue pair [devicetype] [attempts]
+cmdPair() {
+  __needBridge
+  local deviceType="${1:-hue-cli#default}"
+  local attempts="${2:-120}"
+  local attempt response errorType errorText
+  printf 'нажмите кнопку на бридже (окно ~30 с). Опрос раз в секунду, до %s с…\n' \
+    "$attempts" >&2
+
+  for ((attempt = 1; attempt <= attempts; attempt++)); do
+    response=$(__curl /api -X POST -H 'Content-Type: application/json' \
+      -d "{\"devicetype\":\"$deviceType\",\"generateclientkey\":true}" || true)
+
+    if [[ -z "$response" ]]; then
+      __die "бридж $HUE_BRIDGE не ответил (проверьте IP и сеть)"
+    fi
+
+    if [[ "$(printf '%s' "$response" | jq -r '.[0].success.username // empty' 2>/dev/null)" != "" ]]; then
+      printf '%s\n' "$response" | jq .
+      printf 'ключ создан для %s — сохраните username и clientkey (файл 600)\n' \
+        "$deviceType" >&2
+      return 0
+    fi
+
+    errorType=$(printf '%s' "$response" | jq -r '.[0].error.type // empty' 2>/dev/null)
+    errorText=$(printf '%s' "$response" | jq -r '.[0].error.description // empty' 2>/dev/null)
+    if [[ "$errorType" != "101" ]]; then
+      __die "бридж вернул ошибку: ${errorText:-$response}"
+    fi
+
+    if ((attempt % 10 == 0)); then
+      printf '… ждём кнопку (%s/%s)\n' "$attempt" "$attempts" >&2
+    fi
+    sleep 1
+  done
+
+  __die "кнопку не нажали за ${attempts} с — ключ не создан"
+}
+
+# get <type> [id]
+cmdGet() {
+  __needKey
+  local type="${1:-}"
+  local id="${2:-}"
+  [[ -n "$type" ]] || __die "usage: hue get <type> [id]"
+  if [[ -n "$id" ]]; then
+    __api GET "/clip/v2/resource/$type/$id"
+  else
+    __api GET "/clip/v2/resource/$type"
+  fi
+}
+
+# put <type> <id> <json>
+cmdPut() {
+  __needKey
+  local type="${1:-}"
+  local id="${2:-}"
+  local body="${3:-}"
+  [[ -n "$type" && -n "$id" && -n "$body" ]] || __die "usage: hue put <type> <id> <json>"
+  __api PUT "/clip/v2/resource/$type/$id" "$body"
+}
+
+# color <r> <g> <b> [--light <id>] [--gamut A|B|C]
+# Конвертирует RGB в xy (script color.py) и, если указана лампа, сразу применяет.
+cmdColor() {
+  local red="${1:-}" green="${2:-}" blue="${3:-}"
+  shift 3 2>/dev/null || true
+  local light=""
+  local gamut="${HUE_GAMUT:-C}"
+  while (($#)); do
+    case "$1" in
+      --light) light="${2:-}"; shift 2 ;;
+      --gamut) gamut="${2:-}"; shift 2 ;;
+      --json) shift ;;   # вывод и так JSON
+      *) __die "неизвестный аргумент: $1" ;;
+    esac
+  done
+  [[ -n "$red" && -n "$green" && -n "$blue" ]] || __die "usage: hue color <r> <g> <b> [--light <id>] [--gamut C]"
+
+  local payload x y
+  payload=$(python3 "$SCRIPT_DIR/color.py" rgb "$red" "$green" "$blue" --gamut "$gamut" --json) \
+    || __die "не удалось посчитать цвет (проверьте значения и --gamut)"
+  x=$(printf '%s' "$payload" | jq -r '.xy.x')
+  y=$(printf '%s' "$payload" | jq -r '.xy.y')
+
+  if [[ -z "$light" ]]; then
+    printf '%s\n' "$payload" | jq .
+    return 0
+  fi
+
+  __needKey
+  __api PUT "/clip/v2/resource/light/$light" \
+    "{\"on\":{\"on\":true},\"color\":{\"xy\":{\"x\":$x,\"y\":$y}}}"
+}
+
+# Зоны развлечений: id, имя, тип, статус, количество ламп и каналов.
+cmdAreas() {
+  __needKey
+  __api GET /clip/v2/resource/entertainment_configuration |
+    jq -r '.data[] | [.id, .metadata.name, .configuration_type, .status,
+                     (.light_services | length), (.channels | length)] | @tsv'
+}
+
+# stream [area] [seconds] [fps] [hue]
+# area можно не передавать — берётся из HUE_AREA. UUID распознаётся по формату,
+# поэтому `stream 10 25 0.5` читается как «10 секунд, 25 fps, hue 0.5».
+cmdStream() {
+  __needKey
+  [[ -n "$HUE_CLIENTKEY" ]] || __die "не задан HUE_CLIENTKEY (нужен для DTLS)"
+
+  local area="${HUE_AREA:-}"
+  local uuid_re='^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}$'
+  if [[ "${1:-}" =~ $uuid_re ]]; then
+    area="$1"
+    shift
+  fi
+
+  local seconds="${1:-5}"
+  local fps="${2:-50}"
+  local hue="${3:-0.55}"
+  [[ -n "$area" ]] || __die "не задана зона: укажите area-id или HUE_AREA"
+
+  # PSK identity = application id (официально). Запрашиваем ДО открытия зоны, чтобы
+  # не терять время после start: бридж ждёт подключения сразу.
+  local identity
+  identity=$(__appId)
+  [[ -n "$identity" ]] || identity="$HUE_KEY"
+
+  if ! __api PUT "/clip/v2/resource/entertainment_configuration/$area" '{"action":"start"}' >/dev/null; then
+    __die "не удалось открыть зону $area (проверьте id и ключ)"
+  fi
+  sleep 0.3
+
+  if [[ -x "$SCRIPT_DIR/hue_stream" ]]; then
+    # C-клиент: каждый кадр отдельным SSL_write (s_client склеивает кадры → EMSGSIZE).
+    "$SCRIPT_DIR/hue_stream" "$HUE_BRIDGE" "$identity" "$HUE_CLIENTKEY" "$area" \
+      "$seconds" "$fps" "${HUE_CHANGE_HZ:-12}" "$hue" >&2
+  else
+    printf 'hue_stream не собран, падаю на python+openssl (медленно, может терять кадры)\n' >&2
+    printf 'собрать: cc -O2 -o scripts/hue_stream scripts/hue_stream.c -lssl -lcrypto -lm\n' >&2
+    python3 "$SCRIPT_DIR/hue_stream.py" --area "$area" --seconds "$seconds" --fps "$fps" \
+      --hue "$hue" --pulse |
+      openssl s_client -dtls1_2 -connect "$HUE_BRIDGE:2100" \
+        -psk "$HUE_CLIENTKEY" -psk_identity "$identity" \
+        -cipher PSK-AES128-GCM-SHA256 -quiet 2>&1 |
+      grep -vi "psk identity" >&2 || true
+  fi
+
+  __api PUT "/clip/v2/resource/entertainment_configuration/$area" '{"action":"stop"}' >/dev/null || true
+  printf 'стрим %s c завершён; цвет ламп не восстановлен — верните состояние вручную\n' \
+    "$seconds" >&2
+  printf 'если кадры не применились — попробуйте паузу ~10 с и повтор (см. streaming.md)\n' >&2
+}
+
+main() {
+  local command="${1:-}"
+  shift || true
+
+  # Определяем bridgeid заранее: иначе предупреждение повторится в каждом подпроцессе
+  # (например, при получении application id внутри $(...)).
+  if [[ "$command" != "discover" && -z "$HUE_INSECURE" ]]; then
+    __needBridge
+    __ensureBridgeId
+  fi
+
+  case "$command" in
+    discover) cmdDiscover "$@" ;;
+    info) cmdInfo "$@" ;;
+    appid) cmdAppId "$@" ;;
+    pair) cmdPair "$@" ;;
+    get) cmdGet "$@" ;;
+    put) cmdPut "$@" ;;
+    color) cmdColor "$@" ;;
+    areas) cmdAreas "$@" ;;
+    stream) cmdStream "$@" ;;
+    *)
+      __die "команды: discover | info | appid | pair | get | put | color | areas | stream"
+      ;;
+  esac
+}
+
+main "$@"

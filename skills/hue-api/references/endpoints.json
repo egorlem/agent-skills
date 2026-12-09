@@ -1,0 +1,2070 @@
+{
+  "source": "Hue CLIP API",
+  "operations": [
+    {
+      "method": "GET",
+      "path": "/clip/v2/resource",
+      "operationId": "getResources",
+      "summary": "List resources",
+      "tags": [
+        "Resource"
+      ],
+      "success": [
+        "200"
+      ]
+    },
+    {
+      "method": "POST",
+      "path": "/api",
+      "operationId": "authenticate",
+      "summary": "Authenticate",
+      "tags": [
+        "Auth"
+      ],
+      "body": [
+        "devicetype",
+        "generateclientkey"
+      ],
+      "success": [
+        "200"
+      ]
+    },
+    {
+      "method": "GET",
+      "path": "/clip/v2/resource/behavior_instance",
+      "operationId": "getBehaviorInstances",
+      "summary": "List behavior instance.",
+      "tags": [
+        "BehaviorInstance"
+      ],
+      "success": [
+        "200"
+      ]
+    },
+    {
+      "method": "GET",
+      "path": "/clip/v2/resource/behavior_instance/{behaviorInstanceId}",
+      "operationId": "getBehaviorInstance",
+      "summary": "Get behavior instance.",
+      "tags": [
+        "BehaviorInstance"
+      ],
+      "pathParams": [
+        "behaviorInstanceId"
+      ],
+      "success": [
+        "200"
+      ]
+    },
+    {
+      "method": "PUT",
+      "path": "/clip/v2/resource/behavior_instance/{behaviorInstanceId}",
+      "operationId": "updateBehaviorInstance",
+      "summary": "Update behavior instance.",
+      "tags": [
+        "BehaviorInstance"
+      ],
+      "pathParams": [
+        "behaviorInstanceId"
+      ],
+      "body": [
+        "type",
+        "enabled",
+        "configuration",
+        "metadata"
+      ],
+      "success": [
+        "200"
+      ]
+    },
+    {
+      "method": "GET",
+      "path": "/clip/v2/resource/behavior_script",
+      "operationId": "getBehaviorScripts",
+      "summary": "List behavior script.",
+      "tags": [
+        "BehaviorScript"
+      ],
+      "success": [
+        "200"
+      ]
+    },
+    {
+      "method": "GET",
+      "path": "/clip/v2/resource/behavior_script/{behaviorScriptId}",
+      "operationId": "getBehaviorScript",
+      "summary": "Get behavior script.",
+      "tags": [
+        "BehaviorScript"
+      ],
+      "pathParams": [
+        "behaviorScriptId"
+      ],
+      "success": [
+        "200"
+      ]
+    },
+    {
+      "method": "PUT",
+      "path": "/clip/v2/resource/behavior_script/{behaviorScriptId}",
+      "operationId": "updateBehaviorScript",
+      "summary": "Update behavior script.",
+      "tags": [
+        "BehaviorScript"
+      ],
+      "pathParams": [
+        "behaviorScriptId"
+      ],
+      "body": [
+        "type"
+      ],
+      "success": [
+        "200"
+      ]
+    },
+    {
+      "method": "GET",
+      "path": "/clip/v2/resource/bell_button",
+      "operationId": "getBellButtons",
+      "summary": "List bell buttons.",
+      "tags": [
+        "BellButton"
+      ],
+      "success": [
+        "200"
+      ]
+    },
+    {
+      "method": "GET",
+      "path": "/clip/v2/resource/bell_button/{bellButtonId}",
+      "operationId": "getBellButton",
+      "summary": "Get bell button.",
+      "tags": [
+        "BellButton"
+      ],
+      "pathParams": [
+        "bellButtonId"
+      ],
+      "success": [
+        "200"
+      ]
+    },
+    {
+      "method": "PUT",
+      "path": "/clip/v2/resource/bell_button/{bellButtonId}",
+      "operationId": "updateBellButton",
+      "summary": "Update bell button.",
+      "tags": [
+        "BellButton"
+      ],
+      "pathParams": [
+        "bellButtonId"
+      ],
+      "body": [
+        "type"
+      ],
+      "success": [
+        "200"
+      ]
+    },
+    {
+      "method": "GET",
+      "path": "/clip/v2/resource/bridge",
+      "operationId": "getBridges",
+      "summary": "List bridges",
+      "tags": [
+        "Bridge"
+      ],
+      "success": [
+        "200"
+      ]
+    },
+    {
+      "method": "GET",
+      "path": "/clip/v2/resource/bridge/{bridgeId}",
+      "operationId": "getBridge",
+      "summary": "Get bridge",
+      "tags": [
+        "Bridge"
+      ],
+      "pathParams": [
+        "bridgeId"
+      ],
+      "success": [
+        "200"
+      ]
+    },
+    {
+      "method": "PUT",
+      "path": "/clip/v2/resource/bridge/{bridgeId}",
+      "operationId": "updateBridge",
+      "summary": "Update bridge",
+      "tags": [
+        "Bridge"
+      ],
+      "pathParams": [
+        "bridgeId"
+      ],
+      "body": [
+        "type"
+      ],
+      "success": [
+        "200"
+      ]
+    },
+    {
+      "method": "GET",
+      "path": "/clip/v2/resource/bridge_home",
+      "operationId": "getBridgeHomes",
+      "summary": "List bridge homes.",
+      "tags": [
+        "Bridge Home"
+      ],
+      "success": [
+        "200"
+      ]
+    },
+    {
+      "method": "GET",
+      "path": "/clip/v2/resource/bridge_home/{bridgeHomeId}",
+      "operationId": "getBridgeHome",
+      "summary": "Get bridge home.",
+      "tags": [
+        "Bridge Home"
+      ],
+      "pathParams": [
+        "bridgeHomeId"
+      ],
+      "success": [
+        "200"
+      ]
+    },
+    {
+      "method": "GET",
+      "path": "/clip/v2/resource/button",
+      "operationId": "getButtons",
+      "summary": "List buttons.",
+      "tags": [
+        "Button"
+      ],
+      "success": [
+        "200"
+      ]
+    },
+    {
+      "method": "GET",
+      "path": "/clip/v2/resource/button/{buttonId}",
+      "operationId": "getButton",
+      "summary": "Get button.",
+      "tags": [
+        "Button"
+      ],
+      "pathParams": [
+        "buttonId"
+      ],
+      "success": [
+        "200"
+      ]
+    },
+    {
+      "method": "PUT",
+      "path": "/clip/v2/resource/button/{buttonId}",
+      "operationId": "updateButton",
+      "summary": "Update button.",
+      "tags": [
+        "Button"
+      ],
+      "pathParams": [
+        "buttonId"
+      ],
+      "body": [
+        "type",
+        "metadata",
+        "button"
+      ],
+      "success": [
+        "200"
+      ]
+    },
+    {
+      "method": "GET",
+      "path": "/clip/v2/resource/camera_motion",
+      "operationId": "getCameraMotions",
+      "summary": "List camera motion sensors.",
+      "tags": [
+        "CameraMotion"
+      ],
+      "success": [
+        "200"
+      ]
+    },
+    {
+      "method": "GET",
+      "path": "/clip/v2/resource/camera_motion/{cameraMotionId}",
+      "operationId": "getCameraMotion",
+      "summary": "Get camera motion.",
+      "tags": [
+        "CameraMotion"
+      ],
+      "pathParams": [
+        "cameraMotionId"
+      ],
+      "success": [
+        "200"
+      ]
+    },
+    {
+      "method": "PUT",
+      "path": "/clip/v2/resource/camera_motion/{cameraMotionId}",
+      "operationId": "updateCameraMotion",
+      "summary": "Update camera motion.",
+      "tags": [
+        "CameraMotion"
+      ],
+      "pathParams": [
+        "cameraMotionId"
+      ],
+      "body": [
+        "type",
+        "enabled"
+      ],
+      "success": [
+        "200"
+      ]
+    },
+    {
+      "method": "GET",
+      "path": "/clip/v2/resource/contact",
+      "operationId": "getContacts",
+      "summary": "List contact sensors.",
+      "tags": [
+        "Contact"
+      ],
+      "success": [
+        "200"
+      ]
+    },
+    {
+      "method": "GET",
+      "path": "/clip/v2/resource/contact/{contactId}",
+      "operationId": "getContact",
+      "summary": "Get contact sensor.",
+      "tags": [
+        "Contact"
+      ],
+      "pathParams": [
+        "contactId"
+      ],
+      "success": [
+        "200"
+      ]
+    },
+    {
+      "method": "PUT",
+      "path": "/clip/v2/resource/contact/{contactId}",
+      "operationId": "updateContact",
+      "summary": "Update contact sensor.",
+      "tags": [
+        "Contact"
+      ],
+      "pathParams": [
+        "contactId"
+      ],
+      "body": [
+        "type",
+        "enabled"
+      ],
+      "success": [
+        "200"
+      ]
+    },
+    {
+      "method": "GET",
+      "path": "/clip/v2/resource/convenience_area_motion",
+      "operationId": "getConvenienceAreaMotions",
+      "summary": "List convenience area motion sensors.",
+      "tags": [
+        "ConvenienceAreaMotion"
+      ],
+      "success": [
+        "200"
+      ]
+    },
+    {
+      "method": "GET",
+      "path": "/clip/v2/resource/convenience_area_motion/{convenienceAreaMotionId}",
+      "operationId": "getConvenienceAreaMotion",
+      "summary": "Get convenience area motion.",
+      "tags": [
+        "ConvenienceAreaMotion"
+      ],
+      "pathParams": [
+        "convenienceAreaMotionId"
+      ],
+      "success": [
+        "200"
+      ]
+    },
+    {
+      "method": "PUT",
+      "path": "/clip/v2/resource/convenience_area_motion/{convenienceAreaMotionId}",
+      "operationId": "updateConvenienceAreaMotion",
+      "summary": "Update convenience area motion.",
+      "tags": [
+        "ConvenienceAreaMotion"
+      ],
+      "pathParams": [
+        "convenienceAreaMotionId"
+      ],
+      "body": [
+        "type",
+        "enabled"
+      ],
+      "success": [
+        "200"
+      ]
+    },
+    {
+      "method": "GET",
+      "path": "/clip/v2/resource/device",
+      "operationId": "getDevices",
+      "summary": "List devices",
+      "tags": [
+        "Device"
+      ],
+      "success": [
+        "200"
+      ]
+    },
+    {
+      "method": "DELETE",
+      "path": "/clip/v2/resource/device/{deviceId}",
+      "operationId": "deleteDevice",
+      "summary": "Delete Device",
+      "tags": [
+        "Device"
+      ],
+      "pathParams": [
+        "deviceId"
+      ],
+      "success": [
+        "200"
+      ]
+    },
+    {
+      "method": "GET",
+      "path": "/clip/v2/resource/device/{deviceId}",
+      "operationId": "getDevice",
+      "summary": "Get device",
+      "tags": [
+        "Device"
+      ],
+      "pathParams": [
+        "deviceId"
+      ],
+      "success": [
+        "200"
+      ]
+    },
+    {
+      "method": "PUT",
+      "path": "/clip/v2/resource/device/{deviceId}",
+      "operationId": "updateDevice",
+      "summary": "Update device",
+      "tags": [
+        "Device"
+      ],
+      "pathParams": [
+        "deviceId"
+      ],
+      "body": [
+        "type",
+        "metadata",
+        "identify",
+        "usertest"
+      ],
+      "success": [
+        "200"
+      ]
+    },
+    {
+      "method": "GET",
+      "path": "/clip/v2/resource/device_power",
+      "operationId": "getDevicePowers",
+      "summary": "List device powers",
+      "tags": [
+        "Device Power"
+      ],
+      "success": [
+        "200"
+      ]
+    },
+    {
+      "method": "GET",
+      "path": "/clip/v2/resource/device_power/{deviceId}",
+      "operationId": "getDevicePower",
+      "summary": "Get device power",
+      "tags": [
+        "Device Power"
+      ],
+      "pathParams": [
+        "deviceId"
+      ],
+      "success": [
+        "200"
+      ]
+    },
+    {
+      "method": "GET",
+      "path": "/clip/v2/resource/device_software_update",
+      "operationId": "getDeviceSoftwareUpdates",
+      "summary": "List device software update.",
+      "tags": [
+        "DeviceSoftwareUpdate"
+      ],
+      "success": [
+        "200"
+      ]
+    },
+    {
+      "method": "GET",
+      "path": "/clip/v2/resource/device_software_update/{deviceSoftwareUpdateId}",
+      "operationId": "getDeviceSoftwareUpdate",
+      "summary": "Get device software update.",
+      "tags": [
+        "DeviceSoftwareUpdate"
+      ],
+      "pathParams": [
+        "deviceSoftwareUpdateId"
+      ],
+      "success": [
+        "200"
+      ]
+    },
+    {
+      "method": "PUT",
+      "path": "/clip/v2/resource/device_software_update/{deviceSoftwareUpdateId}",
+      "operationId": "updateDeviceSoftwareUpdate",
+      "summary": "Update device software update.",
+      "tags": [
+        "DeviceSoftwareUpdate"
+      ],
+      "pathParams": [
+        "deviceSoftwareUpdateId"
+      ],
+      "body": [
+        "type",
+        "install"
+      ],
+      "success": [
+        "200"
+      ]
+    },
+    {
+      "method": "GET",
+      "path": "/clip/v2/resource/entertainment",
+      "operationId": "getEntertainments",
+      "summary": "List entertainment.",
+      "tags": [
+        "Entertainment"
+      ],
+      "success": [
+        "200"
+      ]
+    },
+    {
+      "method": "GET",
+      "path": "/clip/v2/resource/entertainment/{entertainmentId}",
+      "operationId": "getEntertainment",
+      "summary": "Get entertainment.",
+      "tags": [
+        "Entertainment"
+      ],
+      "pathParams": [
+        "entertainmentId"
+      ],
+      "success": [
+        "200"
+      ]
+    },
+    {
+      "method": "PUT",
+      "path": "/clip/v2/resource/entertainment/{entertainmentId}",
+      "operationId": "updateEntertainment",
+      "summary": "Update entertainment.",
+      "tags": [
+        "Entertainment"
+      ],
+      "pathParams": [
+        "entertainmentId"
+      ],
+      "body": [
+        "type"
+      ],
+      "success": [
+        "200"
+      ]
+    },
+    {
+      "method": "GET",
+      "path": "/clip/v2/resource/entertainment_configuration",
+      "operationId": "getEntertainmentConfigurations",
+      "summary": "List entertainment configuration.",
+      "tags": [
+        "EntertainmentConfiguration"
+      ],
+      "success": [
+        "200"
+      ]
+    },
+    {
+      "method": "GET",
+      "path": "/clip/v2/resource/entertainment_configuration/{entertainmentConfigurationId}",
+      "operationId": "getEntertainmentConfiguration",
+      "summary": "Get entertainment configuration.",
+      "tags": [
+        "EntertainmentConfiguration"
+      ],
+      "pathParams": [
+        "entertainmentConfigurationId"
+      ],
+      "success": [
+        "200"
+      ]
+    },
+    {
+      "method": "PUT",
+      "path": "/clip/v2/resource/entertainment_configuration/{entertainmentConfigurationId}",
+      "operationId": "updateEntertainmentConfiguration",
+      "summary": "Update entertainment configuration.",
+      "tags": [
+        "EntertainmentConfiguration"
+      ],
+      "pathParams": [
+        "entertainmentConfigurationId"
+      ],
+      "body": [
+        "type",
+        "metadata",
+        "configuration_type",
+        "action"
+      ],
+      "success": [
+        "200"
+      ]
+    },
+    {
+      "method": "GET",
+      "path": "/eventstream/clip/v2",
+      "operationId": "getEventStream",
+      "summary": "Get Events.",
+      "tags": [
+        "Event"
+      ],
+      "success": [
+        "200"
+      ]
+    },
+    {
+      "method": "GET",
+      "path": "/clip/v2/resource/geofence_client",
+      "operationId": "getGeofenceClients",
+      "summary": "List geofence client.",
+      "tags": [
+        "GeofenceClient"
+      ],
+      "success": [
+        "200"
+      ]
+    },
+    {
+      "method": "GET",
+      "path": "/clip/v2/resource/geofence_client/{geofenceClientId}",
+      "operationId": "getGeofenceClient",
+      "summary": "Get geofence client.",
+      "tags": [
+        "GeofenceClient"
+      ],
+      "pathParams": [
+        "geofenceClientId"
+      ],
+      "success": [
+        "200"
+      ]
+    },
+    {
+      "method": "PUT",
+      "path": "/clip/v2/resource/geofence_client/{geofenceClientId}",
+      "operationId": "updateGeofenceClient",
+      "summary": "Update geofence client.",
+      "tags": [
+        "GeofenceClient"
+      ],
+      "pathParams": [
+        "geofenceClientId"
+      ],
+      "body": [
+        "type",
+        "name",
+        "is_at_home"
+      ],
+      "success": [
+        "200"
+      ]
+    },
+    {
+      "method": "GET",
+      "path": "/clip/v2/resource/geolocation",
+      "operationId": "getGeolocations",
+      "summary": "List geolocation.",
+      "tags": [
+        "Geolocation"
+      ],
+      "success": [
+        "200"
+      ]
+    },
+    {
+      "method": "GET",
+      "path": "/clip/v2/resource/geolocation/{geolocationId}",
+      "operationId": "getGeolocation",
+      "summary": "Get geolocation.",
+      "tags": [
+        "Geolocation"
+      ],
+      "pathParams": [
+        "geolocationId"
+      ],
+      "success": [
+        "200"
+      ]
+    },
+    {
+      "method": "PUT",
+      "path": "/clip/v2/resource/geolocation/{geolocationId}",
+      "operationId": "updateGeolocation",
+      "summary": "Update geolocation.",
+      "tags": [
+        "Geolocation"
+      ],
+      "pathParams": [
+        "geolocationId"
+      ],
+      "body": [
+        "type"
+      ],
+      "success": [
+        "200"
+      ]
+    },
+    {
+      "method": "GET",
+      "path": "/clip/v2/resource/grouped_light",
+      "operationId": "getGroupedLights",
+      "summary": "List grouped lights",
+      "tags": [
+        "GroupedLight"
+      ],
+      "success": [
+        "200"
+      ]
+    },
+    {
+      "method": "GET",
+      "path": "/clip/v2/resource/grouped_light/{groupedLightId}",
+      "operationId": "getGroupedLight",
+      "summary": "Get grouped light",
+      "tags": [
+        "GroupedLight"
+      ],
+      "pathParams": [
+        "groupedLightId"
+      ],
+      "success": [
+        "200"
+      ]
+    },
+    {
+      "method": "PUT",
+      "path": "/clip/v2/resource/grouped_light/{groupedLightId}",
+      "operationId": "updateGroupedLight",
+      "summary": "Update grouped light",
+      "tags": [
+        "GroupedLight"
+      ],
+      "pathParams": [
+        "groupedLightId"
+      ],
+      "body": [
+        "type",
+        "on",
+        "dimming",
+        "dimming_delta",
+        "color_temperature",
+        "color_temperature_delta",
+        "color",
+        "alert",
+        "signaling",
+        "dynamics"
+      ],
+      "success": [
+        "200"
+      ]
+    },
+    {
+      "method": "GET",
+      "path": "/clip/v2/resource/grouped_light_level",
+      "operationId": "getGroupedLightLevels",
+      "summary": "List grouped light level sensors.",
+      "tags": [
+        "GroupedLightLevel"
+      ],
+      "success": [
+        "200"
+      ]
+    },
+    {
+      "method": "GET",
+      "path": "/clip/v2/resource/grouped_light_level/{groupedLightLevelId}",
+      "operationId": "getGroupedLightLevel",
+      "summary": "Get grouped light level.",
+      "tags": [
+        "GroupedLightLevel"
+      ],
+      "pathParams": [
+        "groupedLightLevelId"
+      ],
+      "success": [
+        "200"
+      ]
+    },
+    {
+      "method": "PUT",
+      "path": "/clip/v2/resource/grouped_light_level/{groupedLightLevelId}",
+      "operationId": "updateGroupedLightLevel",
+      "summary": "Update grouped light level.",
+      "tags": [
+        "GroupedLightLevel"
+      ],
+      "pathParams": [
+        "groupedLightLevelId"
+      ],
+      "body": [
+        "type"
+      ],
+      "success": [
+        "200"
+      ]
+    },
+    {
+      "method": "GET",
+      "path": "/clip/v2/resource/grouped_motion",
+      "operationId": "getGroupedMotions",
+      "summary": "List grouped motion sensors.",
+      "tags": [
+        "GroupedMotion"
+      ],
+      "success": [
+        "200"
+      ]
+    },
+    {
+      "method": "GET",
+      "path": "/clip/v2/resource/grouped_motion/{groupedMotionId}",
+      "operationId": "getGroupedMotion",
+      "summary": "Get grouped motion.",
+      "tags": [
+        "GroupedMotion"
+      ],
+      "pathParams": [
+        "groupedMotionId"
+      ],
+      "success": [
+        "200"
+      ]
+    },
+    {
+      "method": "PUT",
+      "path": "/clip/v2/resource/grouped_motion/{groupedMotionId}",
+      "operationId": "updateGroupedMotion",
+      "summary": "Update grouped motion.",
+      "tags": [
+        "GroupedMotion"
+      ],
+      "pathParams": [
+        "groupedMotionId"
+      ],
+      "body": [
+        "type"
+      ],
+      "success": [
+        "200"
+      ]
+    },
+    {
+      "method": "GET",
+      "path": "/clip/v2/resource/homekit",
+      "operationId": "getHomekits",
+      "summary": "List HomeKit.",
+      "tags": [
+        "Homekit"
+      ],
+      "success": [
+        "200"
+      ]
+    },
+    {
+      "method": "GET",
+      "path": "/clip/v2/resource/homekit/{homekitId}",
+      "operationId": "getHomekit",
+      "summary": "Get homekit.",
+      "tags": [
+        "Homekit"
+      ],
+      "pathParams": [
+        "homekitId"
+      ],
+      "success": [
+        "200"
+      ]
+    },
+    {
+      "method": "PUT",
+      "path": "/clip/v2/resource/homekit/{homekitId}",
+      "operationId": "updateHomekit",
+      "summary": "Update homekit.",
+      "tags": [
+        "Homekit"
+      ],
+      "pathParams": [
+        "homekitId"
+      ],
+      "body": [
+        "type",
+        "action"
+      ],
+      "success": [
+        "200"
+      ]
+    },
+    {
+      "method": "GET",
+      "path": "/clip/v2/resource/light",
+      "operationId": "getLights",
+      "summary": "List lights.",
+      "tags": [
+        "Light"
+      ],
+      "success": [
+        "200"
+      ]
+    },
+    {
+      "method": "GET",
+      "path": "/clip/v2/resource/light/{lightId}",
+      "operationId": "getLight",
+      "summary": "Get light",
+      "tags": [
+        "Light"
+      ],
+      "pathParams": [
+        "lightId"
+      ],
+      "success": [
+        "200"
+      ]
+    },
+    {
+      "method": "PUT",
+      "path": "/clip/v2/resource/light/{lightId}",
+      "operationId": "updateLight",
+      "summary": "Update light",
+      "tags": [
+        "Light"
+      ],
+      "pathParams": [
+        "lightId"
+      ],
+      "body": [
+        "type",
+        "on",
+        "dimming",
+        "dimming_delta",
+        "color_temperature",
+        "color_temperature_delta",
+        "color",
+        "dynamics",
+        "alert",
+        "signaling",
+        "mode",
+        "gradient",
+        "effects",
+        "effects_v2",
+        "timed_effects",
+        "powerup"
+      ],
+      "success": [
+        "200"
+      ]
+    },
+    {
+      "method": "GET",
+      "path": "/clip/v2/resource/light_level",
+      "operationId": "getLightLevels",
+      "summary": "List light levels.",
+      "tags": [
+        "LightLevel"
+      ],
+      "success": [
+        "200"
+      ]
+    },
+    {
+      "method": "GET",
+      "path": "/clip/v2/resource/light_level/{lightId}",
+      "operationId": "getLightLevel",
+      "summary": "Get light",
+      "tags": [
+        "LightLevel"
+      ],
+      "pathParams": [
+        "lightId"
+      ],
+      "success": [
+        "200"
+      ]
+    },
+    {
+      "method": "PUT",
+      "path": "/clip/v2/resource/light_level/{lightId}",
+      "operationId": "updateLightLevel",
+      "summary": "Update light",
+      "tags": [
+        "LightLevel"
+      ],
+      "pathParams": [
+        "lightId"
+      ],
+      "body": [
+        "type",
+        "enabled"
+      ],
+      "success": [
+        "200"
+      ]
+    },
+    {
+      "method": "GET",
+      "path": "/clip/v2/resource/matter",
+      "operationId": "getMatters",
+      "summary": "List Matter.",
+      "tags": [
+        "Matter"
+      ],
+      "success": [
+        "200"
+      ]
+    },
+    {
+      "method": "GET",
+      "path": "/clip/v2/resource/matter/{matterId}",
+      "operationId": "getMatter",
+      "summary": "Get matter.",
+      "tags": [
+        "Matter"
+      ],
+      "pathParams": [
+        "matterId"
+      ],
+      "success": [
+        "200"
+      ]
+    },
+    {
+      "method": "PUT",
+      "path": "/clip/v2/resource/matter/{matterId}",
+      "operationId": "updateMatter",
+      "summary": "Update matter.",
+      "tags": [
+        "Matter"
+      ],
+      "pathParams": [
+        "matterId"
+      ],
+      "body": [
+        "type",
+        "action"
+      ],
+      "success": [
+        "200"
+      ]
+    },
+    {
+      "method": "GET",
+      "path": "/clip/v2/resource/matter_fabric",
+      "operationId": "getMatterFabrics",
+      "summary": "List Matter fabric.",
+      "tags": [
+        "MatterFabric"
+      ],
+      "success": [
+        "200"
+      ]
+    },
+    {
+      "method": "GET",
+      "path": "/clip/v2/resource/matter_fabric/{matterFabricId}",
+      "operationId": "getMatterFabric",
+      "summary": "Get matter fabric.",
+      "tags": [
+        "MatterFabric"
+      ],
+      "pathParams": [
+        "matterFabricId"
+      ],
+      "success": [
+        "200"
+      ]
+    },
+    {
+      "method": "PUT",
+      "path": "/clip/v2/resource/matter_fabric/{matterFabricId}",
+      "operationId": "updateMatterFabric",
+      "summary": "Update matter fabric.",
+      "tags": [
+        "MatterFabric"
+      ],
+      "pathParams": [
+        "matterFabricId"
+      ],
+      "body": [
+        "type"
+      ],
+      "success": [
+        "200"
+      ]
+    },
+    {
+      "method": "GET",
+      "path": "/clip/v2/resource/motion",
+      "operationId": "getMotionSensors",
+      "summary": "List motion sensors.",
+      "tags": [
+        "Motion"
+      ],
+      "success": [
+        "200"
+      ]
+    },
+    {
+      "method": "GET",
+      "path": "/clip/v2/resource/motion/{motionId}",
+      "operationId": "getMotionSensor",
+      "summary": "Get motion sensor.",
+      "tags": [
+        "Motion"
+      ],
+      "pathParams": [
+        "motionId"
+      ],
+      "success": [
+        "200"
+      ]
+    },
+    {
+      "method": "PUT",
+      "path": "/clip/v2/resource/motion/{motionId}",
+      "operationId": "updateMotionSensor",
+      "summary": "Update Motion Sensor",
+      "tags": [
+        "Motion"
+      ],
+      "pathParams": [
+        "motionId"
+      ],
+      "body": [
+        "type",
+        "enabled",
+        "sensitivity"
+      ],
+      "success": [
+        "200"
+      ]
+    },
+    {
+      "method": "GET",
+      "path": "/clip/v2/resource/motion_area_candidate",
+      "operationId": "getMotionAreaCandidates",
+      "summary": "List motion area candidates.",
+      "tags": [
+        "MotionAreaCandidate"
+      ],
+      "success": [
+        "200"
+      ]
+    },
+    {
+      "method": "GET",
+      "path": "/clip/v2/resource/motion_area_candidate/{motionAreaCandidateId}",
+      "operationId": "getMotionAreaCandidate",
+      "summary": "Get motion area candidate.",
+      "tags": [
+        "MotionAreaCandidate"
+      ],
+      "pathParams": [
+        "motionAreaCandidateId"
+      ],
+      "success": [
+        "200"
+      ]
+    },
+    {
+      "method": "PUT",
+      "path": "/clip/v2/resource/motion_area_candidate/{motionAreaCandidateId}",
+      "operationId": "updateMotionAreaCandidate",
+      "summary": "Update motion area candidate.",
+      "tags": [
+        "MotionAreaCandidate"
+      ],
+      "pathParams": [
+        "motionAreaCandidateId"
+      ],
+      "body": [
+        "type"
+      ],
+      "success": [
+        "200"
+      ]
+    },
+    {
+      "method": "GET",
+      "path": "/clip/v2/resource/motion_area_configuration",
+      "operationId": "getMotionAreaConfigurations",
+      "summary": "List motion area configurations.",
+      "tags": [
+        "MotionAreaConfiguration"
+      ],
+      "success": [
+        "200"
+      ]
+    },
+    {
+      "method": "GET",
+      "path": "/clip/v2/resource/motion_area_configuration/{motionAreaConfigurationId}",
+      "operationId": "getMotionAreaConfiguration",
+      "summary": "Get motion area configuration.",
+      "tags": [
+        "MotionAreaConfiguration"
+      ],
+      "pathParams": [
+        "motionAreaConfigurationId"
+      ],
+      "success": [
+        "200"
+      ]
+    },
+    {
+      "method": "PUT",
+      "path": "/clip/v2/resource/motion_area_configuration/{motionAreaConfigurationId}",
+      "operationId": "updateMotionAreaConfiguration",
+      "summary": "Update motion area configuration.",
+      "tags": [
+        "MotionAreaConfiguration"
+      ],
+      "pathParams": [
+        "motionAreaConfigurationId"
+      ],
+      "body": [
+        "type",
+        "enabled"
+      ],
+      "success": [
+        "200"
+      ]
+    },
+    {
+      "method": "GET",
+      "path": "/clip/v2/resource/relative_rotary",
+      "operationId": "getRelativeRotaries",
+      "summary": "List relative rotary controls.",
+      "tags": [
+        "RelativeRotary"
+      ],
+      "success": [
+        "200"
+      ]
+    },
+    {
+      "method": "GET",
+      "path": "/clip/v2/resource/relative_rotary/{relativeRotaryId}",
+      "operationId": "getRelativeRotary",
+      "summary": "Get relative rotary.",
+      "tags": [
+        "RelativeRotary"
+      ],
+      "pathParams": [
+        "relativeRotaryId"
+      ],
+      "success": [
+        "200"
+      ]
+    },
+    {
+      "method": "PUT",
+      "path": "/clip/v2/resource/relative_rotary/{relativeRotaryId}",
+      "operationId": "updateRelativeRotary",
+      "summary": "Update relative rotary.",
+      "tags": [
+        "RelativeRotary"
+      ],
+      "pathParams": [
+        "relativeRotaryId"
+      ],
+      "body": [
+        "type"
+      ],
+      "success": [
+        "200"
+      ]
+    },
+    {
+      "method": "GET",
+      "path": "/clip/v2/resource/room",
+      "operationId": "getRooms",
+      "summary": "List rooms",
+      "tags": [
+        "Room"
+      ],
+      "success": [
+        "200"
+      ]
+    },
+    {
+      "method": "POST",
+      "path": "/clip/v2/resource/room",
+      "operationId": "createRoom",
+      "summary": "Create room",
+      "tags": [
+        "Room"
+      ],
+      "body": [
+        "type",
+        "children",
+        "metadata"
+      ],
+      "success": [
+        "200"
+      ]
+    },
+    {
+      "method": "DELETE",
+      "path": "/clip/v2/resource/room/{roomId}",
+      "operationId": "deleteRoom",
+      "summary": "Delete room",
+      "tags": [
+        "Room"
+      ],
+      "pathParams": [
+        "roomId"
+      ],
+      "success": [
+        "200"
+      ]
+    },
+    {
+      "method": "GET",
+      "path": "/clip/v2/resource/room/{roomId}",
+      "operationId": "getRoom",
+      "summary": "Get room.",
+      "tags": [
+        "Room"
+      ],
+      "pathParams": [
+        "roomId"
+      ],
+      "success": [
+        "200"
+      ]
+    },
+    {
+      "method": "PUT",
+      "path": "/clip/v2/resource/room/{roomId}",
+      "operationId": "updateRoom",
+      "summary": "Update room",
+      "tags": [
+        "Room"
+      ],
+      "pathParams": [
+        "roomId"
+      ],
+      "body": [
+        "type",
+        "children",
+        "metadata"
+      ],
+      "success": [
+        "200"
+      ]
+    },
+    {
+      "method": "GET",
+      "path": "/clip/v2/resource/scene",
+      "operationId": "getScenes",
+      "summary": "List scenes",
+      "tags": [
+        "Scene"
+      ],
+      "success": [
+        "200"
+      ]
+    },
+    {
+      "method": "POST",
+      "path": "/clip/v2/resource/scene",
+      "operationId": "createScene",
+      "summary": "Create a new scene",
+      "tags": [
+        "Scene"
+      ],
+      "body": [
+        "type",
+        "actions",
+        "metadata",
+        "group",
+        "palette",
+        "speed",
+        "auto_dynamic"
+      ],
+      "success": [
+        "200"
+      ]
+    },
+    {
+      "method": "DELETE",
+      "path": "/clip/v2/resource/scene/{sceneId}",
+      "operationId": "deleteScene",
+      "summary": "Delete a scene",
+      "tags": [
+        "Scene"
+      ],
+      "pathParams": [
+        "sceneId"
+      ],
+      "success": [
+        "200"
+      ]
+    },
+    {
+      "method": "GET",
+      "path": "/clip/v2/resource/scene/{sceneId}",
+      "operationId": "getScene",
+      "summary": "Get a scene",
+      "tags": [
+        "Scene"
+      ],
+      "pathParams": [
+        "sceneId"
+      ],
+      "success": [
+        "200"
+      ]
+    },
+    {
+      "method": "PUT",
+      "path": "/clip/v2/resource/scene/{sceneId}",
+      "operationId": "updateScene",
+      "summary": "Update a scene",
+      "tags": [
+        "Scene"
+      ],
+      "pathParams": [
+        "sceneId"
+      ],
+      "body": [
+        "type",
+        "actions",
+        "recall",
+        "metadata",
+        "palette",
+        "speed",
+        "auto_dynamic"
+      ],
+      "success": [
+        "200"
+      ]
+    },
+    {
+      "method": "GET",
+      "path": "/clip/v2/resource/security_area_motion",
+      "operationId": "getSecurityAreaMotions",
+      "summary": "List security area motion sensors.",
+      "tags": [
+        "SecurityAreaMotion"
+      ],
+      "success": [
+        "200"
+      ]
+    },
+    {
+      "method": "GET",
+      "path": "/clip/v2/resource/security_area_motion/{securityAreaMotionId}",
+      "operationId": "getSecurityAreaMotion",
+      "summary": "Get security area motion.",
+      "tags": [
+        "SecurityAreaMotion"
+      ],
+      "pathParams": [
+        "securityAreaMotionId"
+      ],
+      "success": [
+        "200"
+      ]
+    },
+    {
+      "method": "PUT",
+      "path": "/clip/v2/resource/security_area_motion/{securityAreaMotionId}",
+      "operationId": "updateSecurityAreaMotion",
+      "summary": "Update security area motion.",
+      "tags": [
+        "SecurityAreaMotion"
+      ],
+      "pathParams": [
+        "securityAreaMotionId"
+      ],
+      "body": [
+        "type",
+        "enabled"
+      ],
+      "success": [
+        "200"
+      ]
+    },
+    {
+      "method": "GET",
+      "path": "/clip/v2/resource/service_group",
+      "operationId": "getServiceGroups",
+      "summary": "List service group.",
+      "tags": [
+        "ServiceGroup"
+      ],
+      "success": [
+        "200"
+      ]
+    },
+    {
+      "method": "GET",
+      "path": "/clip/v2/resource/service_group/{serviceGroupId}",
+      "operationId": "getServiceGroup",
+      "summary": "Get service group.",
+      "tags": [
+        "ServiceGroup"
+      ],
+      "pathParams": [
+        "serviceGroupId"
+      ],
+      "success": [
+        "200"
+      ]
+    },
+    {
+      "method": "PUT",
+      "path": "/clip/v2/resource/service_group/{serviceGroupId}",
+      "operationId": "updateServiceGroup",
+      "summary": "Update service group.",
+      "tags": [
+        "ServiceGroup"
+      ],
+      "pathParams": [
+        "serviceGroupId"
+      ],
+      "body": [
+        "type",
+        "services"
+      ],
+      "success": [
+        "200"
+      ]
+    },
+    {
+      "method": "GET",
+      "path": "/clip/v2/resource/smart_scene",
+      "operationId": "getSmartScenes",
+      "summary": "List smart scenes",
+      "tags": [
+        "Smart Scene"
+      ],
+      "success": [
+        "200"
+      ]
+    },
+    {
+      "method": "POST",
+      "path": "/clip/v2/resource/smart_scene",
+      "operationId": "createSmartScene",
+      "summary": "Create a new smart scene",
+      "tags": [
+        "Smart Scene"
+      ],
+      "body": [
+        "type",
+        "metadata",
+        "group",
+        "week_timeslots",
+        "transition_duration",
+        "recall"
+      ],
+      "success": [
+        "200"
+      ]
+    },
+    {
+      "method": "DELETE",
+      "path": "/clip/v2/resource/smart_scene/{sceneId}",
+      "operationId": "deleteSmartScene",
+      "summary": "Delete a smart scene",
+      "tags": [
+        "Smart Scene"
+      ],
+      "pathParams": [
+        "sceneId"
+      ],
+      "success": [
+        "200"
+      ]
+    },
+    {
+      "method": "GET",
+      "path": "/clip/v2/resource/smart_scene/{sceneId}",
+      "operationId": "getSmartScene",
+      "summary": "Get a smart scene",
+      "tags": [
+        "Smart Scene"
+      ],
+      "pathParams": [
+        "sceneId"
+      ],
+      "success": [
+        "200"
+      ]
+    },
+    {
+      "method": "PUT",
+      "path": "/clip/v2/resource/smart_scene/{sceneId}",
+      "operationId": "updateSmartScene",
+      "summary": "Update a smart scene",
+      "tags": [
+        "Smart Scene"
+      ],
+      "pathParams": [
+        "sceneId"
+      ],
+      "body": [
+        "type",
+        "metadata",
+        "week_timeslots",
+        "transition_duration",
+        "recall"
+      ],
+      "success": [
+        "200"
+      ]
+    },
+    {
+      "method": "GET",
+      "path": "/clip/v2/resource/speaker",
+      "operationId": "getSpeakers",
+      "summary": "List speaker.",
+      "tags": [
+        "Speaker"
+      ],
+      "success": [
+        "200"
+      ]
+    },
+    {
+      "method": "GET",
+      "path": "/clip/v2/resource/speaker/{speakerId}",
+      "operationId": "getSpeaker",
+      "summary": "Get speaker.",
+      "tags": [
+        "Speaker"
+      ],
+      "pathParams": [
+        "speakerId"
+      ],
+      "success": [
+        "200"
+      ]
+    },
+    {
+      "method": "PUT",
+      "path": "/clip/v2/resource/speaker/{speakerId}",
+      "operationId": "updateSpeaker",
+      "summary": "Update speaker.",
+      "tags": [
+        "Speaker"
+      ],
+      "pathParams": [
+        "speakerId"
+      ],
+      "body": [
+        "type"
+      ],
+      "success": [
+        "200"
+      ]
+    },
+    {
+      "method": "GET",
+      "path": "/clip/v2/resource/tamper",
+      "operationId": "getTampers",
+      "summary": "List tamper sensors.",
+      "tags": [
+        "Tamper"
+      ],
+      "success": [
+        "200"
+      ]
+    },
+    {
+      "method": "GET",
+      "path": "/clip/v2/resource/tamper/{tamperId}",
+      "operationId": "getTamper",
+      "summary": "Get tamper sensor.",
+      "tags": [
+        "Tamper"
+      ],
+      "pathParams": [
+        "tamperId"
+      ],
+      "success": [
+        "200"
+      ]
+    },
+    {
+      "method": "PUT",
+      "path": "/clip/v2/resource/tamper/{tamperId}",
+      "operationId": "updateTamper",
+      "summary": "Update tamper sensor.",
+      "tags": [
+        "Tamper"
+      ],
+      "pathParams": [
+        "tamperId"
+      ],
+      "body": [
+        "type"
+      ],
+      "success": [
+        "200"
+      ]
+    },
+    {
+      "method": "GET",
+      "path": "/clip/v2/resource/temperature",
+      "operationId": "getTemperatures",
+      "summary": "List temperatures",
+      "tags": [
+        "Temperature"
+      ],
+      "success": [
+        "200"
+      ]
+    },
+    {
+      "method": "GET",
+      "path": "/clip/v2/resource/temperature/{temperatureId}",
+      "operationId": "getTemperature",
+      "summary": "Get temperature sensor information",
+      "tags": [
+        "Temperature"
+      ],
+      "pathParams": [
+        "temperatureId"
+      ],
+      "success": [
+        "200"
+      ]
+    },
+    {
+      "method": "PUT",
+      "path": "/clip/v2/resource/temperature/{temperatureId}",
+      "operationId": "updateTemperature",
+      "summary": "Update temperature sensor",
+      "tags": [
+        "Temperature"
+      ],
+      "pathParams": [
+        "temperatureId"
+      ],
+      "body": [
+        "type",
+        "enabled"
+      ],
+      "success": [
+        "200"
+      ]
+    },
+    {
+      "method": "GET",
+      "path": "/clip/v2/resource/wifi_connectivity",
+      "operationId": "getWifiConnectivities",
+      "summary": "List WiFi connectivity.",
+      "tags": [
+        "WifiConnectivity"
+      ],
+      "success": [
+        "200"
+      ]
+    },
+    {
+      "method": "GET",
+      "path": "/clip/v2/resource/wifi_connectivity/{wifiConnectivityId}",
+      "operationId": "getWifiConnectivity",
+      "summary": "Get WiFi connectivity.",
+      "tags": [
+        "WifiConnectivity"
+      ],
+      "pathParams": [
+        "wifiConnectivityId"
+      ],
+      "success": [
+        "200"
+      ]
+    },
+    {
+      "method": "PUT",
+      "path": "/clip/v2/resource/wifi_connectivity/{wifiConnectivityId}",
+      "operationId": "updateWifiConnectivity",
+      "summary": "Update WiFi connectivity.",
+      "tags": [
+        "WifiConnectivity"
+      ],
+      "pathParams": [
+        "wifiConnectivityId"
+      ],
+      "body": [
+        "type"
+      ],
+      "success": [
+        "200"
+      ]
+    },
+    {
+      "method": "GET",
+      "path": "/clip/v2/resource/zgp_connectivity",
+      "operationId": "getZgpConnectivities",
+      "summary": "List ZGP connectivity.",
+      "tags": [
+        "ZgpConnectivity"
+      ],
+      "success": [
+        "200"
+      ]
+    },
+    {
+      "method": "GET",
+      "path": "/clip/v2/resource/zgp_connectivity/{zgpConnectivityId}",
+      "operationId": "getZgpConnectivity",
+      "summary": "Get ZGP connectivity.",
+      "tags": [
+        "ZgpConnectivity"
+      ],
+      "pathParams": [
+        "zgpConnectivityId"
+      ],
+      "success": [
+        "200"
+      ]
+    },
+    {
+      "method": "PUT",
+      "path": "/clip/v2/resource/zgp_connectivity/{zgpConnectivityId}",
+      "operationId": "updateZgpConnectivity",
+      "summary": "Update ZGP connectivity.",
+      "tags": [
+        "ZgpConnectivity"
+      ],
+      "pathParams": [
+        "zgpConnectivityId"
+      ],
+      "body": [
+        "type"
+      ],
+      "success": [
+        "200"
+      ]
+    },
+    {
+      "method": "GET",
+      "path": "/clip/v2/resource/zigbee_connectivity",
+      "operationId": "getZigbeeConnectivities",
+      "summary": "List zigbee connectivity.",
+      "tags": [
+        "ZigbeeConnectivity"
+      ],
+      "success": [
+        "200"
+      ]
+    },
+    {
+      "method": "GET",
+      "path": "/clip/v2/resource/zigbee_connectivity/{zigbeeConnectivityId}",
+      "operationId": "getZigbeeConnectivity",
+      "summary": "Get zigbee connectivity.",
+      "tags": [
+        "ZigbeeConnectivity"
+      ],
+      "pathParams": [
+        "zigbeeConnectivityId"
+      ],
+      "success": [
+        "200"
+      ]
+    },
+    {
+      "method": "PUT",
+      "path": "/clip/v2/resource/zigbee_connectivity/{zigbeeConnectivityId}",
+      "operationId": "updateZigbeeConnectivity",
+      "summary": "Update zigbee connectivity.",
+      "tags": [
+        "ZigbeeConnectivity"
+      ],
+      "pathParams": [
+        "zigbeeConnectivityId"
+      ],
+      "body": [
+        "type",
+        "channel"
+      ],
+      "success": [
+        "200"
+      ]
+    },
+    {
+      "method": "GET",
+      "path": "/clip/v2/resource/zigbee_device_discovery",
+      "operationId": "getZigbeeDeviceDiscoveries",
+      "summary": "List zigbee device discovery.",
+      "tags": [
+        "ZigbeeDeviceDiscovery"
+      ],
+      "success": [
+        "200"
+      ]
+    },
+    {
+      "method": "GET",
+      "path": "/clip/v2/resource/zigbee_device_discovery/{zigbeeDeviceDiscoveryId}",
+      "operationId": "getZigbeeDeviceDiscovery",
+      "summary": "Get zigbee device discovery.",
+      "tags": [
+        "ZigbeeDeviceDiscovery"
+      ],
+      "pathParams": [
+        "zigbeeDeviceDiscoveryId"
+      ],
+      "success": [
+        "200"
+      ]
+    },
+    {
+      "method": "PUT",
+      "path": "/clip/v2/resource/zigbee_device_discovery/{zigbeeDeviceDiscoveryId}",
+      "operationId": "updateZigbeeDeviceDiscovery",
+      "summary": "Update zigbee device discovery.",
+      "tags": [
+        "ZigbeeDeviceDiscovery"
+      ],
+      "pathParams": [
+        "zigbeeDeviceDiscoveryId"
+      ],
+      "body": [
+        "type",
+        "action"
+      ],
+      "success": [
+        "200"
+      ]
+    },
+    {
+      "method": "GET",
+      "path": "/clip/v2/resource/zone",
+      "operationId": "getZones",
+      "summary": "List zones",
+      "tags": [
+        "Zone"
+      ],
+      "success": [
+        "200"
+      ]
+    },
+    {
+      "method": "POST",
+      "path": "/clip/v2/resource/zone",
+      "operationId": "createZone",
+      "summary": "Create zone",
+      "tags": [
+        "Zone"
+      ],
+      "body": [
+        "type",
+        "children",
+        "metadata"
+      ],
+      "success": [
+        "200"
+      ]
+    },
+    {
+      "method": "DELETE",
+      "path": "/clip/v2/resource/zone/{zoneId}",
+      "operationId": "deleteZone",
+      "summary": "Delete Zone",
+      "tags": [
+        "Zone"
+      ],
+      "pathParams": [
+        "zoneId"
+      ],
+      "success": [
+        "200"
+      ]
+    },
+    {
+      "method": "GET",
+      "path": "/clip/v2/resource/zone/{zoneId}",
+      "operationId": "getZone",
+      "summary": "Get Zone.",
+      "tags": [
+        "Zone"
+      ],
+      "pathParams": [
+        "zoneId"
+      ],
+      "success": [
+        "200"
+      ]
+    },
+    {
+      "method": "PUT",
+      "path": "/clip/v2/resource/zone/{zoneId}",
+      "operationId": "updateZone",
+      "summary": "Update Zone",
+      "tags": [
+        "Zone"
+      ],
+      "pathParams": [
+        "zoneId"
+      ],
+      "body": [
+        "type",
+        "children",
+        "metadata"
+      ],
+      "success": [
+        "200"
+      ]
+    }
+  ]
+}
