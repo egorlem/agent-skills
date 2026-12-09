@@ -1,5 +1,6 @@
 ---
 name: hue-api
+version: 0.0.0
 description: Work with Philips Hue bridges locally — find the bridge, create and rotate app keys, read and control lights, rooms, zones and scenes over the CLIP v2 REST API, and push low-latency entertainment frames over DTLS for music or screen sync. Use when controlling Hue lamps, writing or debugging Hue API calls, or building music-reactive lighting.
 ---
 
