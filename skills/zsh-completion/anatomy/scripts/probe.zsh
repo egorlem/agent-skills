@@ -55,6 +55,7 @@ emulate -L zsh
 setopt extendedglob
 
 typeset -g SCRIPT_NAME=${0:t}
+source "${0:A:h}/lib/anatomy.zsh"
 
 # ---------------------------------------------------------------------------
 # Состояние
@@ -137,57 +138,8 @@ __prepare_outdir() {
 }
 
 # ---------------------------------------------------------------------------
-# Запуск
+# Запуск, чистка, хэш — в lib/ (run.zsh, clean.zsh, hash.zsh).
 # ---------------------------------------------------------------------------
-
-# Запуск с ограничением по времени: timeout/gtimeout в macOS нет, поэтому
-# сторожевой процесс усыпляем на OPT_LIMIT и убиваем цель, если не ответила.
-__run() {
-  local outf=$1 errf=$2
-  shift 2
-
-  ( cd -- "$RUNCWD" 2>/dev/null || exit 1
-    export LC_ALL=C LANG=C NO_COLOR=1 TERM=dumb COLUMNS=200
-    export PAGER=cat GIT_PAGER=cat MANPAGER=cat
-    exec "$@" ) >$outf 2>$errf &
-  local pid=$!
-  ( sleep $OPT_LIMIT; kill -TERM $pid 2>/dev/null ) &
-  local watchdog=$!
-
-  wait $pid
-  local -i rc=$?
-
-  kill -TERM $watchdog 2>/dev/null
-  wait $watchdog 2>/dev/null
-
-  return $rc
-}
-
-# Механическая чистка: overstrike man-страниц, CR, BEL, ANSI.
-__clean() {
-  local f=$1 text
-  text=$(<$f)
-  if [[ $text == *$'\b'* ]] && (( $+commands[col] )); then
-    print -rn -- "$text" | col -bx > $f
-  else
-    text=${text//$'\b'/}
-    text=${text//$'\r'/}
-    text=${text//$'\a'/}
-    text=${text//$'\e'\[[0-9;?]#[A-Za-z~]/}
-    print -rn -- "$text" > $f
-  fi
-}
-
-__hash_of() {
-  local f=$1
-  if (( $+commands[shasum] )); then
-    shasum -a 256 < $f | cut -d' ' -f1
-  elif (( $+commands[sha256sum] )); then
-    sha256sum < $f | cut -d' ' -f1
-  else
-    print -r -- '-'
-  fi
-}
 
 # ---------------------------------------------------------------------------
 # Сбор: все флаги, каждая попытка — строка в ROWS
@@ -203,7 +155,7 @@ __collect() {
     errf=$WORKDIR/$i.err
     body=$WORKDIR/$i.body
 
-    __run $outf $errf "${(@)BASE}" "$flag"
+    lib_run "$RUNCWD" $outf $errf $OPT_LIMIT "${(@)BASE}" "$flag"
     rc=$?
     out_bytes=$(wc -c < $outf | tr -d ' ')
     err_bytes=$(wc -c < $errf | tr -d ' ')
@@ -211,9 +163,9 @@ __collect() {
     # Тело: сначала stdout, потом stderr — потоки сохранены раздельно, чтобы
     # было видно, куда команда пишет (у openssl вся справка в stderr).
     cat $outf $errf > $body
-    __clean $body
+    lib_clean_file $body
 
-    h=$(__hash_of $body)
+    h=$(lib_sha256_file $body)
     ROWS+=("${(j: :)BASE} $flag"$'\t'$rc$'\t'$out_bytes$'\t'$err_bytes$'\t'$h$'\t'$body)
   done
 }
@@ -283,15 +235,8 @@ __main() {
   trap 'rm -rf -- "$WORKDIR"' EXIT INT TERM
 
   # Мягкая проверка согласованности: дерево уже собрано другим флагом.
-  local flagfile="${OUTDIR:h}/flag"
-  if (( ${#OPT_USER_FLAGS} == 1 )) && [[ -f $flagfile ]]; then
-    local known
-    known=$(<$flagfile)
-    known=${known##[[:space:]]#}
-    known=${known%%[[:space:]]#}
-    if [[ $known != $OPT_USER_FLAGS[1] ]]; then
-      print -u2 "probe.zsh: внимание: дерево ${OUTDIR:h} собрано флагом $known, сейчас $OPT_USER_FLAGS[1]"
-    fi
+  if (( ${#OPT_USER_FLAGS} == 1 )) && lib_flagfile_differs "${OUTDIR:h}" "$OPT_USER_FLAGS[1]"; then
+    print -u2 "probe.zsh: внимание: дерево ${OUTDIR:h} собрано флагом $(lib_flagfile_get "${OUTDIR:h}"), сейчас $OPT_USER_FLAGS[1]"
   fi
 
   __collect

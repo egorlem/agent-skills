@@ -51,6 +51,7 @@ setopt extendedglob
 
 typeset -g SCRIPT_NAME=${0:t}
 typeset -g SELF=${0:A:h}
+source "$SELF/lib/anatomy.zsh"
 
 typeset -g  DIR=''
 typeset -g  CMD=''
@@ -69,32 +70,7 @@ __usage() {
   return 2
 }
 
-# Есть ли в шапках блоков файла этот флаг.
-__file_has_flag() {
-  local file=$1 flag=$2 line src item
-  while IFS= read -r line; do
-    [[ $line == '===== block '* ]] || continue
-    src=${line#*sources: }
-    src=${src% =====}
-    for item in ${(s:,:)src}; do
-      item=${item##[[:space:]]#}
-      item=${item%%[[:space:]]#}
-      [[ ${item##* } == $flag ]] && return 0
-    done
-  done < $file
-  return 1
-}
-
-__hash_of_text() {
-  local text=$1
-  if (( $+commands[shasum] )); then
-    print -rn -- "$text" | shasum -a 256 | cut -d' ' -f1
-  elif (( $+commands[sha256sum] )); then
-    print -rn -- "$text" | sha256sum | cut -d' ' -f1
-  else
-    print -r -- "-$RANDOM"
-  fi
-}
+# Флаг в шапке блока, хэш текста — в lib/ (block.zsh, hash.zsh).
 
 # Узлы: корень первым (в нём меньше всего точек), остальные по алфавиту.
 # Заполняет ORDERED; 1 — если help.txt нет ни у одного узла.
@@ -173,7 +149,7 @@ __flush_block() {
   rc=${${(M)${(s: :)header}:#rc=*}[1]:-rc=?}
   if [[ $rc == rc=0 ]]; then (( RC_OK++ )); else (( RC_BAD++ )); fi
 
-  hash=$(__hash_of_text "$body")
+  hash=$(lib_sha256_text "$body")
 
   if [[ -n ${SEEN[$hash]:-} ]]; then
     # Шапку сохраняем: в ней rc, потоки и источники этого узла — это факты.
@@ -213,14 +189,11 @@ __main() {
   fi
 
   # Маркер флага и проверка узлов (корень не проверяем: он собран без -f).
-  if [[ -f "$DIR/flag" ]]; then
-    TREE_FLAG=$(<$DIR/flag)
-    TREE_FLAG=${TREE_FLAG##[[:space:]]#}
-    TREE_FLAG=${TREE_FLAG%%[[:space:]]#}
+  if TREE_FLAG=$(lib_flagfile_get "$DIR"); then
     local n
     for n in "${(@)ORDERED}"; do
       [[ $n == $CMD ]] && continue
-      __file_has_flag "$DIR/$n/help.txt" "$TREE_FLAG" || FLAG_MISMATCH+=($n)
+      lib_file_has_flag "$DIR/$n/help.txt" "$TREE_FLAG" || FLAG_MISMATCH+=($n)
     done
   else
     print -u2 "merge.zsh: нет маркера $DIR/flag — согласованность флага не проверена"

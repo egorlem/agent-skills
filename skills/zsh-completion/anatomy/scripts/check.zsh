@@ -31,6 +31,7 @@ emulate -L zsh
 setopt extendedglob
 
 typeset -g SCRIPT_NAME=${0:t}
+source "${0:A:h}/lib/anatomy.zsh"
 
 typeset -g  DIR='' CMD='' TABLE='' MERGED=''
 typeset -ga MLINES=()          # строки merged
@@ -69,10 +70,8 @@ __load_merged() {
   for line in "${(@)MLINES}"; do
     (( i++ ))
     if [[ $line == '===== block '* ]]; then
-      cur_rc=0
-      if [[ $line == (#b)*'rc='([-0-9]##)* ]]; then
-        cur_rc=$match[1]
-      fi
+      cur_rc=$(lib_block_rc "$line")
+      [[ $cur_rc == <-> || $cur_rc == -<-> ]] || cur_rc=0
       RC[$i]=$cur_rc
     else
       RC[$i]=$cur_rc

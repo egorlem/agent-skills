@@ -50,6 +50,7 @@ setopt extendedglob
 
 typeset -g SCRIPT_NAME=${0:t}
 typeset -g SELF=${0:A:h}
+source "$SELF/lib/anatomy.zsh"
 
 typeset -g  ROOT='./evidence'
 typeset -gi TIMEOUT=3
@@ -64,70 +65,7 @@ __usage() {
   print -u2 "  пример: $SCRIPT_NAME --help pi.install pi.remove"
 }
 
-# Путь узла -> имя каталога: пробелы и кавычки убираем, пробел = точка.
-__node_dirname() {
-  local node=$1
-  node=${node##[[:space:]]#}
-  node=${node%%[[:space:]]#}
-  node=${node#\'}
-  node=${node%\'}
-  node=${node#\"}
-  node=${node%\"}
-  node=${node// /.}
-  node=${node%\*}          # docker помечает плагины звёздочкой: buildx* -> buildx
-  print -r -- $node
-}
-
-# Есть ли в шапках блоков файла этот флаг (последнее слово источника).
-__file_has_flag() {
-  local file=$1 flag=$2 line src item
-  while IFS= read -r line; do
-    [[ $line == '===== block '* ]] || continue
-    src=${line#*sources: }
-    src=${src% =====}
-    for item in ${(s:,:)src}; do
-      item=${item##[[:space:]]#}
-      item=${item%%[[:space:]]#}
-      [[ ${item##* } == $flag ]] && return 0
-    done
-  done < $file
-  return 1
-}
-
-# Проверка узла: 0 — годится, 1 — нет (причина печатается).
-__node_problem() {
-  local node=$1
-
-  if [[ -z $node ]]; then
-    print -r -- 'пустое имя'
-    return 1
-  fi
-
-  # Метасимволы синтаксиса: в именах команд не встречаются.
-  if [[ $node == *[\<\>\[\]\{\}\(\)\|\*\"\'\`\$]* ]]; then
-    print -r -- "метасимволы синтаксиса (< > [ ] { } ( ) | * \" ' \` \$): это описание из справки, а не команда"
-    return 1
-  fi
-
-  # Никаких выходов за пределы DIR.
-  if [[ $node == /* || $node == '~'* ]]; then
-    print -r -- 'абсолютный путь'
-    return 1
-  fi
-  if [[ $node == (..|*/..|../*|*/../*) ]]; then
-    print -r -- 'содержит ..'
-    return 1
-  fi
-
-  return 0
-}
-
-# Путь узла -> argv: pi.auth.login -> pi auth login.
-__argv_of() {
-  local node=$1
-  local -a parts=("${(@s:.:)node}")
-  print -rl -- "${(@)parts}"
-}
+# Имя узла, флаг в шапке блока — в lib/ (node.zsh, block.zsh).
 
 # Один узел: собрать справку переданным флагом, если её ещё нет.
 __expand_one() {
@@ -135,7 +73,7 @@ __expand_one() {
   local dir="$ROOT/$node"
 
   if [[ -f "$dir/help.txt" ]] && (( ! FORCE )); then
-    if __file_has_flag "$dir/help.txt" "$FLAG"; then
+    if lib_file_has_flag "$dir/help.txt" "$FLAG"; then
       SKIP+=($node)
       printf '  skip  %-28s %s\n' "$node" "$dir/help.txt"
       return 0
@@ -145,7 +83,7 @@ __expand_one() {
   fi
 
   local -a argv=()
-  argv=("${(@f)$(__argv_of $node)}")
+  argv=("${(@f)$(lib_node_to_argv "$node")}")
 
   "${commands[zsh]:-/bin/zsh}" "$SELF/probe.zsh" -f "$FLAG" -o "$dir" -t "$TIMEOUT" "${(@)argv}" >/dev/null
   local -i rc=$?
@@ -210,8 +148,8 @@ __main() {
       print -u2 'опции (-o, -t, --force) идут ДО флага'
       return 2
     fi
-    dirname=$(__node_dirname $node)
-    if ! problem=$(__node_problem $dirname); then
+    dirname=$(lib_node_normalize "$node")
+    if ! problem=$(lib_node_validate "$dirname"); then
       print -u2 "expand.zsh: негодный узел: $dirname"
       print -u2 "  причина: $problem"
       return 2
@@ -219,21 +157,14 @@ __main() {
   done
 
   # Маркер дерева: один флаг на всё дерево.
-  local flagfile="$ROOT/flag"
   mkdir -p -- $ROOT
-  if [[ -f $flagfile ]]; then
-    local known
-    known=$(<$flagfile)
-    if [[ $known != $FLAG ]] && (( ! FORCE )); then
-      print -u2 "expand.zsh: дерево собрано флагом $known ($flagfile), запрошен $FLAG"
-      print -u2 '  пересобрать всё новым флагом: --force'
-      print -u2 '  или взять другой каталог: -o'
-      return 2
-    fi
-    print -r -- "$FLAG" > $flagfile
-  else
-    print -r -- "$FLAG" > $flagfile
+  if lib_flagfile_differs "$ROOT" "$FLAG" && (( ! FORCE )); then
+    print -u2 "expand.zsh: дерево собрано флагом $(lib_flagfile_get "$ROOT") ($ROOT/flag), запрошен $FLAG"
+    print -u2 '  пересобрать всё новым флагом: --force'
+    print -u2 '  или взять другой каталог: -o'
+    return 2
   fi
+  lib_flagfile_set "$ROOT" "$FLAG"
 
   NODES=("$@")
 
@@ -243,7 +174,7 @@ __main() {
   print -r -- "узлов:  ${#NODES}"
 
   for node in "${(@)NODES}"; do
-    __expand_one "$(__node_dirname $node)"
+    __expand_one "$(lib_node_normalize "$node")"
   done
 
   print -r -- ''
